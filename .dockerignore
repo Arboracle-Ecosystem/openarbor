@@ -7,3 +7,10 @@ deploy/fixtures
 *.backup*
 **/.trash/
 .DS_Store
+OPENARBOR_FRONTEND_*.md
+docs/0*
+docs/10*
+docs/11*
+docs/12*
+docs/14*
+docs/15*

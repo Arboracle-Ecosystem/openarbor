@@ -28,7 +28,7 @@ export const EXEMPTION_READING =
   'Reading: the text says protected "trees whose total diameters" fit under the cap, applied "first ... to the smallest protected tree ... then ... in ascending order." It counts whole trees, so partial-tree inches are not exempted. The text does not exclude heritage trees. The exemption waives replacement only; written approval of the Director of Planning is still required for every removal.';
 
 export const NO_MITIGATION_PATHS =
-  'No mitigation owed (§6.07.01(c)(5)(G)-(H)): tree in a sight triangle or public street clear zone; applicant\'s arborist finds it dead, dying, or diseased and hazardous, unlikely to recover, or endangering other trees; tree in dedicated public right-of-way; or transplanted per ANSI A300 and surviving 2 years.';
+  'No mitigation owed (Liberty Hill UDC § 6.07.01(c)(5)(G)-(H), Ord. 22-O-04.06-01 (2022)): tree in a sight triangle or public street clear zone; applicant\'s arborist finds it dead, dying, or diseased and hazardous, unlikely to recover, or endangering other trees; tree in dedicated public right-of-way; or transplanted per ANSI A300 (Part 6)-2012 § 63 Transplanting and surviving 2 years.';
 
 const SOURCE_LABELS = {
   field: 'Field',

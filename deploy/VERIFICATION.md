@@ -17,29 +17,29 @@
 | `out/agents/openarbor-steward/SKILL.md` | `5104` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
 | `out/agents/openarbor-steward/claude-agent.md` | `2292` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
 | `out/agents/openarbor-steward/hermes-steward.yaml` | `1172` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
-| `out/cases/ashland-oregon-white-oak/index.html` | `52437` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/austin-heritage-live-oak/index.html` | `52019` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/georgetown-multistem-pecan/index.html` | `50962` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/index.html` | `30975` | 5-Case Bioregional Field Gallery Index (`/cases/`) |
-| `out/cases/liberty-hill-post-oak/index.html` | `51200` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/medford-ponderosa-pine/index.html` | `51802` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/boundary/index.html` | `22975` | Static Web Build Artifact |
+| `out/cases/ashland-oregon-white-oak/index.html` | `53853` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/austin-heritage-live-oak/index.html` | `53394` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/georgetown-multistem-pecan/index.html` | `52265` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/index.html` | `33215` | 5-Case Bioregional Field Gallery Index (`/cases/`) |
+| `out/cases/liberty-hill-post-oak/index.html` | `52539` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/medford-ponderosa-pine/index.html` | `53252` | Static Pre-Rendered Bioregional Field Case Page |
 | `out/data/catalog/forestry-tools.json` | `22589` | Published open dataset JSON |
 | `out/data/ordinances/central_texas_ordinances.json` | `10712` | Published open dataset JSON |
 | `out/data/ordinances/rogue_valley_oregon_ordinances.json` | `7531` | Published open dataset JSON |
-| `out/demo/index.html` | `63984` | Interactive 3-mode Open Arbor engine demo (`/demo/`) |
-| `out/docs/00_MASTER_BLUEPRINT.html` | `89176` | Static Web Build Artifact |
-| `out/docs/13_RAP_PRACTICE_SPECIFICATION_v1.html` | `22461` | Static Web Build Artifact |
-| `out/docs/13_RCA_PRACTICE_SPECIFICATION_v1.html` | `8425` | Static Web Build Artifact |
-| `out/docs/16_RAP_AND_RAPPER_ARCHITECTURE.html` | `32559` | Static Web Build Artifact |
-| `out/docs/CONTRIBUTING_ORDINANCES.html` | `14302` | Static Web Build Artifact |
-| `out/docs/DOCUMENTATION_ARCHITECTURE.html` | `12263` | Static Web Build Artifact |
-| `out/docs/LAYERS.html` | `16219` | Static Web Build Artifact |
+| `out/demo/index.html` | `65537` | Interactive 3-mode Open Arbor engine demo (`/demo/`) |
+| `out/docs/13_RAP_PRACTICE_SPECIFICATION_v1.html` | `22361` | Static Web Build Artifact |
+| `out/docs/13_RCA_PRACTICE_SPECIFICATION_v1.html` | `8307` | Static Web Build Artifact |
+| `out/docs/16_RAP_AND_RAPPER_ARCHITECTURE.html` | `32459` | Static Web Build Artifact |
+| `out/docs/CONTRIBUTING_ORDINANCES.html` | `14202` | Static Web Build Artifact |
+| `out/docs/DOCUMENTATION_ARCHITECTURE.html` | `12163` | Static Web Build Artifact |
+| `out/docs/LAYERS.html` | `16156` | Static Web Build Artifact |
 | `out/docs/LAYERS.md` | `6764` | Three-Layer Epistemic Architecture & Kill Criteria (`docs/LAYERS.md`) |
-| `out/docs/START_QUICKSTART.html` | `10515` | Static Web Build Artifact |
-| `out/docs/START_WHAT_OPEN_ARBOR_IS.html` | `10193` | Static Web Build Artifact |
-| `out/docs/TOOLS_DIRECTORY.html` | `15426` | Static Web Build Artifact |
+| `out/docs/START_QUICKSTART.html` | `11131` | Static Web Build Artifact |
+| `out/docs/START_WHAT_OPEN_ARBOR_IS.html` | `10294` | Static Web Build Artifact |
+| `out/docs/TOOLS_DIRECTORY.html` | `17300` | Static Web Build Artifact |
 | `out/docs/docs.css` | `13423` | Static Web Build Artifact |
-| `out/docs/index.html` | `10626` | Static Web Build Artifact |
+| `out/docs/index.html` | `10225` | Static Web Build Artifact |
 | `out/icons/apple-touch-icon.png` | `50286` | PWA & Brand Icon Asset |
 | `out/icons/icon-192.png` | `65521` | PWA & Brand Icon Asset |
 | `out/icons/icon-512.png` | `49031` | PWA & Brand Icon Asset |
@@ -48,22 +48,22 @@
 | `out/icons/icon.svg` | `5008` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-desktop.png` | `216969` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-mobile.png` | `147971` | PWA & Brand Icon Asset |
-| `out/index.html` | `43178` | Open Arbor (`openarbor.org`) root landing and alliance portal |
+| `out/index.html` | `30599` | Open Arbor (`openarbor.org`) root landing and alliance portal |
 | `out/manifest.webmanifest` | `2656` | PWA Web Application Manifest |
-| `out/mcp/index.html` | `25139` | 8-Tool MCP Server Playground & JSON-RPC Tester (`/mcp/`) |
-| `out/methods/index.html` | `61619` | Executable Proof & Falsifiability Ledger (`/methods/`) |
-| `out/openarbor-bundle.js` | `549679` | Compiled ESM browser bundle (engines + ordinances + catalog + schemas + UI) |
-| `out/ordinances/index.html` | `13697` | 8-City Municipal Ordinance Commons & Schema Validator (`/ordinances/`) |
+| `out/mcp/index.html` | `25512` | 8-Tool MCP Server Playground & JSON-RPC Tester (`/mcp/`) |
+| `out/methods/index.html` | `62161` | Executable Proof & Falsifiability Ledger (`/methods/`) |
+| `out/openarbor-bundle.js` | `578259` | Compiled ESM browser bundle (engines + ordinances + catalog + schemas + UI) |
+| `out/ordinances/index.html` | `14631` | 8-City Municipal Ordinance Commons & Schema Validator (`/ordinances/`) |
 | `out/schemas/municipal-ordinance.schema.json` | `3630` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rap_assessment.schema.json` | `43105` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rap_field_observation.schema.json` | `6317` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rap_openbadge_v3.schema.json` | `26589` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rca_assessment.schema.json` | `42896` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rca_openbadge_v3.schema.json` | `26473` | Published JSON Schema (Draft 2020-12) |
-| `out/spec/index.html` | `28302` | RAP-Spec v2.0 & 200-Year Heartwood Vault Reference (`/spec/`) |
-| `out/styles.css` | `72395` | Shared Sunlight Field & Canopy Dark design system stylesheet |
+| `out/spec/index.html` | `29764` | RAP-Spec v2.0 & 200-Year Heartwood Vault Reference (`/spec/`) |
+| `out/styles.css` | `88614` | Shared Sunlight Field & Canopy Dark design system stylesheet |
 | `out/sw.js` | `5514` | Offline-First Service Worker Cache Shell |
-| `out/tools/index.html` | `14122` | 41-tool Open-Source Forestry & Arboriculture Workbench (`/tools/`) |
+| `out/tools/index.html` | `14709` | 41-tool Open-Source Forestry & Arboriculture Workbench (`/tools/`) |
 
 ## 2. Executive Summary of 4 Fixed Bioregional Input Cases (Texas & Oregon)
 
@@ -104,7 +104,7 @@
 | **John White (FCIN12) Estimated Tree Age** | `291 yrs (factor 3.83)` | `291 yrs (factor 3.83)` | **IDENTICAL** |
 | **Allometric Carbon Stored / Annual Runoff Avoided** | `3465.2 lbs / 16189 gal/yr` | `3465.2 lbs / 16189 gal/yr` | **IDENTICAL** |
 | **Allometric Annual / 20-Yr Projected Benefits (USD)** | `$496.47/yr / $10724` | `$496.47/yr / $10724` | **IDENTICAL** |
-| **OGC CRS84 GeoJSON Export SHA-256** | `809725b85c0ffa0626e2adc77e13b7fa156f1d059069b27147c25640a6039d12` | `809725b85c0ffa0626e2adc77e13b7fa156f1d059069b27147c25640a6039d12` | **IDENTICAL** |
+| **OGC CRS84 GeoJSON Export SHA-256** | `fecc012c6aa629499474a8679940b17593e75e49ee41063e4f7414b91ec3a760` | `fecc012c6aa629499474a8679940b17593e75e49ee41063e4f7414b91ec3a760` | **IDENTICAL** |
 
 ## 3.2 Case 2: Georgetown Multi-Stem Heritage Pecan (27 in DBH)
 
@@ -136,7 +136,7 @@
 | **John White (FCIN12) Estimated Tree Age** | `315 yrs (factor 4.6)` | `315 yrs (factor 4.6)` | **IDENTICAL** |
 | **Allometric Carbon Stored / Annual Runoff Avoided** | `2710.2 lbs / 12638 gal/yr` | `2710.2 lbs / 12638 gal/yr` | **IDENTICAL** |
 | **Allometric Annual / 20-Yr Projected Benefits (USD)** | `$391.48/yr / $8456` | `$391.48/yr / $8456` | **IDENTICAL** |
-| **OGC CRS84 GeoJSON Export SHA-256** | `00a3713daab55f488a1755769df5e0097335aede5a8816a822c26dc37297ed26` | `00a3713daab55f488a1755769df5e0097335aede5a8816a822c26dc37297ed26` | **IDENTICAL** |
+| **OGC CRS84 GeoJSON Export SHA-256** | `d0c41393db527da8977dda8b2ed79a824b25a516ae0b9a259da1f8b3a7af7241` | `d0c41393db527da8977dda8b2ed79a824b25a516ae0b9a259da1f8b3a7af7241` | **IDENTICAL** |
 
 ## 3.3 Case 3: Liberty Hill Protected Post Oak (20 in DBH)
 
@@ -168,7 +168,7 @@
 | **John White (FCIN12) Estimated Tree Age** | `279 yrs (factor 5.5)` | `279 yrs (factor 5.5)` | **IDENTICAL** |
 | **Allometric Carbon Stored / Annual Runoff Avoided** | `1346 lbs / 4853 gal/yr` | `1346 lbs / 4853 gal/yr` | **IDENTICAL** |
 | **Allometric Annual / 20-Yr Projected Benefits (USD)** | `$148.97/yr / $3218` | `$148.97/yr / $3218` | **IDENTICAL** |
-| **OGC CRS84 GeoJSON Export SHA-256** | `7cbc56be181c421fa95b49fa46a97b1cd8eef6c08064e46784187e9cd1c35d96` | `7cbc56be181c421fa95b49fa46a97b1cd8eef6c08064e46784187e9cd1c35d96` | **IDENTICAL** |
+| **OGC CRS84 GeoJSON Export SHA-256** | `216ee59620115da4cc26ee056e41db56784eaf4120b5b96707623289fb05c0dc` | `216ee59620115da4cc26ee056e41db56784eaf4120b5b96707623289fb05c0dc` | **IDENTICAL** |
 
 ## 3.4 Case 4: Ashland Heritage Oregon White Oak (41.3 in DBH)
 
@@ -200,7 +200,7 @@
 | **John White (FCIN12) Estimated Tree Age** | `446 yrs (factor 4.25)` | `446 yrs (factor 4.25)` | **IDENTICAL** |
 | **Allometric Carbon Stored / Annual Runoff Avoided** | `7319.8 lbs / 14479 gal/yr` | `7319.8 lbs / 14479 gal/yr` | **IDENTICAL** |
 | **Allometric Annual / 20-Yr Projected Benefits (USD)** | `$448.99/yr / $9698` | `$448.99/yr / $9698` | **IDENTICAL** |
-| **OGC CRS84 GeoJSON Export SHA-256** | `bf41178c7b16be659f279156377b03d1667d3b927927ae088be1455a69319ef6` | `bf41178c7b16be659f279156377b03d1667d3b927927ae088be1455a69319ef6` | **IDENTICAL** |
+| **OGC CRS84 GeoJSON Export SHA-256** | `887cf7b51905db1fa406e62c0349396485b8a5dbc0256cd6e02d5d5338caca88` | `887cf7b51905db1fa406e62c0349396485b8a5dbc0256cd6e02d5d5338caca88` | **IDENTICAL** |
 
 ## 4. Findings & Engine Observations
 

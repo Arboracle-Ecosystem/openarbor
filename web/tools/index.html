@@ -47,11 +47,15 @@
         <div id="oa-deep-stack-popover" class="oa-deep-popover" popover>
           <div class="oa-deep-popover-header">
             <span>Forest OS Understory &middot; STIM-Aligned Stack</span>
-            <span>AGPL-3.0</span>
+            <span>AGPL-3.0-only</span>
           </div>
+          <a href="../boundary/index.html" class="oa-deep-popover-item">
+            <strong>Determination &amp; License Boundary</strong>
+            <span>What Open Arbor is &amp; is not, zero-CRM rule, and AGPL-3.0-only / CC0-1.0 split.</span>
+          </a>
           <a href="../tools/index.html" class="oa-deep-popover-item active" aria-current="page">
             <strong>41-Tool Forestry &amp; LiDAR Workbench</strong>
-            <span>Point clouds, dendrochronology, fire behavior, and core ESM calculators.</span>
+            <span>4 Core ESM calculators plus 37 cataloged external open-source packages.</span>
           </a>
           <a href="../mcp/index.html" class="oa-deep-popover-item">
             <strong>Connect Your Agent (Unified MCP)</strong>
@@ -108,28 +112,28 @@
           <h2 id="workbench-overview-heading">Sovereign Toolchain Architecture &amp; Evidence Grading</h2>
         </div>
         <p class="subtitle">
-          Every tool in the Open Arbor Alliance catalog carries an explicit packaging tier and evidence grade. Core ESM modules execute directly in the browser or Node.js with zero external dependencies. Tier 1 CLI tools run in isolated local <code>uv</code>, Conda, or native host environments. Tier 2 GUI tools integrate via QGIS or CloudCompare desktop workflows, and Tier 3 sidecars run inside reproducible R or Fortran containers.
+          Catalog source: <code>data/catalog/forestry-tools.json</code> (<code>CC0-1.0</code>). Four Core ESM modules execute locally inside this repository (<code>src/core/</code>). The 33 scientific packages and 4 geospatial foundations are third-party open-source tools documented here with evidence grades and manual host CLI recipes; automated in-repo execution of external <code>.copc.laz</code> point-cloud, dendrochronology, bioacoustics, or wildfire pipelines is <em>specified, not yet implemented</em>.
         </p>
         <div class="metric-grid metric-grid-4" id="workbench-summary-metrics">
           <div class="metric-box highlight-box">
-            <span class="metric-label">Total Workbench Entries</span>
+            <span class="metric-label">Total Cataloged Entries</span>
             <strong class="metric-value text-accent" id="metric-total-count">41</strong>
-            <span class="metric-sub">4 Core ESM + 33 Tools + 4 Supporting</span>
+            <span class="metric-sub">4 Local ESM + 37 External Packages (<code>data/catalog/forestry-tools.json</code>)</span>
           </div>
           <div class="metric-box">
-            <span class="metric-label">Core Browser / Node ESM</span>
+            <span class="metric-label">Implemented Local ESM</span>
             <strong class="metric-value" id="metric-core-count">4</strong>
-            <span class="metric-sub">Zero cloud lock-in, sub-millisecond run</span>
+            <span class="metric-sub">Run locally in <code>src/core/</code> with zero dependencies</span>
           </div>
           <div class="metric-box">
-            <span class="metric-label">Host CLI &amp; Desktop Ready</span>
+            <span class="metric-label">Documented Host CLI / GUI Recipes</span>
             <strong class="metric-value" id="metric-qualified-count">21</strong>
-            <span class="metric-sub">Qualified local sovereign recipes</span>
+            <span class="metric-sub">External tools run manually on operator host (QGIS / Conda / uv)</span>
           </div>
           <div class="metric-box">
-            <span class="metric-label">Container &amp; Research Sidecars</span>
+            <span class="metric-label">Documented External Sidecars</span>
             <strong class="metric-value" id="metric-sidecar-count">16</strong>
-            <span class="metric-sub">Isolated renv / Docker / C++ pipelines</span>
+            <span class="metric-sub">External R / Docker / C++ research pipelines (not bundled in <code>src/</code>)</span>
           </div>
         </div>
       </section>
@@ -261,7 +265,7 @@
           Open Arbor v2.2 &middot; Open Arbor Alliance &middot; 41-Tool Open Forestry Workbench &middot; Zero Vendor Lock-In &middot; Grounded in ANSI A300, AS 4970, and RAP-Spec v2.0.
         </p>
         <p>
-          AGPL-3.0 for the engine and CC0-1.0 for schemas and data &middot; <a href="../LICENSE">LICENSE</a> &middot; <a href="../LICENSE-DATA">LICENSE-DATA</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+          Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
         </p>
       </div>
     </footer>

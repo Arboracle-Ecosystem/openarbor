@@ -44,8 +44,8 @@ if (fs.existsSync(swSrcPath)) {
 }
 fs.rmSync(path.join(outDir, '.nojekyll'), { force: true });
 
-// 2. Copy route index.html pages (/demo/, /tools/, /ordinances/, /mcp/, /spec/)
-const routes = ['demo', 'tools', 'ordinances', 'mcp', 'spec'];
+// 2. Copy route index.html pages (/demo/, /tools/, /ordinances/, /mcp/, /spec/, /boundary/)
+const routes = ['demo', 'tools', 'ordinances', 'mcp', 'spec', 'boundary'];
 for (const route of routes) {
   const srcHtml = path.join(rootDir, 'web', route, 'index.html');
   if (fs.existsSync(srcHtml)) {
@@ -126,8 +126,8 @@ if (fs.existsSync(swOutPath)) {
     .slice(0, 8);
   const swRaw = fs.readFileSync(swOutPath, 'utf8');
   const swStamped = swRaw.replace(
-    /const CACHE_NAME = 'openarbor-field-[^']+';/,
-    `const CACHE_NAME = 'openarbor-field-v2.5.0-${buildHash}';`
+    /const CACHE_NAME = 'openarbor-[^']+';/,
+    `const CACHE_NAME = 'openarbor-field-v2.2.0-${buildHash}';`
   );
   fs.writeFileSync(swOutPath, swStamped, 'utf8');
 }

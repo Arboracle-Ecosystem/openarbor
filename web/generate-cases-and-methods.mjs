@@ -326,15 +326,21 @@ function renderSharedHeader(relRoot, activeRoute) {
 
   const veilItems = [
     {
+      href: `${relRoot}/boundary/index.html`,
+      title: 'Determination & License Boundary',
+      desc: 'What Open Arbor is & is not, zero-CRM rule, and AGPL-3.0-only / CC0-1.0 split.',
+      id: 'boundary',
+    },
+    {
       href: `${relRoot}/tools/index.html`,
       title: '41-Tool Forestry & LiDAR Workbench',
-      desc: 'Point clouds, dendrochronology, fire behavior, and core ESM calculators.',
+      desc: '4 Core ESM calculators plus 37 cataloged external open-source packages.',
       id: 'tools',
     },
     {
       href: `${relRoot}/mcp/index.html`,
-      title: 'MCP Agent Server Playground',
-      desc: 'JSON-RPC 2.0 inspector so AI agents run verified math instead of guessing.',
+      title: 'Connect Your Agent (Unified MCP)',
+      desc: 'One MCP connection, 1-click harness setup, and Steward Agent Pack.',
       id: 'mcp',
     },
     {
@@ -395,7 +401,7 @@ function renderSharedHeader(relRoot, activeRoute) {
       <div id="oa-deep-stack-popover" class="oa-deep-popover" popover>
         <div class="oa-deep-popover-header">
           <span>Forest OS Understory &middot; STIM-Aligned Stack</span>
-          <span>AGPL-3.0</span>
+          <span>AGPL-3.0-only</span>
         </div>
 ${popoverHtml}
       </div>
@@ -534,11 +540,11 @@ function renderCasesIndexHtml(evaluatedCases) {
               <strong>Statutory Authority:</strong> ${escapeHtml(provenance.primary_citation)} (${escapeHtml(provenance.record_tier)}).
             </p>
             <ul class="oa-pillar-list" style="margin-top: 10px;">
-              <li><strong>Evaluated DBH &amp; Shell Stability:</strong> ${dualHtml(fmtDualInCm, evalResult.biomechanics.dbh_inches, evalResult.biomechanics.dbh_cm)} | Mattheck <code>t/R = ${escapeHtml(evalResult.biomechanics.biomechanics.sound_shell_thickness_ratio_t_over_r)}</code> (Stable)</li>
-              <li><strong>Protection Zones:</strong> CRZ ${dualHtml(fmtDualFtM, evalResult.rootZones.crz.radius_feet, evalResult.rootZones.crz.radius_meters)} | AS 4970 SRZ ${dualHtml(fmtDualFtM, evalResult.rootZones.srz.radius_feet, evalResult.rootZones.srz.radius_meters)}</li>
-              <li><strong>Permit &amp; Mitigation Liability:</strong> ${escapeHtml(evalResult.permitText)} | Cash-in-lieu if removed: ${escapeHtml(formatUsd(evalResult.mitigationIfRemoved.cash_in_lieu_usd))}</li>
-              <li><strong>Valuation Models:</strong> CTLA 10th Ed. model ${escapeHtml(formatUsd(evalResult.valuation.ctla_10th_ed_depreciated_usd))} | Experimental 200-yr holobiont model ${escapeHtml(formatUsd(evalResult.valuation.holobiont_200yr_biological_equity_usd))} (unvalidated) | John White Age: ${escapeHtml(evalResult.ageEstimate.estimated_age_years)} yrs</li>
-              <li><strong>Canonical SHA-256:</strong> <code>${escapeHtml(evalResult.sha256.slice(0, 24))}...</code></li>
+              <li><strong>Evaluated DBH &amp; Shell Stability:</strong> ${dualHtml(fmtDualInCm, evalResult.biomechanics.dbh_inches, evalResult.biomechanics.dbh_cm)} (<code>ANSI A300 (Part 9)-2017 &sect; 93.4</code>) | Mattheck <code>t/R = ${escapeHtml(evalResult.biomechanics.biomechanics.sound_shell_thickness_ratio_t_over_r)}</code> (Stable; <code>Mattheck &amp; Breloer 1994 &sect; 4.2</code>)</li>
+              <li><strong>Protection Zones:</strong> CRZ ${dualHtml(fmtDualFtM, evalResult.rootZones.crz.radius_feet, evalResult.rootZones.crz.radius_meters)} (<code>ANSI A300 (Part 5)-2019 &sect; 55</code>) | SRZ ${dualHtml(fmtDualFtM, evalResult.rootZones.srz.radius_feet, evalResult.rootZones.srz.radius_meters)} (<code>AS 4970-2009 &sect; 3.3.5</code>)</li>
+              <li><strong>Permit &amp; Mitigation Liability:</strong> ${escapeHtml(evalResult.permitText)} (${escapeHtml(evalResult.permit.citation || provenance.primary_citation)}) | Cash-in-lieu if removed: ${escapeHtml(formatUsd(evalResult.mitigationIfRemoved.cash_in_lieu_usd))} (${escapeHtml(evalResult.mitigationIfRemoved.citation || provenance.primary_citation)})</li>
+              <li><strong>Valuation Models:</strong> CTLA 10th Ed. (2018) Ch. 6 model ${escapeHtml(formatUsd(evalResult.valuation.ctla_10th_ed_depreciated_usd))} | Experimental 200-yr holobiont model (<code>RAP-Spec v2.0 &sect; 4</code>) ${escapeHtml(formatUsd(evalResult.valuation.holobiont_200yr_biological_equity_usd))} | Age (<code>White 1998 FCIN12</code>): ${escapeHtml(evalResult.ageEstimate.estimated_age_years)} yrs</li>
+              <li><strong>Canonical SHA-256 (<code>NIST FIPS 180-4</code>):</strong> <code>${escapeHtml(evalResult.sha256.slice(0, 24))}...</code></li>
             </ul>
           </div>
           <div class="oa-pillar-actions">
@@ -654,7 +660,7 @@ ${cardsHtml}
         Open Arbor v2.2 &middot; Verified Bioregional Field Cases &middot; Governed by the Open Arbor Alliance.
       </p>
       <p>
-        AGPL-3.0 for the engine and CC0-1.0 for schemas and data &middot; <a href="../LICENSE">LICENSE</a> &middot; <a href="../LICENSE-DATA">LICENSE-DATA</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+        Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
       </p>
     </div>
   </footer>
@@ -804,6 +810,7 @@ ${renderSharedHeader('../..', 'cases')}
         <span><strong>CRZ:</strong> <strong id="sticky-crz-val">${dualHtml(fmtDualFtM, rz.crz.radius_feet, rz.crz.radius_meters)}</strong></span>
         <span><strong>Replacement Owed:</strong> <strong id="sticky-replacement-val">${dualHtml(fmtDualInCm, row.removal ? mitActive?.replacement_inches_owed || 0 : mitIfRemoved?.replacement_inches_owed || 0)}</strong></span>
         <span><strong>Cash in Lieu:</strong> <strong id="sticky-cash-val" class="text-danger">${escapeHtml(stickySummary.cash_in_lieu)}</strong></span>
+        <span><strong>Source:</strong> <span>${escapeHtml(provenance.primary_citation)}; ANSI A300 (Part 5)-2019 &sect; 55</span></span>
       </div>
       <div class="oa-sticky-verdict-actions">
         <a href="../../demo/index.html${escapeHtml(permalinkHash)}" class="btn btn-primary btn-xs">Open in Field Studio (#oa1=)</a>
@@ -847,24 +854,24 @@ ${renderSharedHeader('../..', 'cases')}
           <strong class="metric-value text-accent">${escapeHtml(formatUsd(stage1.client_price_usd))}</strong>
           <span class="metric-sub">${escapeHtml(
             triage.day_one_undercuts_removal
-              ? `Saves ${formatUsd(triage.day_one_savings_vs_removal_usd)} on Day 1 vs. chainsaw bid`
+              ? `Saves ${formatUsd(triage.day_one_savings_vs_removal_usd)} on Day 1 vs. modeled removal`
               : 'Immediate root-flare stabilization and SGR relief'
-          )}</span>
+          )} (Open Arbor RAP-Spec v2.0, 2026, &sect; 5)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">One-Time Chainsaw Removal Bid</span>
           <strong class="metric-value text-danger">${escapeHtml(formatUsd(triage.removal_bid_usd))}</strong>
-          <span class="metric-sub">Plus ${escapeHtml(formatUsd(mitIfRemoved?.cash_in_lieu_usd || 0))} city mitigation liability if destroyed</span>
+          <span class="metric-sub">Plus ${escapeHtml(formatUsd(mitIfRemoved?.cash_in_lieu_usd || 0))} city mitigation liability (${escapeHtml(mitIfRemoved?.citation || provenance.primary_citation)})</span>
         </div>
         <div class="metric-box highlight-box">
           <span class="metric-label">5-Year Arborist Net Margin</span>
           <strong class="metric-value text-accent">${escapeHtml(formatUsd(triage.full_5yr_practitioner_net_usd))}</strong>
-          <span class="metric-sub">${escapeHtml(triage.net_margin_multiplier)}x higher net margin vs. one-time removal (${escapeHtml(formatUsd(triage.removal_practitioner_net_usd))})</span>
+          <span class="metric-sub">${escapeHtml(triage.net_margin_multiplier)}x modeled net margin vs. removal (${escapeHtml(formatUsd(triage.removal_practitioner_net_usd))}; <code>docs/LAYERS.md</code> Layer 3)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Vadose Soil Sponge Capacity</span>
           <strong class="metric-value">${dualHtml(fmtDualGallons, sponge.storm_1in_capture_gallons)}</strong>
-          <span class="metric-sub">${dualUnitSpanHtml('1-in (25 mm) storm capture', '25 mm (1-in) storm capture')} &middot; SOM sponge: ${dualHtml(fmtDualGallons, sponge.som_sponge_capacity_gallons)} (${escapeHtml(sponge.infiltration_class)})</span>
+          <span class="metric-sub">${dualUnitSpanHtml('1-in (25.4 mm) storm capture', '25.4 mm (1-in) storm capture')} &middot; SOM sponge: ${dualHtml(fmtDualGallons, sponge.som_sponge_capacity_gallons)} (${escapeHtml(sponge.infiltration_class)}; USDA NRCS 2014)</span>
         </div>
       </div>
 
@@ -1071,37 +1078,37 @@ ${unverifiedRowsHtml}
             <tr>
               <th scope="row">Structural Root Zone (<code>SRZ</code>)</th>
               <td><strong>${dualHtml(fmtDualFtM, rz.srz.radius_feet, rz.srz.radius_meters)}</strong><br /><small>Area: ${dualHtml(fmtDualAreaSqftSqm, rz.srz.area_sqft, rz.srz.area_sqm)}</small></td>
-              <td><code>AS 4970-2009 § 3.3.5</code> / Mattheck Windthrow Plate</td>
+              <td><code>AS 4970-2009 &sect; 3.3.5</code>; Mattheck &amp; Breloer (1994) Windthrow Plate</td>
               <td>Basal root flare diameter ${dualHtml(fmtDualFromCm, rh.root_flare_diameter_cm)}; zero mechanical trenching or grade lowering permitted inside SRZ.</td>
             </tr>
             <tr>
               <th scope="row">Critical Root Zone (<code>CRZ</code>)</th>
               <td><strong>${dualHtml(fmtDualFtM, rz.crz.radius_feet, rz.crz.radius_meters)}</strong><br /><small>Area: ${dualHtml(fmtDualAreaSqftSqm, rz.crz.area_sqft, rz.crz.area_sqm)} | 1/2 CRZ: ${dualHtml(fmtDualFtM, rz.crz.half_radius_feet)}</small></td>
-              <td><code>ANSI A300 Part 5</code> / Municipal Code (${escapeHtml(evalResult.municipality?.plan_rules?.root_zone?.crz_ft_per_inch || 1.0)} ft/in DBH)</td>
+              <td><code>ANSI A300 (Part 5)-2019 &sect; 55</code>; ${escapeHtml(evalResult.municipality?.plan_rules?.root_zone?.citation || provenance.primary_citation)} (${escapeHtml(evalResult.municipality?.plan_rules?.root_zone?.crz_ft_per_inch || 1.0)} ft/in DBH)</td>
               <td>Protective fencing required at ${dualHtml(fmtDualFtM, row.fence_ft)} radius; current CRZ disturbance is ${escapeHtml(caseObj.crz_disturbed_pct)}%.</td>
             </tr>
             <tr>
               <th scope="row">International TPZ Comparisons</th>
               <td><strong>AS 4970:</strong> ${dualHtml(fmtDualFtM, rz.tpzAs4970.radius_feet, rz.tpzAs4970.radius_meters)}<br /><strong>BS 5837:</strong> ${dualHtml(fmtDualFromMeters, rz.tpzBs5837.radius_meters)} | <strong>US 1.5:1:</strong> ${dualHtml(fmtDualFtM, rz.tpzUs115.radius_feet)}</td>
-              <td><code>AS 4970</code> (12x DBH) / <code>UK BS 5837:2012</code> / <code>ISA BMP 1.5:1</code></td>
+              <td><code>AS 4970-2009 &sect; 3.2</code> (12x DBH) / <code>UK BS 5837:2012 &sect; 4.6.1</code> / <code>ISA BMP (2nd Ed., 2016) 1.5:1</code></td>
               <td>Cross-standard protection radii for mature and sensitive tree preservation specifications.</td>
             </tr>
             <tr>
               <th scope="row">Tree Influence Zone (<code>TIZ</code>)</th>
               <td><strong>${dualHtml(fmtDualFromMeters, bio.root_zones.tiz_radius_meters)} radius</strong><br /><small>Footprint Area: ${dualHtml(fmtDualAreaFromSqm, bio.root_zones.tiz_area_sqm)}</small></td>
-              <td><code>RAP-Spec v2.0</code> Holobiont Mycorrhizal Catchment</td>
+              <td><code>Open Arbor RAP-Spec v2.0 (2026) &sect; 3.2</code> Mycorrhizal Catchment</td>
               <td>Defines the ${dualHtml(fmtDualFromCm, 8)} coarse ramial woodchip mulch horizon (${dualHtml(fmtDualSoilVolFromM3, bio.rhizosphere_prescription.amendments.ramial_woodchip_mulch_m3)}) and native companion guild zone.</td>
             </tr>
             <tr>
               <th scope="row">Mattheck Hollow-Shell Ratio (<code>t/R</code>) &amp; CODIT</th>
               <td><strong><code>t/R = ${escapeHtml(bio.biomechanics.sound_shell_thickness_ratio_t_over_r)}</code></strong><br /><small>Sound shell: ${dualHtml(fmtDualFromCm, bio.biomechanics.sound_shell_cm)} / Radius: ${dualHtml(fmtDualFromCm, bio.biomechanics.trunk_radius_cm)}</small></td>
-              <td>Mattheck (1994) <code>t/R &ge; 0.30</code> Criterion &amp; Shigo CODIT</td>
+              <td><code>Mattheck &amp; Breloer (1994), HMSO No. 4, &sect; 4.2</code> (<code>t/R &ge; 0.30</code>); <code>Shigo &amp; Marx (1977), USDA Info. Bull. 405</code> (CODIT)</td>
               <td><strong>${escapeHtml(bio.biomechanics.stability_rating)}</strong> | CODIT: <code>${escapeHtml(bio.biomechanics.codit_wall_response_rating)}</code>.</td>
             </tr>
             <tr>
               <th scope="row">Supersonic AirSpade Radial Trenching &amp; SGR Relief</th>
               <td><strong>${dualHtml(fmtDualSoilVolFromM3, bio.rhizosphere_prescription.total_decompacted_soil_m3)} decompacted</strong><br /><small>${escapeHtml(air.trench_count)} spokes (${dualUnitSpanHtml(`${mToFt(air.trench_length_m, 1)} ft x ${cmToIn(air.trench_width_cm, 1)} in x ${cmToIn(air.trench_depth_cm, 1)} in (${air.trench_length_m} m x ${air.trench_width_cm} cm x ${air.trench_depth_cm} cm)`, `${air.trench_length_m} m x ${air.trench_width_cm} cm x ${air.trench_depth_cm} cm (${mToFt(air.trench_length_m, 1)} ft x ${cmToIn(air.trench_width_cm, 1)} in x ${cmToIn(air.trench_depth_cm, 1)} in)`)} @ ${dualHtml(fmtDualPressureFromPsi, bio.rhizosphere_prescription.operating_pressure_psi)})</small></td>
-              <td><code>ANSI A300 Part 2</code> / <code>RAP-Spec v2.0</code> Domain 2 &amp; 4</td>
+              <td><code>ANSI A300 (Part 2)-2018 &sect; 14</code>; <code>Smiley (2008)</code>; <code>RAP-Spec v2.0 (2026) &sect; 2 &amp; &sect; 4</code></td>
               <td>Root flare burial ${dualHtml(fmtDualFromCm, rh.root_flare_burial_depth_cm)}; SGR count: ${escapeHtml(bio.rhizosphere_prescription.stem_girdling_root_count)} (<code>${escapeHtml(bio.rhizosphere_prescription.stem_girdling_root_severity)}</code>, relief ratio ${escapeHtml(bio.rhizosphere_prescription.vascular_constriction_relief_ratio)}). Amendments: ${dualHtml(fmtDualBiocharFromLiters, bio.rhizosphere_prescription.amendments.precharged_biochar_liters)} biochar, ${dualHtml(fmtDualSoilVolFromM3, bio.rhizosphere_prescription.amendments.fungal_compost_m3)} compost, ${dualHtml(fmtDualMassFromKg, bio.rhizosphere_prescription.amendments.fungal_humate_kg)} humate.</td>
             </tr>
             <tr>
@@ -1127,24 +1134,24 @@ ${unverifiedRowsHtml}
 
       <div class="metric-grid metric-grid-4">
         <div class="metric-box">
-          <span class="metric-label">Regional Appraisal Model (CTLA 10th Ed.)</span>
+          <span class="metric-label">Regional Appraisal Model (CTLA 10th Ed., 2018)</span>
           <strong class="oa-valuation-appraisal-val">${escapeHtml(formatUsd(val.ctla_10th_ed_depreciated_usd))}</strong>
-          <span class="oa-model-assumption-note">Trunk Formula model ($65/sq in regional base; allometric structural: ${escapeHtml(formatUsd(eco.structural_value_usd))})</span>
+          <span class="oa-model-assumption-note">CTLA 10th Ed. (2018) Ch. 6 Trunk Formula model ($75/sq in default base; allometric structural: ${escapeHtml(formatUsd(eco.structural_value_usd))})</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Experimental Ecosystem Hypothesis (200-Yr Holobiont)</span>
           <strong class="oa-valuation-hypothesis-val">${escapeHtml(formatUsd(val.holobiont_200yr_biological_equity_usd))}</strong>
-          <span class="oa-model-assumption-note">Uncalibrated 200-yr model (${escapeHtml(val.veteran_keystone_habitat_multiplier)}x keystone; ${escapeHtml(val.inversion_ratio)}x CTLA; delta +${escapeHtml(formatUsd(val.valuation_delta_usd))}; see docs/LAYERS.md)</span>
+          <span class="oa-model-assumption-note">Uncalibrated 200-yr model (RAP-Spec v2.0 &sect; 4; ${escapeHtml(val.veteran_keystone_habitat_multiplier)}x keystone; ${escapeHtml(val.inversion_ratio)}x CTLA; delta +${escapeHtml(formatUsd(val.valuation_delta_usd))}; see docs/LAYERS.md)</span>
         </div>
         <div class="metric-box">
-          <span class="metric-label">John White (FCIN12) Veteran Age</span>
+          <span class="metric-label">John White (1998, FCIN12) Veteran Age</span>
           <strong class="metric-value">${escapeHtml(age.estimated_age_years)} years</strong>
-          <span class="metric-sub">Adjusted factor ${escapeHtml(age.adjusted_growth_factor)} (${escapeHtml(age.site_condition)})</span>
+          <span class="metric-sub">Adjusted factor ${escapeHtml(age.adjusted_growth_factor)} (${escapeHtml(age.site_condition)}; UK Forestry Commission FCIN12)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Nowak / McPherson Annual Flow</span>
           <strong class="metric-value">${escapeHtml(formatUsd(eco.total_annual_benefits_usd))}/yr</strong>
-          <span class="metric-sub">20-Yr Projected: ${escapeHtml(formatUsd(eco.projected_20yr_benefits_usd))} | Carbon: ${dualHtml(fmtDualMassFromLbs, eco.carbon_storage_lbs)}</span>
+          <span class="metric-sub">20-Yr Projected: ${escapeHtml(formatUsd(eco.projected_20yr_benefits_usd))} | Carbon: ${dualHtml(fmtDualMassFromLbs, eco.carbon_storage_lbs)} (Nowak 1994, 2006; Xiao et al. 2000; McPherson &amp; Simpson 1999)</span>
         </div>
       </div>
 
@@ -1188,11 +1195,11 @@ ${unverifiedRowsHtml}
               <td>${escapeHtml(mitIfRemoved?.citation || provenance.primary_citation)}</td>
             </tr>
             <tr>
-              <th scope="row">Valuation Models: CTLA 10th Ed. vs. 200-Year Holobiont Hypothesis</th>
+              <th scope="row">Valuation Models: CTLA 10th Ed. (2018) vs. 200-Year Holobiont Hypothesis</th>
               <td>N/A (Modeled Asset)</td>
-              <td><strong class="oa-valuation-appraisal-val">CTLA: ${escapeHtml(formatUsd(val.ctla_10th_ed_depreciated_usd))}</strong> <span class="oa-valuation-hypothesis-val">| Experimental 200-Yr Model: ${escapeHtml(formatUsd(val.holobiont_200yr_biological_equity_usd))}</span> <span class="oa-model-assumption-note">Assumes CTLA $65/sq in trunk formula; uncalibrated 200-yr survival assumption</span></td>
+              <td><strong class="oa-valuation-appraisal-val">CTLA: ${escapeHtml(formatUsd(val.ctla_10th_ed_depreciated_usd))}</strong> <span class="oa-valuation-hypothesis-val">| Experimental 200-Yr Model: ${escapeHtml(formatUsd(val.holobiont_200yr_biological_equity_usd))}</span> <span class="oa-model-assumption-note">Assumes CTLA 10th Ed. (2018) Ch. 6 $75/sq in trunk formula; uncalibrated 200-yr survival assumption</span></td>
               <td>Carbon: ${escapeHtml(formatUsd(val.breakdown.carbon_storage_equity_usd))} | Hydrology: ${escapeHtml(formatUsd(val.breakdown.vadose_hydrology_equity_usd))} | CMN Soil: ${escapeHtml(formatUsd(val.breakdown.cmn_rhizosphere_equity_usd))}</td>
-              <td>RAP-Spec v2.0 Dual Valuation (${escapeHtml(val.veteran_keystone_habitat_multiplier)}x Veteran Keystone Multiplier; ${escapeHtml(val.inversion_ratio)}x inversion)</td>
+              <td>Open Arbor RAP-Spec v2.0 (2026) &sect; 4 Dual Valuation (${escapeHtml(val.veteran_keystone_habitat_multiplier)}x Veteran Keystone Multiplier; ${escapeHtml(val.inversion_ratio)}x inversion; <code>docs/LAYERS.md</code>)</td>
             </tr>
             <tr>
               <th scope="row">Nowak / McPherson / Xiao Allometric Services</th>
@@ -1278,7 +1285,7 @@ ${companionRowsHtml}
 
       <div class="citation-callout">
         <p style="margin: 0 0 8px 0;">
-          <strong>Conflict-of-Interest &amp; Evidentiary Attestation Statement:</strong> I certify that this arboricultural and rhizosphere assessment was conducted in accordance with <code>ANSI A300</code> (Parts 1, 2, and 5), <code>ISA Best Management Practices</code>, <code>AS 4970-2009</code>, and <code>Open Arbor RAP-Spec v2.0</code>. The assessing practitioner holds zero financial interest in timber liquidation or un-evidenced tree removal. All biometric, biomechanical (<code>t/R = ${escapeHtml(bio.biomechanics.sound_shell_thickness_ratio_t_over_r)}</code>), soil physical, and statutory mitigation figures trace deterministically to the canonical JSON payload anchored below.
+          <strong>Conflict-of-Interest &amp; Evidentiary Attestation Statement:</strong> I certify that this arboricultural and rhizosphere assessment was conducted in accordance with <code>ANSI A300 (Part 1)-2017</code>, <code>(Part 2)-2018</code>, and <code>(Part 5)-2019</code>, <code>ISA Best Management Practices (2nd Ed., 2016)</code>, <code>AS 4970-2009</code>, and <code>Open Arbor RAP-Spec v2.0 (2026)</code>. The assessing practitioner holds zero financial interest in timber liquidation or un-evidenced tree removal. All biometric, biomechanical (<code>t/R = ${escapeHtml(bio.biomechanics.sound_shell_thickness_ratio_t_over_r)}</code>), soil physical, and statutory mitigation figures trace deterministically to the canonical JSON payload anchored below.
         </p>
         <div class="metric-grid metric-grid-3" style="margin-top: 12px;">
           <div class="metric-box">
@@ -1313,7 +1320,7 @@ ${companionRowsHtml}
         Open Arbor v2.2 &middot; Verified Bioregional Field Case (<code>${escapeHtml(caseObj.slug)}</code>) &middot; Governed by the Open Arbor Alliance.
       </p>
       <p>
-        AGPL-3.0 for the engine and CC0-1.0 for schemas and data &middot; <a href="../../LICENSE">LICENSE</a> &middot; <a href="../../LICENSE-DATA">LICENSE-DATA</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+        Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
       </p>
     </div>
   </footer>
@@ -1951,14 +1958,14 @@ ${boundaryRowsHtml}
               <td><code>sound_shell_thickness_ratio_t_over_r</code> &amp; <code>sonic_tomography_or_resistograph_uri</code></td>
               <td><span class="badge badge-protected">INSTRUMENT REQUIRED</span></td>
               <td>Visual inspection alone cannot measure internal heartwood cavity geometry. Open Arbor does not infer internal shell thickness from outer bark appearance; condemning a protected tree requires physical sonic tomography or micro-drilling resistograph evidence.</td>
-              <td>Mattheck (1994); ANSI A300 Part 9 (Tree Risk Assessment)</td>
+              <td>Mattheck &amp; Breloer (1994), HMSO Research Note No. 4, &sect; 4.2; ANSI A300 (Part 9)-2017; ISA Tree Risk Assessment BMP (2nd Ed., 2017)</td>
             </tr>
             <tr>
               <th scope="row"><strong>Allometric Ecosystem Services</strong><br /><small><code>src/core/ecosystemBenefits.js</code></small></th>
               <td>Nowak / Cairns / Xiao / McPherson Equations</td>
               <td><span class="badge badge-protected">EMPIRICAL MODEL</span></td>
               <td>Allometric biomass, rainfall interception, and shade cooling outputs are peer-reviewed statistical expectations calibrated to DBH, crown dimensions, and condition class, not direct eddy-covariance flux tower or sap-flow sensor measurements on the individual tree.</td>
-              <td>Nowak (1994, 2006); Cairns et al. (1997); Xiao et al. (2000)</td>
+              <td>Nowak (1994, 2006); Cairns et al. (1997); Xiao et al. (2000); McPherson &amp; Simpson (1999)</td>
             </tr>
           </tbody>
         </table>
@@ -1973,7 +1980,7 @@ ${boundaryRowsHtml}
         Open Arbor v2.2 &middot; Executable Proof &amp; Falsifiability Ledger &middot; ${totalVerificationGroups} Executable Verification Groups.
       </p>
       <p>
-        AGPL-3.0 for the engine and CC0-1.0 for schemas and data &middot; <a href="../LICENSE">LICENSE</a> &middot; <a href="../LICENSE-DATA">LICENSE-DATA</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+        Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
       </p>
     </div>
   </footer>

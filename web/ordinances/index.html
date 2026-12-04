@@ -47,15 +47,19 @@
         <div id="oa-deep-stack-popover" class="oa-deep-popover" popover>
           <div class="oa-deep-popover-header">
             <span>Forest OS Understory &middot; STIM-Aligned Stack</span>
-            <span>AGPL-3.0</span>
+            <span>AGPL-3.0-only</span>
           </div>
+          <a href="../boundary/index.html" class="oa-deep-popover-item">
+            <strong>Determination &amp; License Boundary</strong>
+            <span>What Open Arbor is &amp; is not, zero-CRM rule, and AGPL-3.0-only / CC0-1.0 split.</span>
+          </a>
           <a href="../tools/index.html" class="oa-deep-popover-item">
             <strong>41-Tool Forestry &amp; LiDAR Workbench</strong>
-            <span>Point clouds, dendrochronology, fire behavior, and core ESM calculators.</span>
+            <span>4 Core ESM calculators plus 37 cataloged external open-source packages.</span>
           </a>
           <a href="../mcp/index.html" class="oa-deep-popover-item">
-            <strong>MCP Agent Server Playground</strong>
-            <span>JSON-RPC 2.0 inspector so AI agents run verified math instead of guessing.</span>
+            <strong>Connect Your Agent (Unified MCP)</strong>
+            <span>One MCP connection, 1-click harness setup, and Steward Agent Pack.</span>
           </a>
           <a href="../spec/index.html" class="oa-deep-popover-item">
             <strong>RAP-Spec v2.0 &amp; 200-Yr Vault</strong>
@@ -90,12 +94,13 @@
           <span class="eyebrow">Open Arbor Alliance Commons &middot; Declarative Statutory Law</span>
           <h1 id="main-content" tabindex="-1">Municipal Tree Ordinance Commons &amp; Live Schema Validator</h1>
           <p class="subtitle">
-            8 encoded municipalities across Central Texas and Rogue Valley, Oregon, governed by <code>schemas/municipal-ordinance.schema.json</code> with zero hardcoded city branches.
+            8 encoded municipalities across Central Texas and Rogue Valley, Oregon (6 <code>Full_Rule_Record</code> + 2 <code>Threshold_And_Fee_Record</code> entries in <code>data/ordinances/*.json</code>, <code>CC0-1.0</code>, verified 2026-10-23), governed by <code>schemas/municipal-ordinance.schema.json</code> with zero hardcoded city branches.
           </p>
         </div>
         <div class="header-actions">
           <a href="#ordinance-validator-section" class="btn btn-primary">Open Live Schema Validator</a>
           <a href="../demo/index.html" class="btn btn-outline">Test in Live Engine Demo</a>
+          <a href="../boundary/index.html" class="btn btn-outline">Boundary Contract</a>
         </div>
       </div>
     </section>
@@ -107,29 +112,29 @@
           <h2 id="commons-matrix-heading">8-City Municipal Ordinance Commons Matrix</h2>
         </div>
         <p class="subtitle">
-          Compare regulated DBH thresholds, heritage tree classifications, replacement ratios, cash-in-lieu mitigation fees, and seasonal <em>Ceratocystis fagacearum</em> (Oak Wilt) vector restrictions across Central Texas and Southern Oregon. Click <strong>Inspect Raw JSON</strong> on any row to load that municipality into the live validator below.
+          Compare regulated DBH thresholds, heritage tree classifications, replacement ratios, cash-in-lieu mitigation fees, and seasonal <em>Ceratocystis fagacearum</em> / <em>Bretziella fagacearum</em> (Oak Wilt) vector restrictions across Central Texas and Southern Oregon (<code>data/ordinances/central_texas_ordinances.json</code> &amp; <code>rogue_valley_oregon_ordinances.json</code>, <code>CC0-1.0</code>). Click <strong>Inspect Raw JSON</strong> on any row to inspect full section citations and <code>UNVERIFIED</code> sub-sections.
         </p>
 
         <div class="metric-grid metric-grid-4" id="ordinances-summary-metrics">
           <div class="metric-box highlight-box">
             <span class="metric-label">Encoded Jurisdictions</span>
             <strong class="metric-value text-accent" id="metric-muni-total">8 Cities</strong>
-            <span class="metric-sub">5 Central Texas + 3 Rogue Valley, OR</span>
+            <span class="metric-sub">5 Central Texas + 3 Rogue Valley, OR (verified 2026-10-23)</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">Verified Full-Rule Statutes</span>
             <strong class="metric-value" id="metric-muni-verified">6 Cities</strong>
-            <span class="metric-sub">Complete plan_rules &amp; permit triggers</span>
+            <span class="metric-sub">Austin, Georgetown, Liberty Hill, Ashland, Medford, Grants Pass</span>
           </div>
           <div class="metric-box">
-            <span class="metric-label">Contains Unverified Fields</span>
+            <span class="metric-label">Threshold &amp; Fee Records Only</span>
             <strong class="metric-value" id="metric-muni-unverified">2 Cities</strong>
-            <span class="metric-sub">Flagged for primary statutory review</span>
+            <span class="metric-sub">Cedar Park &amp; Round Rock (<code>UNVERIFIED</code> sub-rules flagged)</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">Schema Conformance</span>
             <strong class="metric-value text-accent">Draft 2020-12</strong>
-            <span class="metric-sub">Prototype-pollution hardened</span>
+            <span class="metric-sub"><code>schemas/municipal-ordinance.schema.json</code> (CC0-1.0)</span>
           </div>
         </div>
 
@@ -256,7 +261,7 @@
           Open Arbor v2.2 &middot; Open Arbor Alliance &middot; Municipal Tree Ordinance Commons &middot; Declarative JSON Schema Draft 2020-12 &middot; Zero Vendor Lock-In.
         </p>
         <p>
-          AGPL-3.0 for the engine and CC0-1.0 for schemas and data &middot; <a href="../LICENSE">LICENSE</a> &middot; <a href="../LICENSE-DATA">LICENSE-DATA</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+          Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
         </p>
       </div>
     </footer>

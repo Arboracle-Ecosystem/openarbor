@@ -3,10 +3,11 @@ node_modules/
 .DS_Store
 out/
 
-# Marketing and public drafts — never push to public repo
+# Marketing, internal directives, and secrets — never push to public repo
 marketing/
 directives/
 HERMES_*.md
+OPENARBOR_FRONTEND_*.md
 *.swp
 *.log
 *.env
@@ -16,7 +17,17 @@ HERMES_*.md
 *.pat
 
 # Internal strategy and brand docs — not for public repo
-docs/
+docs/*
+!docs/manifest.json
+!docs/START_WHAT_OPEN_ARBOR_IS.md
+!docs/START_QUICKSTART.md
+!docs/CONTRIBUTING_ORDINANCES.md
+!docs/TOOLS_DIRECTORY.md
+!docs/DOCUMENTATION_ARCHITECTURE.md
+!docs/LAYERS.md
+!docs/13_RAP_PRACTICE_SPECIFICATION_v1.md
+!docs/13_RCA_PRACTICE_SPECIFICATION_v1.md
+!docs/16_RAP_AND_RAPPER_ARCHITECTURE.md
 
 # But keep these public-facing
 !.gitignore

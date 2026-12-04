@@ -1,5 +1,5 @@
 /**
- * Open Arbor v2.0 Mobile-First Web Field Tool & Multi-Page Bundle Entrypoint
+ * Open Arbor v2.2 Mobile-First Web Field Tool & Multi-Page Bundle Entrypoint
  * Bundles the certified Open Arbor engines (rootZone, ordinanceEngine,
  * ecosystemBenefits, rapEngine, leoRapEngine, soilFunction, fieldObservationLog)
  * and bioregional municipal ordinance datasets without modifying any engine logic under src/ or data/.
@@ -22,6 +22,7 @@ import {
   renderSiteMapSVG,
   estimateRootZoneRemediation,
   statusLabel,
+  isOakSpecies,
 } from '../src/core/ordinanceEngine.js';
 
 import {
@@ -286,7 +287,7 @@ export function encodePlusCode(lat, lng) {
 }
 
 /**
- * Run the full Open Arbor v2.0 deterministic pipeline on an RAP_v2 assessment
+ * Run the full Open Arbor v2.2 deterministic pipeline on an RAP_v2 assessment
  * and municipal ordinance context. Used by both the browser UI and parity verification.
  */
 export function evaluateCompleteFieldCase(assessment, options = {}) {
@@ -1556,6 +1557,7 @@ export function initFieldToolUI() {
       const stCrz = el('sticky-crz-val');
       const stRep = el('sticky-replacement-val');
       const stCash = el('sticky-cash-val');
+      const stSrc = el('sticky-source-val');
       if (stStatus) stStatus.textContent = `${sticky.status} (${sticky.permit_required})`;
       if (stDbh) stDbh.textContent = imp ? sticky.dbh : fmtDualInCm(bio.dbh_inches, bio.dbh_cm);
       if (stCrz) stCrz.textContent = imp ? sticky.crz : fmtDualFtM(res.rootZones.crz.radius_feet, res.rootZones.crz.radius_meters);
@@ -1565,6 +1567,7 @@ export function initFieldToolUI() {
           : fmtDualInCm(mitIfRemoved?.replacement_inches_owed || 0);
       }
       if (stCash) stCash.textContent = sticky.cash_in_lieu;
+      if (stSrc) stSrc.textContent = `${muni?.ordinance_numbers || 'Municipal Code'}; ANSI A300 (Part 5)-2019 § 55`;
     }
 
     // D5. Provenance Surface & "What this record does not know" Panel
@@ -1711,10 +1714,10 @@ export function initFieldToolUI() {
               </thead>
               <tbody>
                 <tr>
-                  <td><strong class="oa-valuation-appraisal-val">$${val.ctla_10th_ed_depreciated_usd.toLocaleString()}</strong> <span class="oa-model-assumption-note">CTLA Trunk Formula model (assumes $65/sq in regional cost)</span></td>
-                  <td><span class="oa-valuation-hypothesis-val">$${val.holobiont_200yr_biological_equity_usd.toLocaleString()}</span> <span class="oa-model-assumption-note">Experimental 200-yr holobiont model (${val.veteran_keystone_habitat_multiplier}x keystone; uncalibrated survival curve)</span></td>
-                  <td>${age.estimated_age_years} yrs (${age.site_condition})</td>
-                  <td>${fmtDualGallons(eco.avoided_runoff_gallons_yr, '/yr')} | ${eco.cooling_savings_kwh_yr} kWh/yr | ${fmtDualMassFromLbs(eco.carbon_storage_lbs, ' C')} ($${eco.total_annual_benefits_usd}/yr Nowak model)</td>
+                  <td><strong class="oa-valuation-appraisal-val">$${val.ctla_10th_ed_depreciated_usd.toLocaleString()}</strong> <span class="oa-model-assumption-note">CTLA 10th Ed. (2018) Ch. 6 Trunk Formula model ($75/sq in default cost)</span></td>
+                  <td><span class="oa-valuation-hypothesis-val">$${val.holobiont_200yr_biological_equity_usd.toLocaleString()}</span> <span class="oa-model-assumption-note">Experimental 200-yr holobiont model (RAP-Spec v2.0 § 4; ${val.veteran_keystone_habitat_multiplier}x keystone; uncalibrated survival curve)</span></td>
+                  <td>${age.estimated_age_years} yrs (${age.site_condition}; White 1998 FCIN12)</td>
+                  <td>${fmtDualGallons(eco.avoided_runoff_gallons_yr, '/yr')} | ${eco.cooling_savings_kwh_yr} kWh/yr | ${fmtDualMassFromLbs(eco.carbon_storage_lbs, ' C')} ($${eco.total_annual_benefits_usd}/yr; Nowak 1994, 2006; Xiao et al. 2000; McPherson &amp; Simpson 1999)</td>
                 </tr>
               </tbody>
             </table>
@@ -1725,7 +1728,7 @@ export function initFieldToolUI() {
           <h3>Practitioner Evidentiary Attestation &amp; Signature Block</h3>
           <p>
             <strong>Practitioner Name:</strong> ${escapeUiHtml(el('input-assessor-name')?.value.trim() || 'George Steward')} &nbsp;|&nbsp;
-            <strong>Credential:</strong> ${escapeUiHtml(el('input-assessor-credential')?.value.trim() || 'ISA Certified Arborist TX-362025A')}
+            <strong>Credential:</strong> ${escapeUiHtml(el('input-assessor-credential')?.value.trim() || 'ISA Certified Arborist TX-362025A')} &nbsp;|&nbsp;
             <strong>Assessment Date:</strong> ${sb.assessment_date || '2026-10-28'}
           </p>
           <div style="margin: 8px 0;"><strong>Canonical Evidence SHA-256:</strong> ${renderExpandableHashHtml(res.compiledReport.sha256)}</div>
@@ -1786,18 +1789,22 @@ export function initFieldToolUI() {
           <div class="metric-box">
             <span class="metric-label">Protected Threshold</span>
             <strong class="metric-value">${protThreshStr} DBH</strong>
+            <span class="metric-sub">${escapeUiHtml(muni.ordinance_numbers)} (verified ${escapeUiHtml(muni.last_verified_date || '2026-10-23')})</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">Heritage Threshold</span>
             <strong class="metric-value">${heritThreshStr} DBH</strong>
+            <span class="metric-sub">${escapeUiHtml(muni.ordinance_numbers)}</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">Multi-Stem Formula</span>
             <strong class="metric-value">${muni.plan_rules?.survey?.multi_trunk || 'quadratic'}</strong>
+            <span class="metric-sub">${escapeUiHtml(muni.plan_rules?.survey?.citation || 'ANSI A300 (Part 9)-2017 / CTLA 10th Ed.')}</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">CRZ Disturbance Trigger</span>
             <strong class="metric-value">${muni.plan_rules?.root_zone?.removal_if_disturbed_pct ? `&gt;${muni.plan_rules.root_zone.removal_if_disturbed_pct}% = Removal` : imp ? '1.0 ft / in DBH' : '0.12 m / cm DBH (1.0 ft/in)'}</strong>
+            <span class="metric-sub">${escapeUiHtml(muni.plan_rules?.root_zone?.citation || 'ANSI A300 (Part 5)-2019 § 55')}</span>
           </div>
         </div>
         <p class="muni-subtext"><strong>Oak Wilt &amp; Pruning:</strong> ${oakWindowText}</p>
@@ -1852,17 +1859,17 @@ export function initFieldToolUI() {
         <div class="metric-box">
           <span class="metric-label">Critical Root Zone (CRZ)</span>
           <strong class="oa-determination-value">${fmtDualFtM(res.rootZones.crz.radius_feet, res.rootZones.crz.radius_meters)}</strong>
-          <span class="metric-sub">${fmtDualAreaSqftSqm(res.rootZones.crz.area_sqft, res.rootZones.crz.area_sqm)}</span>
+          <span class="metric-sub">${fmtDualAreaSqftSqm(res.rootZones.crz.area_sqft, res.rootZones.crz.area_sqm)} &middot; ANSI A300 (Part 5)-2019 &sect; 55; ${escapeUiHtml(muni?.plan_rules?.root_zone?.citation || muni?.ordinance_numbers || 'Municipal code')}</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Structural Root Zone (SRZ)</span>
           <strong class="oa-determination-value">${fmtDualFtM(res.rootZones.srz.radius_feet, res.rootZones.srz.radius_meters)}</strong>
-          <span class="metric-sub">AS 4970 Windthrow Plate</span>
+          <span class="metric-sub">AS 4970-2009 &sect; 3.3.5; Mattheck &amp; Breloer (1994)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Tree Influence Zone (TIZ)</span>
           <strong class="oa-determination-value">${fmtDualFromMeters(bio.root_zones.tiz_radius_meters)} radius</strong>
-          <span class="metric-sub">${fmtDualAreaFromSqm(bio.root_zones.tiz_area_sqm)} Holobiont Footprint</span>
+          <span class="metric-sub">${fmtDualAreaFromSqm(bio.root_zones.tiz_area_sqm)} Holobiont Footprint (1.5x CRZ; Open Arbor RAP-Spec v2.0, 2026, &sect; 3.2)</span>
         </div>
       </div>
 
@@ -1907,57 +1914,58 @@ export function initFieldToolUI() {
     el('verdict-valuation-body').innerHTML = `
       <div class="metric-grid metric-grid-4">
         <div class="metric-box">
-          <span class="metric-label">Regional Appraisal Model (CTLA 10th Ed.)</span>
+          <span class="metric-label">Regional Appraisal Model (CTLA 10th Ed., 2018)</span>
           <strong class="oa-valuation-appraisal-val">$${val.ctla_10th_ed_depreciated_usd.toLocaleString()}</strong>
-          <span class="oa-model-assumption-note">Trunk Formula model ($65/sq in regional base; Allometric structural estimate: $${eco.structural_value_usd.toLocaleString()})</span>
+          <span class="oa-model-assumption-note">CTLA 10th Ed. (2018) Ch. 6 Trunk Formula model ($75/sq in default base; allometric structural estimate: $${eco.structural_value_usd.toLocaleString()})</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Experimental Ecosystem Hypothesis (200-Yr Holobiont)</span>
           <strong class="oa-valuation-hypothesis-val">$${val.holobiont_200yr_biological_equity_usd.toLocaleString()}</strong>
-          <span class="oa-model-assumption-note">Uncalibrated 200-yr survival model (${val.veteran_keystone_habitat_multiplier}x keystone multiplier; ${val.inversion_ratio}x CTLA; see docs/LAYERS.md)</span>
+          <span class="oa-model-assumption-note">Uncalibrated 200-yr survival model (RAP-Spec v2.0 &sect; 4; ${val.veteran_keystone_habitat_multiplier}x keystone multiplier; ${val.inversion_ratio}x CTLA; see docs/LAYERS.md)</span>
         </div>
         <div class="metric-box">
-          <span class="metric-label">John White (FCIN12) Est. Age</span>
+          <span class="metric-label">John White (1998, FCIN12) Est. Age</span>
           <strong class="metric-value">${age.estimated_age_years} yrs</strong>
-          <span class="metric-sub">Adjusted Factor: ${age.adjusted_growth_factor} (${age.site_condition})</span>
+          <span class="metric-sub">Adjusted Factor: ${age.adjusted_growth_factor} (${age.site_condition}; UK Forestry Commission FCIN12)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Mattheck Shell Stability (t/R)</span>
           <strong class="metric-value">${bio.biomechanics.sound_shell_thickness_ratio_t_over_r}</strong>
           <span class="badge ${mattheckClass}">${bio.biomechanics.mattheck_criterion_satisfied ? 't/R &gt;= 0.30 Sound' : 't/R &lt; 0.30 Thinning'}</span>
+          <span class="metric-sub">Mattheck &amp; Breloer (1994), HMSO Research Note No. 4, &sect; 4.2</span>
         </div>
       </div>
 
-      <h3 class="sub-heading">Annual &amp; 20-Year Allometric Ecosystem Services (Nowak / McPherson / Xiao)</h3>
+      <h3 class="sub-heading">Annual &amp; 20-Year Allometric Ecosystem Services (Nowak / Cairns / Xiao / McPherson)</h3>
       <div class="metric-grid metric-grid-4">
         <div class="metric-box">
           <span class="metric-label">Carbon Stored</span>
           <strong class="metric-value">${fmtDualMassFromLbs(eco.carbon_storage_lbs)}</strong>
-          <span class="metric-sub">$${eco.carbon_storage_value_usd.toLocaleString()} (${fmtDualMassFromLbs(eco.co2_equivalent_lbs_yr, ' CO2/yr')})</span>
+          <span class="metric-sub">$${eco.carbon_storage_value_usd.toLocaleString()} (${fmtDualMassFromLbs(eco.co2_equivalent_lbs_yr, ' CO2/yr')}; Nowak 1994; Cairns et al. 1997)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Stormwater Intercepted</span>
           <strong class="metric-value">${fmtDualGallons(eco.avoided_runoff_gallons_yr, '/yr')}</strong>
-          <span class="metric-sub">Canopy Cover: ${fmtDualAreaSqftSqm(eco.canopy_cover_sqft)}</span>
+          <span class="metric-sub">Canopy Cover: ${fmtDualAreaSqftSqm(eco.canopy_cover_sqft)} (Xiao et al. 2000)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Cooling &amp; Air Quality</span>
           <strong class="metric-value">${eco.cooling_savings_kwh_yr} kWh/yr</strong>
-          <span class="metric-sub">${fmtDualMassFromLbs(eco.pollution_removal_lbs_yr, '/yr')} pollutants removed</span>
+          <span class="metric-sub">${fmtDualMassFromLbs(eco.pollution_removal_lbs_yr, '/yr')} pollutants removed (McPherson &amp; Simpson 1999; Nowak et al. 2006)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Projected 20-Yr Service Value</span>
           <strong class="metric-value">$${eco.projected_20yr_benefits_usd.toLocaleString()}</strong>
-          <span class="metric-sub">$${eco.total_annual_benefits_usd}/yr direct annual flow</span>
+          <span class="metric-sub">$${eco.total_annual_benefits_usd}/yr flow (Nowak 1994 / McPherson &amp; Simpson 1999; src/core/ecosystemBenefits.js)</span>
         </div>
       </div>
 
-      <h3 class="sub-heading">5-Year Practice Economics: Regenerative Stewardship vs. One-Time Tree Removal</h3>
+      <h3 class="sub-heading">5-Year Practice Economics (Layer 3 Hypothesis: Open Arbor RAP-Spec v2.0, 2026, &sect; 5 &amp; docs/LAYERS.md)</h3>
       <div tabindex="0" role="region" aria-label="5-Year Practice Economics Comparison" class="table-wrapper">
         <table class="data-table" style="--label-1: 'Practice Model'; --label-2: '5-Yr Gross Revenue'; --label-3: 'Practitioner Net Margin'; --label-4: 'Recurring Revenue Share'; --label-5: 'Client Holobiont Equity Impact';">
           <thead>
             <tr>
-              <th scope="col">Practice Model</th>
+              <th scope="col">Practice Model (src/core/rapEngine.js)</th>
               <th scope="col">5-Yr Gross Revenue</th>
               <th scope="col">Practitioner Net Margin</th>
               <th scope="col">Recurring Revenue Share</th>
@@ -1966,14 +1974,14 @@ export function initFieldToolUI() {
           </thead>
           <tbody>
             <tr>
-              <th scope="row">RAP 5-Year Regenerative Stewardship</th>
+              <th scope="row">RAP 5-Year Regenerative Stewardship (Illustrative Baseline)</th>
               <td>$${econ.regenerative_stewardship_model.five_year_gross_revenue_usd.toLocaleString()}</td>
               <td><strong class="text-accent">$${econ.regenerative_stewardship_model.net_practitioner_margin_usd.toLocaleString()} (${econ.comparison.margin_multiplier}x)</strong></td>
               <td>${econ.regenerative_stewardship_model.recurring_revenue_share_pct}%</td>
-              <td>Preserves <strong>$${econ.regenerative_stewardship_model.client_biological_equity_preserved_usd.toLocaleString()}</strong></td>
+              <td>Preserves <strong>$${econ.regenerative_stewardship_model.client_biological_equity_preserved_usd.toLocaleString()}</strong> (200-yr hypothesis)</td>
             </tr>
             <tr>
-              <th scope="row">Legacy Contractor Removal Bid</th>
+              <th scope="row">Legacy Contractor Removal Bid (Illustrative Baseline)</th>
               <td>$${econ.legacy_removal_model.one_time_gross_bid_usd.toLocaleString()}</td>
               <td>$${econ.legacy_removal_model.net_practitioner_margin_usd.toLocaleString()}</td>
               <td>0%</td>
@@ -1983,27 +1991,27 @@ export function initFieldToolUI() {
         </table>
       </div>
 
-      <h3 class="sub-heading">Engine-Scaled Pneumatic Rhizosphere &amp; Bio-Amendment Bill of Materials</h3>
+      <h3 class="sub-heading">Engine-Scaled Pneumatic Rhizosphere &amp; Bio-Amendment Bill of Materials (ANSI A300 (Part 2)-2018 &sect; 14; Smiley 2008)</h3>
       <div class="metric-grid metric-grid-4">
         <div class="metric-box">
           <span class="metric-label">Decompacted Soil Volume</span>
           <strong class="metric-value">${fmtDualSoilVolFromM3(bio.rhizosphere_prescription.total_decompacted_soil_m3)}</strong>
-          <span class="metric-sub">AirSpade @ ${fmtDualPressureFromPsi(bio.rhizosphere_prescription.operating_pressure_psi)}</span>
+          <span class="metric-sub">AirSpade @ ${fmtDualPressureFromPsi(bio.rhizosphere_prescription.operating_pressure_psi)} (ANSI A300 (Part 2)-2018 &sect; 14; Smiley 2008)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Pre-Charged Biochar</span>
           <strong class="metric-value">${fmtDualBiocharFromLiters(bio.rhizosphere_prescription.amendments.precharged_biochar_liters)}</strong>
-          <span class="metric-sub">Humate: ${fmtDualMassFromKg(bio.rhizosphere_prescription.amendments.fungal_humate_kg)}</span>
+          <span class="metric-sub">Humate: ${fmtDualMassFromKg(bio.rhizosphere_prescription.amendments.fungal_humate_kg)} (RAP-Spec v2.0 &sect; 4 8% V_total / 1.5 kg/m3)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Fungal Compost</span>
           <strong class="metric-value">${fmtDualSoilVolFromM3(bio.rhizosphere_prescription.amendments.fungal_compost_m3)}</strong>
-          <span class="metric-sub">SGR Relief Ratio: ${bio.rhizosphere_prescription.vascular_constriction_relief_ratio}</span>
+          <span class="metric-sub">SGR Relief Ratio: ${bio.rhizosphere_prescription.vascular_constriction_relief_ratio} (RAP-Spec v2.0 &sect; 4 15% V_total)</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Ramial Woodchip Mulch</span>
           <strong class="metric-value">${fmtDualSoilVolFromM3(bio.rhizosphere_prescription.amendments.ramial_woodchip_mulch_m3)}</strong>
-          <span class="metric-sub">${fmtDualFromCm(8)} horizon across TIZ</span>
+          <span class="metric-sub">${fmtDualFromCm(8)} horizon across TIZ (ISA BMP Soil Mgmt 2014; RAP-Spec v2.0 &sect; 4)</span>
         </div>
       </div>
     `;
@@ -2126,22 +2134,22 @@ export function initFieldToolUI() {
           <div class="metric-box highlight-box">
             <span class="metric-label">Stage 1 Day-1 Root-Collar Triage</span>
             <strong class="metric-value text-accent">$${stage1.client_price_usd.toLocaleString()}</strong>
-            <span class="metric-sub">${tr.day_one_undercuts_removal ? `Saves $${tr.day_one_savings_vs_removal_usd.toLocaleString()} vs. Day-1 removal` : 'Immediate diagnostic &amp; collar relief'}</span>
+            <span class="metric-sub">${tr.day_one_undercuts_removal ? `Saves $${tr.day_one_savings_vs_removal_usd.toLocaleString()} vs. modeled Day-1 removal` : 'Immediate diagnostic &amp; collar relief'} (Open Arbor RAP-Spec v2.0, 2026, &sect; 5; src/core/leoRapEngine.js)</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">One-Time Chainsaw Removal</span>
             <strong class="metric-value">$${tr.removal_bid_usd.toLocaleString()}</strong>
-            <span class="metric-sub">Plus $${(mitIfRemoved?.cash_in_lieu_usd || 0).toLocaleString()} city mitigation exposure</span>
+            <span class="metric-sub">Plus $${(mitIfRemoved?.cash_in_lieu_usd || 0).toLocaleString()} city mitigation exposure (${escapeUiHtml(mitIfRemoved?.citation || muni?.ordinance_numbers || 'Municipal code')})</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">5-Year Arborist Net Margin Advantage</span>
             <strong class="metric-value text-accent">${tr.net_margin_multiplier}x ($${tr.full_5yr_practitioner_net_usd.toLocaleString()})</strong>
-            <span class="metric-sub">vs. $${tr.removal_practitioner_net_usd.toLocaleString()} one-time removal net</span>
+            <span class="metric-sub">vs. $${tr.removal_practitioner_net_usd.toLocaleString()} removal net (illustrative Layer 3 hypothesis; docs/LAYERS.md)</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">Vadose Soil Sponge Capacity</span>
             <strong class="metric-value">${fmtDualGallons(sp.storm_1in_capture_gallons)}${stormLabel}</strong>
-            <span class="metric-sub">${fmtDualGallons(sp.som_sponge_capacity_gallons)} SOM reserve (${escapeUiHtml(sp.infiltration_class)})</span>
+            <span class="metric-sub">${fmtDualGallons(sp.som_sponge_capacity_gallons)} SOM reserve (${escapeUiHtml(sp.infiltration_class)}; USDA NRCS 2014; src/core/soilFunction.js)</span>
           </div>
         </div>
 
@@ -2591,8 +2599,565 @@ export function initFieldToolUI() {
   }
 }
 
+function escapeSvgText(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatCompactMeasure(n) {
+  const rounded = Math.round(Number(n || 0) * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+function formatMonthsWindow(months) {
+  const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const allowed = new Set(months || []);
+  const restricted = [];
+  for (let m = 1; m <= 12; m += 1) {
+    if (!allowed.has(m)) restricted.push(m);
+  }
+  if (restricted.length === 0) return null;
+  const first = names[restricted[0] - 1];
+  const last = names[restricted[restricted.length - 1] - 1];
+  if (restricted[0] === 2 && restricted[restricted.length - 1] === 6) {
+    return 'restricts non-emergency oak pruning from February 1 through June 30 to prevent oak wilt';
+  }
+  const permittedFirst = names[(months[0] || 1) - 1];
+  const permittedLast = names[(months[months.length - 1] || 1) - 1];
+  return `restricts oak pruning outside the ${permittedFirst} through ${permittedLast} window (${first} through ${last} closed) to prevent oak wilt`;
+}
+
+function renderSurveyCrossSectionPlate({
+  speciesCommon,
+  dbhIn,
+  dbhCm,
+  crzFt,
+  crzMeters,
+  tpzFt,
+  srzFt,
+  srzMeters,
+}) {
+  const dbhText = formatCompactMeasure(dbhIn);
+  const crzText = formatCompactMeasure(crzFt);
+  const srzText = formatCompactMeasure(srzFt);
+  const dbhCmText = formatCompactMeasure(dbhCm);
+
+  const ratio = Math.max(0, Math.min(1, (Number(dbhIn) - 6) / 54));
+  const crownRx = Math.round(68 + ratio * 96);
+  const crownRy = Math.round(40 + ratio * 26);
+  const leftRx = Math.round(crownRx * 0.75);
+  const rightRx = Math.round(crownRx * 0.72);
+  const subRy = Math.round(crownRy * 0.84);
+  const trunkHalf = Math.round(10 + ratio * 14);
+  const flareHalf = Math.round(trunkHalf + 12 + ratio * 10);
+
+  const crzHalfPx = Math.round(Math.max(84, Math.min(256, 84 + ((Number(crzFt) - 6) / 54) * 172)));
+  const srzRatio = Number(crzFt) > 0 ? Number(srzFt) / Number(crzFt) : 0.35;
+  const srzHalfPx = Math.round(Math.max(32, Math.min(crzHalfPx - 20, crzHalfPx * srzRatio)));
+
+  const leftCrzX = 320 - crzHalfPx;
+  const rightCrzX = 320 + crzHalfPx;
+  const leftSrzX = 320 - srzHalfPx;
+  const calLeft = 320 - trunkHalf - 3;
+  const calRight = 320 + trunkHalf + 3;
+  const leaderEnd = Math.min(392, calRight + 36);
+  const labelX = leaderEnd + 6;
+
+  const safeSpecies = escapeSvgText(speciesCommon);
+  const aria = `${safeSpecies} architectural cross-section: ${dbhText} in DBH, ${crzText} ft CRZ and TPZ radius, ${srzText} ft SRZ windthrow plate`;
+
+  return `<svg class="oa-survey-plate" viewBox="0 0 640 320" role="img" aria-label="${aria}">
+  <title>${safeSpecies} (${dbhText} in DBH) Root Protection Cross-Section</title>
+  <desc>Survey elevation citing ANSI A300 (Part 9)-2017 Sec. 93.4, ANSI A300 (Part 5)-2019 Sec. 55, and AS 4970-2009 Sec. 3.3.5.</desc>
+  <rect x="0" y="0" width="640" height="320" fill="#FAF7F0" />
+  <line x1="320" y1="16" x2="320" y2="296" stroke="#C9C0B2" stroke-width="1" stroke-dasharray="3 3" />
+  <ellipse cx="${320 - Math.round(crownRx * 0.25)}" cy="96" rx="${leftRx}" ry="${subRy}" fill="#EBF1F3" fill-opacity="0.45" stroke="#2D5F73" stroke-width="1.25" stroke-dasharray="4 3" />
+  <ellipse cx="${320 + Math.round(crownRx * 0.25)}" cy="98" rx="${rightRx}" ry="${subRy}" fill="#EBF1F3" fill-opacity="0.45" stroke="#2D5F73" stroke-width="1.25" stroke-dasharray="4 3" />
+  <ellipse cx="320" cy="86" rx="${crownRx}" ry="${crownRy}" fill="#EBF1F3" fill-opacity="0.45" stroke="#2D5F73" stroke-width="1.25" stroke-dasharray="4 3" />
+  <path d="M ${320 - trunkHalf} 106 L ${320 - Math.max(8, trunkHalf - 2)} 164 Q ${320 - trunkHalf} 182 ${320 - flareHalf} 188 L ${320 + flareHalf} 188 Q ${320 + trunkHalf} 182 ${320 + Math.max(8, trunkHalf - 2)} 164 L ${320 + trunkHalf} 106 Z" fill="#ECE6D8" stroke="#1D2521" stroke-width="1.75" />
+  <line x1="${calLeft}" y1="136" x2="${calRight}" y2="136" stroke="#1D2521" stroke-width="1.5" />
+  <line x1="${calLeft}" y1="132" x2="${calLeft}" y2="140" stroke="#1D2521" stroke-width="1.5" />
+  <line x1="${calRight}" y1="132" x2="${calRight}" y2="140" stroke="#1D2521" stroke-width="1.5" />
+  <line x1="${calRight}" y1="136" x2="${leaderEnd}" y2="136" stroke="#1D2521" stroke-width="1" />
+  <text x="${labelX}" y="140" font-size="13" font-weight="700" fill="#1D2521">DBH ${dbhText} in (${dbhCmText} cm) at 4.5 ft</text>
+  <line x1="24" y1="188" x2="616" y2="188" stroke="#1D2521" stroke-width="2" />
+  <text x="24" y="180" font-size="12" fill="#5E665F">Grade 0.0</text>
+  <rect x="${leftCrzX}" y="194" width="${crzHalfPx * 2}" height="62" fill="#EBF1F3" stroke="#2D5F73" stroke-width="1.75" />
+  <rect x="${leftSrzX}" y="196" width="${srzHalfPx * 2}" height="36" fill="#F7EAE6" stroke="#B4472D" stroke-width="2" />
+  <line x1="${320 - Math.round(srzHalfPx * 0.25)}" y1="188" x2="${320 - Math.round(srzHalfPx * 0.85)}" y2="220" stroke="#9A3720" stroke-width="1.5" opacity="0.7" />
+  <line x1="${320 + Math.round(srzHalfPx * 0.25)}" y1="188" x2="${320 + Math.round(srzHalfPx * 0.85)}" y2="220" stroke="#9A3720" stroke-width="1.5" opacity="0.7" />
+  <line x1="320" y1="188" x2="320" y2="226" stroke="#9A3720" stroke-width="1.5" opacity="0.7" />
+  <text x="320" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3720">SRZ plate: ${srzText} ft (${Number(srzMeters).toFixed(2)} m)</text>
+  <line x1="${leftCrzX}" y1="274" x2="${rightCrzX}" y2="274" stroke="#2D5F73" stroke-width="1.5" />
+  <line x1="${leftCrzX}" y1="266" x2="${leftCrzX}" y2="282" stroke="#2D5F73" stroke-width="1.5" />
+  <line x1="${rightCrzX}" y1="266" x2="${rightCrzX}" y2="282" stroke="#2D5F73" stroke-width="1.5" />
+  <text x="320" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#234B5B">CRZ / TPZ radius: ${crzText} ft (${Number(crzMeters).toFixed(2)} m)</text>
+</svg>`;
+}
+
+export function initRootDeterminationInstrument() {
+  if (typeof document === 'undefined') return;
+  const rootEl = document.getElementById('oa-determination-instrument');
+  if (!rootEl) return;
+
+  const form = document.getElementById('oa-determination-form');
+  const speciesSelect = document.getElementById('oa-species-select');
+  const dbhInput = document.getElementById('oa-dbh-input');
+  const citySelect = document.getElementById('oa-city-select');
+
+  const verdictEl = document.getElementById('oa-verdict-headline');
+  const outStatus = document.getElementById('oa-out-status');
+  const outCrz = document.getElementById('oa-out-crz');
+  const outTpz = document.getElementById('oa-out-tpz');
+  const outSrz = document.getElementById('oa-out-srz');
+  const outMitigation = document.getElementById('oa-out-mitigation');
+  const plateStage = document.getElementById('oa-cross-section-plate');
+  const plateCaption = document.getElementById('oa-plate-caption');
+  const sourceLineEl = document.getElementById('oa-source-line');
+
+  const answerRuleEl = document.getElementById('oa-answer-rule');
+  const answerRootEl = document.getElementById('oa-answer-root');
+  const answerGapsEl = document.getElementById('oa-answer-gaps');
+  const answerGapsRow = document.getElementById('oa-answer-gaps-row');
+
+  const provPanel = document.getElementById('qc-provenance-panel');
+  const provSectionEl = document.getElementById('oa-prov-section');
+  const provThresholdsEl = document.getElementById('oa-prov-thresholds');
+  const provStatusEl = document.getElementById('oa-prov-status');
+  const provGapsEl = document.getElementById('oa-prov-gaps');
+
+  const openDemoLink = document.getElementById('oa-open-demo-link');
+  const openHandoffBtn = document.getElementById('oa-open-handoff-btn');
+  const handoffDialog = document.getElementById('arborist-handoff-dialog');
+  const handoffTextarea = document.getElementById('handoff-message-textarea');
+  const handoffStatus = document.getElementById('handoff-share-status');
+  const copyNoteBtn = document.getElementById('btn-copy-handoff-note');
+  const closeDialogBtn = document.getElementById('btn-close-handoff-dialog');
+
+  let latestHandoffNote = '';
+
+  const setText = (elNode, text) => {
+    if (elNode) elNode.textContent = text;
+  };
+
+  if (handoffDialog) {
+    bindDialogLightDismissFallback(handoffDialog);
+  }
+
+  function evaluateAndRender() {
+    const rawSpecies = String(speciesSelect?.value || 'Live Oak|Quercus virginiana');
+    const [speciesCommon, speciesSci] = rawSpecies.split('|');
+    const parsedDbh = Number(dbhInput?.value);
+    const dbhIn = Number.isFinite(parsedDbh) ? Math.max(1, Math.min(120, parsedDbh)) : 30;
+    const dbhCm = Math.round(dbhIn * 2.54 * 10) / 10;
+    const dbhText = formatCompactMeasure(dbhIn);
+
+    const cityId = String(citySelect?.value || 'tx-austin');
+    const isGeneric = cityId === 'generic';
+    const muni = isGeneric ? null : findMunicipality(cityId);
+    const provenance = muni ? inspectMunicipalityProvenance(muni) : null;
+    const tierKey = isGeneric
+      ? 'generic'
+      : provenance?.record_tier === 'Full_Rule_Record'
+      ? 'full'
+      : 'threshold';
+
+    const crzMultiplier = Number(muni?.plan_rules?.root_zone?.crz_ft_per_inch) || 1.0;
+    const crzMinFt = Number(muni?.plan_rules?.root_zone?.crz_min_ft) || 0;
+    const crz = calculateCRZ(dbhIn, crzMultiplier, crzMinFt);
+    const tpz = calculateTPZ(dbhIn, 'inches', 'US_1_1');
+    const srz = calculateSRZ(null, dbhIn);
+
+    const crzFtText = formatCompactMeasure(crz.radius_feet);
+    const tpzFtText = formatCompactMeasure(tpz.radius_feet);
+    const srzFtText = formatCompactMeasure(srz.radius_feet);
+    const crzSqftText = Math.round(crz.area_sqft).toLocaleString('en-US');
+
+    const woodType = /conifer|softwood/i.test(rawSpecies)
+      ? 'softwood'
+      : /hardwood/i.test(rawSpecies)
+      ? 'hardwood'
+      : null;
+
+    let row = null;
+    let mitigation = null;
+    let protLabel = 'Not determined';
+    let shortCitation = 'ANSI A300 (Part 5)-2019 Sec. 55 and AS 4970-2009 Sec. 3.3.5';
+
+    if (muni) {
+      const evalRows = evaluateTreeInventory(
+        [
+          {
+            tag: 'CHECK-01',
+            species_common: speciesCommon,
+            species_scientific: speciesSci,
+            wood_type: woodType,
+            dbh_inches: dbhIn,
+            removal: false,
+          },
+        ],
+        muni
+      );
+      row = evalRows[0];
+      protLabel = statusLabel(row);
+
+      const evalRemovalRows = evaluateTreeInventory(
+        [
+          {
+            tag: 'CHECK-01',
+            species_common: speciesCommon,
+            species_scientific: speciesSci,
+            wood_type: woodType,
+            dbh_inches: dbhIn,
+            removal: true,
+          },
+        ],
+        muni
+      );
+      mitigation = computeMitigationPlan(evalRemovalRows, muni);
+      shortCitation =
+        muni.id === 'tx-austin'
+          ? 'Austin LDC Sec. 25-8-604 and ECM Sec. 3.5'
+          : muni.permit_triggers_by_work_type?.citation ||
+            muni.mitigation_fee_schedule?.citation ||
+            muni.ordinance_numbers;
+    }
+
+    // 1. Verdict headline & key metrics
+    let verdictText = '';
+    if (isGeneric) {
+      verdictText =
+        'Outside covered cities. Open Arbor computes root protection baselines only and cannot decide local permits.';
+    } else if (row.excepted) {
+      verdictText = `Excepted species in ${muni.name}, ${muni.state}. Local protection thresholds do not cover ${speciesCommon}.`;
+    } else if (!row.protected) {
+      verdictText = `Below protected size in ${muni.name}, ${muni.state}. ${speciesCommon} at ${dbhText} in is under the ${muni.dbh_threshold_inches} in threshold.`;
+    } else if (tierKey === 'threshold') {
+      verdictText = `${protLabel} size in ${muni.name}, ${muni.state}. Confirm permit filing rules with city staff.`;
+    } else {
+      const trigList = row.heritage
+        ? muni.permit_triggers_by_work_type?.heritage || []
+        : muni.permit_triggers_by_work_type?.protected || [];
+      const hasRemoval = trigList.includes('removal');
+      const hasPruning = trigList.includes('pruning');
+      const permitShort =
+        hasRemoval && hasPruning
+          ? 'Removal or regulated pruning requires a permit.'
+          : hasRemoval
+          ? 'Removal requires a permit.'
+          : 'Confirm regulated work triggers with city staff.';
+      verdictText = `${protLabel} tree in ${muni.name}, ${muni.state}. ${permitShort}`;
+    }
+    setText(verdictEl, verdictText);
+
+    if (isGeneric) {
+      setText(outStatus, 'Not determined (no local ordinance loaded)');
+    } else if (row.excepted) {
+      setText(
+        outStatus,
+        `Excepted species (Protected >= ${muni.dbh_threshold_inches} in; Heritage >= ${muni.heritage_threshold_inches} in)`
+      );
+    } else {
+      setText(
+        outStatus,
+        `${protLabel} (Protected >= ${muni.dbh_threshold_inches} in; Heritage >= ${muni.heritage_threshold_inches} in)`
+      );
+    }
+
+    setText(outCrz, `${crzFtText} ft radius (${crzSqftText} sq ft)`);
+    setText(outTpz, `${tpzFtText} ft radius fence line`);
+    setText(outSrz, `${srzFtText} ft radius windthrow plate`);
+
+    const owedLine = mitigation?.lines?.[0] || null;
+    if (isGeneric) {
+      setText(outMitigation, 'Not determined outside covered cities');
+    } else if (!row.protected || row.excepted || !mitigation) {
+      setText(outMitigation, '$0 (not triggered under local thresholds)');
+    } else {
+      const feeUsd = Math.round(mitigation.cash_in_lieu_usd || 0).toLocaleString('en-US');
+      const repIn = formatCompactMeasure(mitigation.replacement_inches_owed || 0);
+      setText(outMitigation, `$${feeUsd} cash in lieu or ${repIn} in replacement (if removed)`);
+    }
+
+    // 2. Live cross-section SVG & caption
+    if (plateStage) {
+      plateStage.innerHTML = renderSurveyCrossSectionPlate({
+        speciesCommon,
+        dbhIn,
+        dbhCm,
+        crzFt: crz.radius_feet,
+        crzMeters: crz.radius_meters,
+        tpzFt: tpz.radius_feet,
+        srzFt: srz.radius_feet,
+        srzMeters: srz.radius_meters,
+      });
+    }
+    setText(
+      plateCaption,
+      `Cross-section for ${speciesCommon} (${dbhText} in DBH): ${crzFtText} ft CRZ radius (${crzSqftText} sq ft), ${tpzFtText} ft TPZ boundary, and ${srzFtText} ft structural root plate.`
+    );
+
+    // 3. Visible source line
+    const sourceText = isGeneric
+      ? `Source: Generic standard (outside covered cities) | ANSI A300 (Part 5)-2019 Sec. 55 and AS 4970-2009 Sec. 3.3.5 | No local ordinance pack loaded (dataset v${DATASET_VERSION} checked ${DATASET_LAST_VERIFIED}).`
+      : `Source: ${muni.name}, ${muni.state} | ${
+          muni.id === 'tx-austin'
+            ? 'City of Austin LDC Title 25, Ch. 25-8, Subch. B (Sec. 25-8-604, Sec. 25-8-643); ECM Sec. 3.5'
+            : muni.ordinance_numbers
+        } | Rule pack v${DATASET_VERSION}, verified ${DATASET_LAST_VERIFIED}.`;
+    setText(sourceLineEl, sourceText);
+
+    // 4. Depth 1 Plain Answer Rows
+    if (answerGapsRow) {
+      answerGapsRow.dataset.provenanceTier = tierKey;
+    }
+
+    // Row 1: What the rule says
+    let ruleAnswer = '';
+    if (isGeneric) {
+      ruleAnswer =
+        'No municipal ordinance is loaded for this location, so Open Arbor cannot state legal protection status, permit triggers, or removal mitigation fees. Check your city or county development code before pruning or removing the tree.';
+    } else if (tierKey === 'threshold') {
+      if (row.excepted) {
+        ruleAnswer = `${muni.name} lists ${speciesCommon} as an excepted species under ${shortCitation}. Work-type permit triggers and site-plan disturbance rules are not verified in this record, so confirm local exemptions with ${muni.name} staff before work starts.`;
+      } else if (!row.protected) {
+        ruleAnswer = `${muni.name} sets protected status at ${muni.dbh_threshold_inches} in DBH under ${shortCitation}, so a ${dbhText} in ${speciesCommon} falls below the encoded size threshold. Work-type permit triggers and site-plan disturbance rules are not verified in this record, so confirm permit requirements with ${muni.name} staff before work starts.`;
+      } else {
+        const rate = owedLine ? owedLine.rate : 0;
+        const feeUsd = Math.round(mitigation?.cash_in_lieu_usd || 0).toLocaleString('en-US');
+        const ratio = owedLine ? owedLine.ratio : 1;
+        ruleAnswer = `${muni.name} classifies a ${dbhText} in ${speciesCommon} as ${protLabel} under ${shortCitation}, with a $${rate}/in ($${feeUsd}) mitigation fee or ${ratio}:1 caliper replacement if removed. Work-type permit triggers and site-plan disturbance rules are not verified in this record, so confirm permit requirements with ${muni.name} staff before work starts.`;
+      }
+    } else {
+      if (row.excepted) {
+        ruleAnswer = `${muni.name} lists ${speciesCommon} as an excepted species under ${shortCitation}, so standard protected and heritage removal thresholds do not apply. Verify parcel-specific site-plan conditions or hillside overlays before clearing.`;
+      } else if (!row.protected) {
+        ruleAnswer = `${muni.name} sets protected status at ${muni.dbh_threshold_inches} in DBH under ${shortCitation}, so a ${dbhText} in ${speciesCommon} is below the city protection threshold. Confirm whether hillside, riparian, or commercial landscape requirements still govern the parcel.`;
+      } else {
+        const trigList = row.heritage
+          ? muni.permit_triggers_by_work_type?.heritage || []
+          : muni.permit_triggers_by_work_type?.protected || [];
+        const triggerSentence =
+          trigList.includes('removal') && trigList.includes('pruning')
+            ? 'Removal and regulated pruning both trigger permit review'
+            : 'Removal triggers permit review';
+        const rate = owedLine ? owedLine.rate : 0;
+        const feeUsd = Math.round(mitigation?.cash_in_lieu_usd || 0).toLocaleString('en-US');
+        const ratio = owedLine ? owedLine.ratio : 1;
+        const repIn = formatCompactMeasure(mitigation?.replacement_inches_owed || 0);
+        const mitSentence = `${triggerSentence}, and unpermitted or approved removal carries a $${rate}/in ($${feeUsd}) mitigation fee or ${ratio}:1 caliper replacement (${repIn} in).`;
+        ruleAnswer = `${muni.name} classifies a ${dbhText} in ${speciesCommon} as ${protLabel} under ${shortCitation}. ${mitSentence}`;
+      }
+    }
+    setText(answerRuleEl, ruleAnswer);
+
+    // Row 2: What the root zone needs
+    let rootAnswer = '';
+    if (isGeneric) {
+      rootAnswer = `Under ANSI A300 Part 5 and AS 4970-2009 baselines, keep trenching, compaction, and grade changes outside the ${crzFtText} ft CRZ radius (${tpzFtText} ft TPZ) and ${srzFtText} ft structural root plate. Local rules outside covered cities may require wider root buffers or seasonal pruning windows.`;
+    } else if (tierKey === 'threshold') {
+      rootAnswer = `Under the ANSI A300 Part 5 and AS 4970-2009 baselines, protect a ${crzFtText} ft CRZ radius (${tpzFtText} ft TPZ) and a ${srzFtText} ft structural root plate from trenching, compaction, and grade changes. Local ${muni.name} cut/fill, impervious cover, and CRZ encroachment limits are not encoded in this record.`;
+    } else {
+      const rz = muni.plan_rules?.root_zone || {};
+      const pr = muni.plan_rules?.pruning || {};
+      const oakWindow =
+        isOakSpecies(speciesCommon, speciesSci) && Array.isArray(pr.oak_months)
+          ? formatMonthsWindow(pr.oak_months)
+          : null;
+      const rootCaps = `${muni.name} caps CRZ disturbance at ${rz.removal_if_disturbed_pct}%, cut or fill at ${rz.cutfill_max_in} in, and impervious cover at ${rz.impervious_max_pct}%`;
+      const seasonalTail = oakWindow
+        ? `, and ${oakWindow}.`
+        : `, and enforces ${pr.standard || 'ANSI A300 Part 1'} pruning performance standards.`;
+      rootAnswer = `Maintain a ${crzFtText} ft CRZ radius and ${tpzFtText} ft TPZ exclusion fence around the trunk, with structural windthrow roots extending ${srzFtText} ft. ${rootCaps}${seasonalTail}`;
+    }
+    setText(answerRootEl, rootAnswer);
+
+    // Row 3: What we still do not know
+    let gapsAnswer = '';
+    if (isGeneric) {
+      gapsAnswer =
+        'Outside covered cities, Open Arbor cannot verify whether a municipal tree ordinance, heritage threshold, mitigation fee, or oak wilt restriction applies. It also cannot evaluate structural decay, root-plate stability, or soil compaction without an on-site inspection.';
+    } else if (muni.id === 'tx-cedar-park') {
+      gapsAnswer =
+        'This record verifies DBH thresholds and mitigation fee tiers only. Cedar Park work-type permit triggers, multi-stem survey formulas, CRZ disturbance caps, seasonal oak wilt rules, species-specific Heritage overrides, and civil penalty citations (6 schema domains) remain UNVERIFIED and must be checked directly in Cedar Park Code Ch. 14, Art. 14.07.';
+    } else if (muni.id === 'tx-round-rock') {
+      gapsAnswer =
+        'This record verifies DBH thresholds, 3 species Heritage overrides, and mitigation fee tiers only. Round Rock work-type permit triggers, multi-stem survey formulas, CRZ disturbance caps, seasonal oak wilt rules, and civil penalty citations (5 schema domains) remain UNVERIFIED and must be checked directly in Round Rock Code Ch. 8, Art. I.';
+    } else {
+      gapsAnswer = `This browser check does not measure internal trunk decay, root-collar burial, utility conflicts, or parcel-specific variance eligibility. Confirm property zoning, multi-stem field measurements, and current code amendments with a local arborist and ${muni.name} review staff.`;
+    }
+    setText(answerGapsEl, gapsAnswer);
+
+    // 5. Depth 2 Show the Source (#qc-provenance-panel)
+    if (provPanel) {
+      provPanel.dataset.provenanceTier = tierKey;
+    }
+
+    if (provSectionEl) {
+      if (isGeneric) {
+        provSectionEl.textContent =
+          'No local ordinance record loaded. Root geometry uses ANSI A300 (Part 5)-2019 Sec. 55 and AS 4970-2009 Sec. 3.3.5.';
+      } else {
+        provSectionEl.textContent = '';
+        provSectionEl.appendChild(document.createTextNode(`${muni.ordinance_numbers} | `));
+        if (muni.source_url) {
+          const link = document.createElement('a');
+          link.href = muni.source_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Primary code text';
+          provSectionEl.appendChild(link);
+        }
+      }
+    }
+
+    if (provThresholdsEl) {
+      if (isGeneric) {
+        provThresholdsEl.textContent =
+          'Protected and Heritage DBH thresholds: none loaded. Removal fee and replacement schedules: none loaded.';
+      } else {
+        const speciesMap = muni.heritage_species_thresholds || {};
+        const speciesEntries = Object.entries(speciesMap);
+        const speciesClause = speciesEntries.length
+          ? ` (${speciesEntries.map(([k, v]) => `${k.replace(/\s*\([^)]*\)/, '')} >= ${v} in`).join(', ')})`
+          : ' (general threshold only)';
+        const exceptedList = (muni.excepted_species || []).length
+          ? muni.excepted_species.map((s) => s.replace(/^[^(]+\(([^)]+)\)$/, '$1')).join(', ')
+          : 'none listed';
+        let mitText = '';
+        if (!row.protected || row.excepted || !owedLine) {
+          mitText = `Mitigation at ${dbhText} in DBH: not triggered under encoded thresholds (${muni.mitigation_fee_schedule?.citation || muni.ordinance_numbers}).`;
+        } else {
+          const feeUsd = Math.round(mitigation?.cash_in_lieu_usd || 0).toLocaleString('en-US');
+          mitText = `Mitigation rate at ${dbhText} in DBH: $${owedLine.rate}/in ($${feeUsd}) and ${owedLine.ratio}:1 replacement (${muni.mitigation_fee_schedule?.citation || muni.ordinance_numbers}).`;
+        }
+        provThresholdsEl.textContent = `Protected threshold: >= ${muni.dbh_threshold_inches} in DBH. Heritage threshold: >= ${muni.heritage_threshold_inches} in DBH${speciesClause}. Excepted species: ${exceptedList}. ${mitText}`;
+      }
+    }
+
+    if (provStatusEl) {
+      if (isGeneric) {
+        provStatusEl.textContent = `Dataset v${DATASET_VERSION} checked ${DATASET_LAST_VERIFIED}. Tier: Generic_Standard_Only (outside covered cities).`;
+      } else if (tierKey === 'threshold') {
+        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${DATASET_LAST_VERIFIED}. Tier: Threshold_And_Fee_Record (thresholds and fee schedule encoded; work-type triggers and site-plan rules unverified).`;
+      } else {
+        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${DATASET_LAST_VERIFIED}. Tier: Full_Rule_Record (7 of 7 core statutory domains encoded).`;
+      }
+    }
+
+    if (provGapsEl) {
+      if (isGeneric) {
+        provGapsEl.textContent =
+          '100% of local municipal rules are UNVERIFIED outside the 8 covered jurisdictions. Root-zone distances reflect industry baseline geometry only.';
+      } else if (muni.id === 'tx-cedar-park') {
+        provGapsEl.textContent =
+          '6 UNVERIFIED schema domains: permit_triggers_by_work_type, plan_rules.survey, plan_rules.root_zone, plan_rules.pruning, heritage_species_thresholds, and mitigation_fee_schedule.penalty_civil_per_tree. Engine evaluates DBH tier and fee schedule only without borrowing rules from other cities.';
+      } else if (muni.id === 'tx-round-rock') {
+        provGapsEl.textContent =
+          '5 UNVERIFIED schema domains: permit_triggers_by_work_type, plan_rules.survey, plan_rules.root_zone, plan_rules.pruning, and mitigation_fee_schedule.penalty_civil_per_tree. Engine evaluates DBH tier, 3 species Heritage overrides, and fee schedule only without borrowing rules from other cities.';
+      } else {
+        provGapsEl.textContent = `0 missing core schema domains (${provenance.verified_sections.length} statutory sections encoded with section citations). Confirm site-specific Heritage variance criteria, residential vs. commercial exemptions, and post-${DATASET_LAST_VERIFIED} council amendments with city staff.`;
+      }
+    }
+
+    // 6. Field Studio URL & Handoff Summary
+    const studioQuery = isGeneric
+      ? `?dbh=${encodeURIComponent(dbhIn)}&name=${encodeURIComponent(speciesCommon)}&sp=${encodeURIComponent(speciesSci)}`
+      : `?city=${encodeURIComponent(cityId)}&dbh=${encodeURIComponent(dbhIn)}&name=${encodeURIComponent(speciesCommon)}&sp=${encodeURIComponent(speciesSci)}`;
+    const studioRelHref = `./demo/index.html${studioQuery}`;
+    if (openDemoLink) {
+      openDemoLink.setAttribute('href', studioRelHref);
+    }
+
+    const fullStudioUrl =
+      typeof window !== 'undefined' && window.location
+        ? new URL(studioRelHref, window.location.href).href
+        : `https://openarbor.org/demo/${studioQuery}`;
+
+    latestHandoffNote = [
+      `Open Arbor Field Determination Summary (v${ENGINE_VERSION})`,
+      `Species: ${speciesCommon} (${speciesSci})`,
+      `Trunk DBH: ${dbhText} in (${dbhCm} cm) measured at 4.5 ft`,
+      `Jurisdiction: ${isGeneric ? 'Outside covered cities (Generic baseline)' : `${muni.name}, ${muni.state}`}`,
+      `Verdict: ${verdictText}`,
+      `Root Protection: CRZ ${crzFtText} ft (${crzSqftText} sq ft) | TPZ ${tpzFtText} ft | SRZ ${srzFtText} ft`,
+      `What we still do not know: ${gapsAnswer}`,
+      sourceText,
+      `Field Studio link: ${fullStudioUrl}`,
+    ].join('\n');
+
+    if (handoffTextarea && handoffDialog?.open) {
+      handoffTextarea.value = latestHandoffNote;
+    }
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    evaluateAndRender();
+  });
+  speciesSelect?.addEventListener('change', evaluateAndRender);
+  citySelect?.addEventListener('change', evaluateAndRender);
+  dbhInput?.addEventListener('input', evaluateAndRender);
+
+  openHandoffBtn?.addEventListener('click', () => {
+    evaluateAndRender();
+    if (handoffTextarea) handoffTextarea.value = latestHandoffNote;
+    if (handoffStatus) handoffStatus.textContent = 'All parameters stay in the Field Studio link.';
+    if (handoffDialog && typeof handoffDialog.showModal === 'function' && !handoffDialog.open) {
+      handoffDialog.showModal();
+    }
+  });
+
+  copyNoteBtn?.addEventListener('click', async () => {
+    const text = handoffTextarea?.value || latestHandoffNote;
+    const prev = copyNoteBtn.textContent;
+    const markCopied = () => {
+      copyNoteBtn.textContent = 'Copied';
+      if (handoffStatus) handoffStatus.textContent = 'Summary copied to clipboard.';
+      setTimeout(() => {
+        copyNoteBtn.textContent = prev;
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        markCopied();
+        return;
+      } catch {
+        // Fallback below
+      }
+    }
+    const tmp = document.createElement('textarea');
+    tmp.value = text;
+    tmp.setAttribute('readonly', '');
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    try {
+      document.execCommand('copy');
+    } catch {
+      // Ignore clipboard restriction
+    }
+    document.body.removeChild(tmp);
+    markCopied();
+  });
+
+  closeDialogBtn?.addEventListener('click', () => {
+    handoffDialog?.close();
+  });
+
+  evaluateAndRender();
+}
+
 function initAllOpenArborPages() {
-  initSharedThemeToggle();
+  if (!document.getElementById('oa-determination-instrument')) {
+    initSharedThemeToggle();
+  }
+  initRootDeterminationInstrument();
   initLivingLensUI();
   initVeilAndHandoffChrome();
   initFieldToolUI();

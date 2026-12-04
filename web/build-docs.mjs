@@ -20,13 +20,13 @@ const SECTION_DESCRIPTIONS = {
   Start:
     'Scope, primary citations, boundaries, and a five-minute local walkthrough from clone to compiled assessment.',
   'Field work':
-    'Regenerative Consulting Arborist practice specification, five diagnostic domains, and Mattheck shell biomechanics.',
+    'Regenerative Arboriculture Protocol (RAP-Spec v2.0), five diagnostic domains, and Mattheck shell biomechanics.',
   'Municipal codes':
     'Step-by-step instructions and working JSON example for contributing a verified city tree protection ordinance.',
   Platform:
     'Complete directory of CLI tools, core ESM engines, verification suites, schemas, datasets, and documentation design.',
   Reference:
-    'Foundational Arboracle strategic and technical platform blueprint preserved as architectural background.',
+    'Three-layer epistemic separation, kill criteria, and legacy RCA redirect.',
 };
 
 export function escapeHtml(value) {

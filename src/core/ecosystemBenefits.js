@@ -180,7 +180,7 @@ export function toGeoJSONFeatureCollection(evaluatedRows = [], metadata = {}, op
     },
     metadata: {
       generated_at: new Date().toISOString(),
-      standard: 'OpenArbor v2.0 (ANSI A300 Part 5 / ISA BMP)',
+      standard: 'Open Arbor v2.2.0 (ANSI A300 (Part 5)-2019 § 55 / ISA BMP 2nd Ed., 2016)',
       ...cleanMetadata,
     },
     features: evaluatedRows

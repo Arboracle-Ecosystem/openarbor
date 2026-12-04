@@ -1,11 +1,11 @@
 /**
  * Open Arbor v2.2 Offline Field Mode Service Worker (web/sw.js)
- * Cache-first offline execution engine for /demo/, /cases/, /ordinances/, /tools/, /mcp/, /spec/, and /methods/.
+ * Cache-first offline execution engine for /demo/, /cases/, /ordinances/, /tools/, /mcp/, /spec/, /boundary/, and /methods/.
  * Resolves all pre-cached paths relative to self.registration.scope so it operates identically
  * at root (/) on openarbor.org and at subpath (/openarbor/) on GitHub Pages.
  */
 
-const CACHE_NAME = 'openarbor-field-v2.5.0';
+const CACHE_NAME = 'openarbor-field-v2.2.0';
 
 const PRECACHE_PATHS = [
   './',
@@ -33,6 +33,7 @@ const PRECACHE_PATHS = [
   './ordinances/index.html',
   './mcp/index.html',
   './spec/index.html',
+  './boundary/index.html',
   './data/ordinances/central_texas_ordinances.json',
   './data/ordinances/rogue_valley_oregon_ordinances.json',
   './data/catalog/forestry-tools.json',
@@ -52,7 +53,6 @@ const PRECACHE_PATHS = [
   './NOTICE',
   './CONTRIBUTING.md',
   './docs/LAYERS.md',
-    './docs/00_MASTER_BLUEPRINT.html',
     './docs/13_RAP_PRACTICE_SPECIFICATION_v1.html',
     './docs/13_RCA_PRACTICE_SPECIFICATION_v1.html',
     './docs/16_RAP_AND_RAPPER_ARCHITECTURE.html',

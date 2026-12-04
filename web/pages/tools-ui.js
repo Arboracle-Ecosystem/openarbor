@@ -1,5 +1,5 @@
 /**
- * Open Arbor Alliance v2.0 (41-Tool Forestry Workbench UI: web/pages/tools-ui.js)
+ * Open Arbor Alliance v2.2 (41-Tool Forestry Workbench UI: web/pages/tools-ui.js)
  * Combines the 4 Open Arbor Core ESM Engines with the 33 scientific forestry tools
  * and 4 supporting geospatial applications from data/catalog/forestry-tools.json.
  * Zero em dashes, zero en dashes, zero exclamation points, zero AI filler vocabulary.

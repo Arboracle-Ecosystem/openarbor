@@ -112,7 +112,7 @@ function cloneValidAssessment(overrides = {}) {
   return clone;
 }
 
-console.log('=== OpenArbor v2.0 Open-Standards Verification Suite ===\n');
+console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
 
 // 1. Test CRZ / TPZ / SRZ & Multi-Stem Math
 {

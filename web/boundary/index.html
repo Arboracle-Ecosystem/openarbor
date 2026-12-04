@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08110b" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5ef" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch (e) {}
+    </script>
+    <title>Open Arbor v2.2 | Determination &amp; License Boundary (AGPL-3.0-only / CC0-1.0)</title>
+    <meta
+      name="description"
+      content="What Open Arbor is and is not: a deterministic standard and municipal tree-code aid (not a clinical diagnosis, appraisal, permit submittal, or client-record CRM), with exact AGPL-3.0-only and CC0-1.0 embedding rules."
+    />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="oa-site-header">
+      <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+      <div class="oa-nav-container">
+        <a href="../index.html" class="oa-brand-link">
+          <span class="oa-brand-mark"><img src="../icons/icon-68.png" alt="" width="34" height="34" class="oa-brand-logo" decoding="async" /></span>
+          <span class="oa-brand-text">OPEN ARBOR</span>
+        </a>
+        <nav class="oa-main-nav" aria-label="Primary">
+          <a href="../index.html" class="oa-nav-link">Field Home</a>
+          <a href="../demo/index.html" class="oa-nav-link">Field Studio</a>
+          <a href="../cases/index.html" class="oa-nav-link">Case Studies</a>
+          <a href="../ordinances/index.html" class="oa-nav-link">City Tree Laws</a>
+          <button
+            type="button"
+            class="oa-nav-veil-trigger active"
+            popovertarget="oa-deep-stack-popover"
+            aria-expanded="false"
+          >
+            Understory
+          </button>
+          <a href="../docs/index.html" class="oa-nav-link">Docs</a>
+        </nav>
+        <div id="oa-deep-stack-popover" class="oa-deep-popover" popover>
+          <div class="oa-deep-popover-header">
+            <span>Forest OS Understory &middot; STIM-Aligned Stack</span>
+            <span>AGPL-3.0-only</span>
+          </div>
+          <a href="../boundary/index.html" class="oa-deep-popover-item active" aria-current="page">
+            <strong>Determination &amp; License Boundary</strong>
+            <span>What Open Arbor is &amp; is not, zero-CRM rule, and AGPL-3.0-only / CC0-1.0 split.</span>
+          </a>
+          <a href="../tools/index.html" class="oa-deep-popover-item">
+            <strong>41-Tool Forestry &amp; LiDAR Workbench</strong>
+            <span>4 Core ESM calculators plus 37 cataloged external open-source packages.</span>
+          </a>
+          <a href="../mcp/index.html" class="oa-deep-popover-item">
+            <strong>Connect Your Agent (Unified MCP)</strong>
+            <span>One MCP connection, 1-click harness setup, and Steward Agent Pack.</span>
+          </a>
+          <a href="../spec/index.html" class="oa-deep-popover-item">
+            <strong>RAP-Spec v2.0 &amp; 200-Yr Vault</strong>
+            <span>Ten-section evidentiary standard, primary equations, and Heartwood file vault.</span>
+          </a>
+          <a href="../methods/index.html" class="oa-deep-popover-item">
+            <strong>Executable Proof &amp; Falsifiability</strong>
+            <span>Bit-for-bit parity audits, STIM epistemic sieve, and physical kill criteria.</span>
+          </a>
+        </div>
+        <div class="oa-theme-control">
+          <button type="button" id="oa-install-app-btn" class="btn btn-secondary btn-sm" hidden>Install App</button>
+          <span id="oa-install-status" class="visually-hidden" role="status"></span>
+          <button
+            type="button"
+            id="oa-veil-mode-toggle"
+            class="btn btn-secondary btn-sm oa-veil-mode-btn"
+            aria-pressed="false"
+          >
+            Layer: Canopy
+          </button>
+          <button type="button" id="oa-units-toggle" class="btn btn-secondary btn-sm" aria-description="Switch measurement system between US Imperial and Metric">Units: in / ft</button>
+          <button type="button" id="oa-theme-toggle" class="btn btn-secondary btn-sm" aria-description="Toggle color scheme">Theme: Dark</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="app-header">
+        <div class="container header-inner">
+          <div>
+            <span class="eyebrow">Scope, Liability &amp; Adoption Contract &middot; Open Arbor v2.2 &middot; AGPL-3.0-only / CC0-1.0</span>
+            <h1 id="main-content" tabindex="-1">What Open Arbor Is and Is Not</h1>
+            <p class="subtitle">
+              This page states the exact engineering, legal, record-keeping, and licensing boundary of Open Arbor so an arborist, municipal reviewer, or outside software team can adopt it without guessing.
+            </p>
+          </div>
+          <div class="header-actions">
+            <a href="../demo/index.html" class="btn btn-primary">Launch Field Studio</a>
+            <a href="../docs/LAYERS.md" class="btn btn-secondary">Read 3-Layer Contract (LAYERS.md)</a>
+            <a href="https://github.com/Arboracle-Ecosystem/openarbor" class="btn btn-outline">GitHub Repository</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="container main-layout">
+        <!-- CARD 1: WHAT OPEN ARBOR IS -->
+        <section class="card" aria-labelledby="boundary-is-heading">
+          <div class="card-header">
+            <span class="step-badge">1 &middot; Determination Aid</span>
+            <h2 id="boundary-is-heading">What Open Arbor Is: Standard &amp; Statute Computation</h2>
+          </div>
+          <p class="subtitle">
+            Open Arbor is a deterministic determination aid. Given field measurements, it computes what published arboricultural standards and encoded municipal tree ordinances require, citing every threshold in place alongside three separated epistemic layers (<a href="../docs/LAYERS.md"><code>docs/LAYERS.md</code></a>).
+          </p>
+
+          <div class="metric-grid metric-grid-3">
+            <div class="metric-box highlight-box">
+              <span class="badge badge-protected">Layer 1 &middot; Determination</span>
+              <strong class="metric-value">Physics &amp; Municipal Law</strong>
+              <span class="metric-sub">
+                Computes DBH (4.5 ft / 1.37 m, <code>ANSI A300 (Part 9)-2017 &sect; 93.4</code>), Critical Root Zone (<code>ANSI A300 (Part 5)-2019 &sect; 54-55</code>), Structural Root Zone &amp; TPZ (<code>AS 4970-2009 &sect; 3.2 &amp; &sect; 3.3.5</code>), Root Protection Area (<code>BS 5837:2012 &sect; 4.6.1</code>), hollow-shell threshold (<code>Mattheck &amp; Breloer 1994 &sect; 4.2</code>), and 8 municipal ordinances (6 full-rule, 2 threshold-and-fee with <code>UNVERIFIED</code> gaps flagged).
+              </span>
+            </div>
+
+            <div class="metric-box">
+              <span class="badge badge-heritage">Layer 2 &middot; Valuation Models</span>
+              <strong class="metric-value">Named Ecological Models</strong>
+              <span class="metric-sub">
+                Computes regional appraisal estimates (<code>CTLA Guide for Plant Appraisal, 10th Ed., 2018, Ch. 6</code> at $75/sq in default), urban allometrics (<code>Nowak 1994</code>; <code>Cairns et al. 1997</code>; <code>Xiao et al. 2000</code>; <code>McPherson &amp; Simpson 1999</code>; <code>Nowak et al. 2006</code>), soil sponge volume (<code>USDA NRCS 2014</code>; <code>RAP-Spec v2.0 &sect; 3.2</code>), veteran age (<code>White 1998 FCIN12</code>), and the experimental 200-yr holobiont hypothesis (<code>RAP-Spec v2.0 &sect; 4</code>).
+              </span>
+            </div>
+
+            <div class="metric-box">
+              <span class="badge badge-neutral">Layer 3 &middot; Practice Economics</span>
+              <strong class="metric-value">Falsifiable Hypotheses</strong>
+              <span class="metric-sub">
+                Computes 3-stage phased triage budgets and 5-year vs. one-time removal comparisons (<code>Open Arbor RAP-Spec v2.0, 2026, &sect; 5</code>, <code>src/core/rapEngine.js</code> and <code>src/core/leoRapEngine.js</code>) using illustrative regional rates with explicit kill criteria declared in <code>docs/LAYERS.md</code>.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 2: WHAT OPEN ARBOR IS NOT -->
+        <section class="card" aria-labelledby="boundary-is-not-heading">
+          <div class="card-header">
+            <span class="step-badge">2 &middot; Clinical, Legal &amp; Scope Limits</span>
+            <h2 id="boundary-is-not-heading">What Open Arbor Is Not</h2>
+          </div>
+          <p class="subtitle">
+            Every output stays advisory until verified on site by a qualified human professional against current primary statutes and diagnostic instrumentation.
+          </p>
+
+          <div class="metric-grid metric-grid-2">
+            <div class="metric-box">
+              <span class="metric-label">1. Not a Clinical or Structural Diagnosis</span>
+              <strong class="metric-value">No Replacement for Field Diagnostics</strong>
+              <span class="metric-sub">
+                Entering a slider or default value does not measure decay. Confirming hollow-shell thickness or internal defects requires on-site testing (resistance micro-drilling, sonic tomography, pull testing, or pneumatic root-collar excavation) under <code>ISA Tree Risk Assessment BMP, 2nd Ed. (2017)</code> and <code>ANSI A300 (Part 9)-2017</code>.
+              </span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">2. Not a Certified Appraisal</span>
+              <strong class="metric-value">Not a Signed CTLA Appraisal</strong>
+              <span class="metric-sub">
+                The Layer 2 CTLA figure is a formula illustration ($75/sq in default trunk unit cost, <code>CTLA 10th Ed., 2018, Ch. 6</code>). A legally defensible plant appraisal for insurance, casualty, or litigation requires an individualized nursery replacement survey and signed report by an ISA Certified Arborist or ASCA Registered Consulting Arborist.
+              </span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">3. Not a Substitute for Arborist Judgment</span>
+              <strong class="metric-value">Human Inspection Is Mandatory</strong>
+              <span class="metric-sub">
+                Software cannot inspect crown lean, fungal fruiting bodies, root severance, utility clearance, or target occupancy. Default sliders and unmeasured <code>t/R</code> ratios are flagged by <code>fieldObservationLog.js</code> (forcing <code>measured_t_over_r: null</code> when <code>visual_only_unmeasured</code>) and must never be presented as site findings.
+              </span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">4. Not an Official Municipal Permit Submittal</span>
+              <strong class="metric-value">Does Not File or Certify Permits</strong>
+              <span class="metric-sub">
+                Printable sheets, <code>OGC CRS84 GeoJSON</code> (<code>RFC 7946 &sect; 4, 2016</code>), and Markdown dossiers help organize field measurements. Official development, variance, and tree-removal submittals must use the municipality's current official forms, survey seals, and arborist sign-offs verified against the city clerk's live code.
+              </span>
+            </div>
+          </div>
+
+          <div class="oa-provenance-gaps oa-provenance-gaps-warn" style="margin-top: 14px;">
+            <strong>Specified, Not Yet Implemented (Explicit Audit Disclosure):</strong>
+            <ul class="oa-provenance-list">
+              <li>
+                <strong>Open Arboretum Nursery &amp; Germplasm Workflows:</strong> <code>schemas/rap_assessment.schema.json</code> provides <code>inaturalist_taxon_id</code> and <code>open_nursery_batch_id</code> fields, while native nursery propagation protocols and mother-tree germplasm lineage tracking have no runtime engine in <code>src/core/</code> (<em>specified, not yet implemented</em>).
+              </li>
+              <li>
+                <strong>Open Forest Direct Point-Cloud, Dendro &amp; Wildfire Execution:</strong> <code>data/catalog/forestry-tools.json</code> catalogs 37 external open-source packages and CLI recipes alongside Open Arbor's 4 local ESM modules. Automated in-repo <code>.copc.laz</code> LiDAR processing, tree-ring cross-dating, bioacoustic classifiers, and <code>Open-FVS</code> / <code>LANDIS-II</code> / <code>FlamMap</code> execution are <em>specified, not yet implemented</em>.
+              </li>
+              <li>
+                <strong>Four-Directory Sovereign Vault Runtime (<code>SEEDS/</code>, <code>ARBORETUM/</code>, <code>UNDERSTORY/</code>, <code>HEARTWOOD/</code>):</strong> Documented in <code>docs/13_STRATEGIC_SPEC_2031_SOVEREIGN_ARCHITECTURE.md</code> for <code>.dzt</code> radargrams and multi-century archive layout; directory automation runtime is <em>specified, not yet implemented</em> in <code>src/</code>.
+              </li>
+              <li>
+                <strong>External Asymmetric Open Badges 3.0 Key Signing &amp; Live Revocation Registry:</strong> <code>mintOpenBadgeAttestation()</code> (<code>src/core/rapEngine.js</code>) computes deterministic local <code>SHA-256</code> digests (<code>NIST FIPS 180-4</code>; <code>1EdTech Open Badges v3.0, 2024</code>; <code>W3C VC v2.0, 2025</code>). External <code>Ed25519Signature2020</code> key custody and hosted revocation status endpoints are <em>specified, not yet implemented</em>.
+              </li>
+              <li>
+                <strong>Partial Municipal Records (<code>tx-cedar-park</code>, <code>tx-round-rock</code>):</strong> Stored as <code>Threshold_And_Fee_Record</code> entries in <code>data/ordinances/central_texas_ordinances.json</code>; work-type permit triggers and survey/CRZ/pruning sub-rules remain <code>UNVERIFIED</code> and are never silently interpolated.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- CARD 3: THE RECORD BOUNDARY (ZERO CLIENT RECORDS) -->
+        <section class="card" aria-labelledby="boundary-record-heading">
+          <div class="card-header">
+            <span class="step-badge">3 &middot; Architectural Split</span>
+            <h2 id="boundary-record-heading">The Record Boundary: Determination Here, Record Elsewhere</h2>
+          </div>
+          <p class="subtitle">
+            Open Arbor computes what the physics and municipal code require. Client management, homeowner PII, job files, crew work-order proof, billing, invoicing, and customer portals live outside this repository by design.
+          </p>
+
+          <div class="metric-grid metric-grid-2">
+            <div class="metric-box highlight-box">
+              <span class="metric-label">What Belongs Inside Open Arbor</span>
+              <strong class="metric-value">Deterministic Engine &amp; Open Standards</strong>
+              <span class="metric-sub">
+                Biometric root-zone geometry, biomechanics lint gates, municipal statute lookup, allometric and hydrological models, anonymized watershed-cell cohort logs (6-char Plus Code <code>XXXXXX00+</code>), and stateless <code>#oa1=</code> link-encoded worksheets.
+              </span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">Enforced Invariants Excluding Client Records</span>
+              <strong class="metric-value">Zero PII, Zero Invoicing, Zero CRM</strong>
+              <span class="metric-sub">
+                Verified in code and CC0-1.0 schemas: <code>schemas/rap_field_observation.schema.json</code> mandates <code>zero_client_pii: true</code>; <code>schemas/rap_openbadge_v3.schema.json</code> and <code>schemas/rca_openbadge_v3.schema.json</code> forbid billing gates (<code>payment_flow_encoded: false</code>); and <code>src/core/fieldObservationLog.js</code> (<code>assertZeroClientPii</code> / <code>FORBIDDEN_PII_KEYS</code>) rejects client names, phones, emails, and street addresses.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 4: DUAL-LICENSE SPLIT & EMBEDDING RULES -->
+        <section class="card" aria-labelledby="boundary-license-heading">
+          <div class="card-header">
+            <span class="step-badge">4 &middot; License &amp; Embedding Contract</span>
+            <h2 id="boundary-license-heading">Dual-License Split: AGPL-3.0-only Engine &amp; CC0-1.0 Data</h2>
+          </div>
+          <p class="subtitle">
+            Outside adopters do not need permission or legal guesswork to use Open Arbor cleanly. Follow the directory boundary below based on whether you consume the open schemas/datasets or run the calculation engine and web interface.
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="license-table-caption" class="table-wrapper">
+            <table class="data-table oa-responsive-spec-table" style="--label-1: 'Repository Surface'; --label-2: 'SPDX License'; --label-3: 'What That Means for Embedding &amp; Redistribution'; --label-4: 'Canonical File';">
+              <caption id="license-table-caption" class="sr-only">Open Arbor Dual-License Split and Embedding Rules</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Repository Surface</th>
+                  <th scope="col">SPDX License</th>
+                  <th scope="col">What That Means for Embedding &amp; Redistribution</th>
+                  <th scope="col">Canonical File</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Core Engines, CLI, MCP Server &amp; Web UI<br /><small><code>src/</code>, <code>bin/</code>, <code>server/</code>, <code>web/</code></small></th>
+                  <td><code>AGPL-3.0-only</code></td>
+                  <td>
+                    Free to run, audit, fork, and integrate. If you modify or incorporate code from <code>src/</code>, <code>bin/</code>, <code>server/</code>, or <code>web/</code> into a distributed package OR run it behind a network application / SaaS service for outside users, you must license the combined work under GNU AGPL v3.0 and offer complete corresponding source code to every user interacting over the network (GNU AGPL v3.0 &sect; 13, 19 November 2007).
+                  </td>
+                  <td><a href="../LICENSE"><code>LICENSE</code></a></td>
+                </tr>
+                <tr>
+                  <th scope="row">JSON Schemas &amp; Open Datasets<br /><small><code>schemas/*.json</code>, <code>data/ordinances/*.json</code>, <code>data/catalog/*.json</code></small></th>
+                  <td><code>CC0-1.0</code></td>
+                  <td>
+                    Dedicated to the public domain under Creative Commons CC0 1.0 Universal (2009). Any commercial SaaS, municipal GIS pipeline, proprietary field app, or academic tool may copy, validate against, convert, or redistribute these JSON schemas and datasets with zero copyleft obligation, zero royalty, and zero attribution requirement.
+                  </td>
+                  <td><a href="../LICENSE-DATA"><code>LICENSE-DATA</code></a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Specification &amp; Governance Docs<br /><small><code>docs/*.md</code></small></th>
+                  <td><code>CC BY-SA 4.0</code></td>
+                  <td>
+                    Freely shareable and adaptable with attribution under identical share-alike terms for specification text (see <code>NOTICE</code> and <code>CONTRIBUTING.md</code>).
+                  </td>
+                  <td><a href="../NOTICE"><code>NOTICE</code></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="citation-callout" style="margin-top: 14px;">
+            <strong>Practical Integration Patterns for Outside Adopters:</strong>
+            <ul class="oa-spec-list">
+              <li>
+                <strong>Proprietary CRM / Invoicing App Reading City Codes (No Copyleft Trigger):</strong> Copy or fetch <code>data/ordinances/*.json</code> and validate payloads with <code>schemas/rap_assessment.schema.json</code> under <code>CC0-1.0</code>, or open <code>https://openarbor.org/demo/index.html</code> via browser link / shareable permalink. Because no <code>AGPL-3.0-only</code> source files from <code>src/</code>, <code>server/</code>, or <code>web/</code> are compiled into or served by your backend, your CRM stays independent.
+              </li>
+              <li>
+                <strong>Running the Local MCP Server for Your Team (Permitted Local Tool Use):</strong> Connect Claude Code, Codex, Hermes, or Cursor to <code>npx openarbor-mcp</code> locally on a workstation under <code>AGPL-3.0-only</code>. Source disclosure is triggered only when you distribute modified software or expose a modified/combined Open Arbor service over a network to other users.
+              </li>
+              <li>
+                <strong>Importing <code>src/core/*.js</code> Into a Hosted SaaS or Commercial App (Copyleft Triggered):</strong> Bundling or importing <code>openarbor/root-zone</code>, <code>openarbor/ordinance-engine</code>, <code>openarbor/rap-engine</code>, or derived code into a distributed binary or network-accessible application requires publishing the full application's source under <code>AGPL-3.0-only</code>.
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        <p>
+          Open Arbor v2.2 &middot; Open Arbor Alliance &middot; Determination Aid Only (Not a Diagnosis, Appraisal, Permit Submittal, or Client CRM).
+        </p>
+        <p>
+          Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../NOTICE">NOTICE</a> &middot; <a href="../docs/LAYERS.md">LAYERS.md</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="../openarbor-bundle.js"></script>
+  </body>
+</html>

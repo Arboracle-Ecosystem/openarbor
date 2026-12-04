@@ -1,5 +1,5 @@
 /**
- * Open Arbor v2.0 Live Engine Demo Extras & Shared Theme Controller
+ * Open Arbor v2.2 Live Engine Demo Extras & Shared Theme Controller
  * Implements:
  *   1. initSharedThemeToggle() following modern color-scheme & localStorage guidance
  *   2. 3-Mode Workspace Switcher (Mode 1: Single-Tree, Mode 2: Multi-Tree Stand Union, Mode 3: Open Badges 3.0 Minter)
@@ -949,44 +949,44 @@ export function initDemoExtrasUI() {
       <div class="metric-box">
         <span class="metric-label">Gross Summed CRZ Area</span>
         <strong class="metric-value"><span id="gross_crz_area_sq_ft">${grossCrzAreaSqFt.toLocaleString()}</span> sq ft</strong>
-        <span class="metric-sub">${grossSqm.toLocaleString()} m2 un-deduplicated sum</span>
+        <span class="metric-sub">${grossSqm.toLocaleString()} m2 un-deduplicated sum (ANSI A300 (Part 5)-2019 &sect; 55)</span>
       </div>
       <div class="metric-box highlight-box">
         <span class="metric-label">1-ft Grid De-Duplicated Union Area</span>
         <strong class="metric-value text-accent"><span id="union_crz_area_sq_ft">${unionCrzAreaSqFt.toLocaleString()}</span> sq ft</strong>
-        <span class="metric-sub">${unionSqm.toLocaleString()} m2 net rhizosphere footprint</span>
+        <span class="metric-sub">${unionSqm.toLocaleString()} m2 net footprint (src/core/rootZone.js 1-ft union)</span>
       </div>
       <div class="metric-box">
         <span class="metric-label">Overlap Saved (De-Duplicated)</span>
         <strong class="metric-value"><span id="overlap_reduction_sq_ft">${overlapReductionSqFt.toLocaleString()}</span> sq ft (${overlapPct}%)</strong>
-        <span class="metric-sub">${savedSqm.toLocaleString()} m2 saved; prevents double-billing mulch &amp; AirSpade</span>
+        <span class="metric-sub">${savedSqm.toLocaleString()} m2 saved via 1-ft raster union (src/core/rootZone.js)</span>
       </div>
       <div class="metric-box">
         <span class="metric-label">Stand Tree Count &amp; Total DBH</span>
         <strong class="metric-value">${locatedTrees.length} trees (${fmtDualInCm(totalDbhIn)})</strong>
-        <span class="metric-sub">1-ft Cartesian grid union verified</span>
+        <span class="metric-sub">ANSI A300 (Part 9)-2017 &sect; 93.4 DBH &amp; 1-ft Cartesian grid union</span>
       </div>
     `
       : `
       <div class="metric-box">
         <span class="metric-label">Gross Summed CRZ Area</span>
         <strong class="metric-value">${grossSqm.toLocaleString()} m2</strong>
-        <span class="metric-sub"><span id="gross_crz_area_sq_ft">${grossCrzAreaSqFt.toLocaleString()}</span> sq ft un-deduplicated sum</span>
+        <span class="metric-sub"><span id="gross_crz_area_sq_ft">${grossCrzAreaSqFt.toLocaleString()}</span> sq ft un-deduplicated sum (ANSI A300 (Part 5)-2019 &sect; 55)</span>
       </div>
       <div class="metric-box highlight-box">
         <span class="metric-label">1-ft Grid De-Duplicated Union Area</span>
         <strong class="metric-value text-accent">${unionSqm.toLocaleString()} m2</strong>
-        <span class="metric-sub"><span id="union_crz_area_sq_ft">${unionCrzAreaSqFt.toLocaleString()}</span> sq ft net rhizosphere footprint</span>
+        <span class="metric-sub"><span id="union_crz_area_sq_ft">${unionCrzAreaSqFt.toLocaleString()}</span> sq ft net footprint (src/core/rootZone.js 1-ft union)</span>
       </div>
       <div class="metric-box">
         <span class="metric-label">Overlap Saved (De-Duplicated)</span>
         <strong class="metric-value">${savedSqm.toLocaleString()} m2 (${overlapPct}%)</strong>
-        <span class="metric-sub"><span id="overlap_reduction_sq_ft">${overlapReductionSqFt.toLocaleString()}</span> sq ft saved; prevents double-billing mulch &amp; AirSpade</span>
+        <span class="metric-sub"><span id="overlap_reduction_sq_ft">${overlapReductionSqFt.toLocaleString()}</span> sq ft saved via 1-ft raster union (src/core/rootZone.js)</span>
       </div>
       <div class="metric-box">
         <span class="metric-label">Stand Tree Count &amp; Total DBH</span>
         <strong class="metric-value">${locatedTrees.length} trees (${fmtDualInCm(totalDbhIn)})</strong>
-        <span class="metric-sub">1-ft Cartesian grid union verified</span>
+        <span class="metric-sub">ANSI A300 (Part 9)-2017 &sect; 93.4 DBH &amp; 1-ft Cartesian grid union</span>
       </div>
     `;
 
@@ -1047,27 +1047,27 @@ export function initDemoExtrasUI() {
       {
         name: 'Soil Health Index',
         score: sc.soil_health_index,
-        driver: 'Top-15cm bulk density (lb/cu ft & g/cm3), steady-state infiltration (in/hr & mm/hr), SOM (%), and F:B fungal ratio weighted by TIZ area',
+        driver: 'Top-15cm bulk density (lb/cu ft & g/cm3), steady-state infiltration (in/hr & mm/hr), SOM (%), and F:B fungal ratio weighted by TIZ area (USDA NRCS 2014; src/core/rapEngine.js)',
       },
       {
         name: 'Canopy Coverage',
         score: sc.canopy_coverage_index,
-        driver: `Live Crown Ratio-weighted dripline projection (${canopyAreaStr} across ${parcelAreaStr} parcel)`,
+        driver: `Live Crown Ratio-weighted dripline projection (${canopyAreaStr} across ${parcelAreaStr} parcel; ANSI A300 (Part 9)-2017; Nowak 1994)`,
       },
       {
         name: 'Water Dynamics',
         score: sc.water_dynamics_index,
-        driver: '60% vadose zone soil infiltration capacity + 40% canopy rainfall interception (Xiao et al. 2000)',
+        driver: '60% vadose zone soil infiltration capacity (USDA NRCS 2014) + 40% canopy rainfall interception (Xiao et al. 2000)',
       },
       {
         name: 'Biodiversity Baseline',
         score: sc.biodiversity_baseline_index,
-        driver: 'Unique iNaturalist taxa documented across host canopy trees, mycorrhizal symbionts, and understory companion guilds',
+        driver: 'Unique iNaturalist taxa documented across host canopy trees, mycorrhizal symbionts, and understory companion guilds (schemas/rap_assessment.schema.json)',
       },
       {
         name: 'Restoration Potential Score',
         score: sc.restoration_potential_score,
-        driver: '60-month STIM target realization potential across SER International Principles recovery wheel',
+        driver: '60-month target realization across Gann et al. (2019), Society for Ecological Restoration (SER) International Principles & Standards (2nd Ed.)',
       },
     ];
 

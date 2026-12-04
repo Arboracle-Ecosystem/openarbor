@@ -12,16 +12,19 @@ Run the static bundler, MCP verification suite, ordinance validator, and CLI-vs-
 ```bash
 cd /home/george/Myceliate_Master/UNDERSTORY/arboracle-ecosystem/openarbor
 
-# 1. Run core deterministic test suite, MCP stdio suite, and ordinance schema checks
+# 1. Bundle multi-page web portal, schemas, open datasets, and static docs into out/
+npm run build:web
+npm run build:docs
+
+# 2. Run core deterministic test suite, docs suite, soil suite, MCP stdio suite, and ordinance schema checks
 npm test
+npm run test:soil
 npm run test:mcp
 npm run validate:ordinances
 
-# 2. Bundle multi-page web portal, schemas, and open datasets into out/
-npm run build:web
-
 # 3. Verify 4/4 bioregional parity (84/84 metrics across TX and OR; writes deploy/VERIFICATION.md)
 npm run verify:parity
+node tests/verify_masterwork_100x.mjs
 ```
 
 ### Static Build Output (`out/`)
@@ -32,8 +35,10 @@ npm run verify:parity
 | `out/demo/index.html` | Interactive 3-mode Open Arbor field engine, Sanctuary rollup, and badge minter |
 | `out/tools/index.html` | 41-tool Open-Source Forestry and Arboriculture Workbench |
 | `out/ordinances/index.html` | 8-city Municipal Ordinance Commons and live Draft 2020-12 schema validator |
-| `out/mcp/index.html` | Interactive 8-tool Model Context Protocol (`MCP`) simulator and JSON-RPC 2.0 inspector |
+| `out/mcp/index.html` | Unified 9-tool Model Context Protocol (`MCP`) server playground and JSON-RPC 2.0 inspector |
 | `out/spec/index.html` | `RAP-Spec v2.0` 10-section evidentiary reference and 200-year Heartwood Vault specification |
+| `out/boundary/index.html` | Determination, Zero-CRM Record Boundary, and Dual-License (`AGPL-3.0-only` / `CC0-1.0`) contract |
+| `out/docs/**` | Static documentation portal built from `docs/manifest.json` (`web/build-docs.mjs`) |
 | `out/cases/**` | 5-case bioregional field gallery index and static pre-rendered case determination pages |
 | `out/methods/index.html` | Executable proof and falsifiability verification ledger |
 | `out/openarbor-bundle.js` | Self-contained ESM bundle (`src/core/*` + TX/OR ordinances + 41-tool catalog + schemas + UI) |
@@ -48,7 +53,7 @@ npm run verify:parity
 
 ## 2. Google Cloud Run Deployment (`openarbor.org`)
 
-The root `Dockerfile` performs a two-stage build. Stage 1 (`node:20-alpine`) runs `npm ci`, `npm test`, `npm run test:mcp`, `npm run validate:ordinances`, `npm run build:web`, and `npm run verify:parity`. Stage 2 (`nginx:1.27-alpine`) copies `deploy/nginx.conf` and `/app/out/` to `/usr/share/nginx/html` on port `8080`.
+The root `Dockerfile` performs a two-stage build. Stage 1 (`node:20-alpine`) runs `npm ci`, `npm run build:web`, `npm run build:docs`, `npm test`, `npm run test:soil`, `npm run test:mcp`, `npm run validate:ordinances`, `npm run verify:parity`, and `node tests/verify_masterwork_100x.mjs`. Stage 2 (`nginx:1.27-alpine`) copies `deploy/nginx.conf` and `/app/out/` to `/usr/share/nginx/html` on port `8080`.
 
 Per governance policy, remote Cloud Run deploys require explicit operator confirmation:
 

@@ -1,5 +1,5 @@
 /**
- * Open Arbor v2.1 Front Door, Living Cross-Section & Veil UI Controller (web/pages/living-lens-ui.js)
+ * Open Arbor v2.2 Front Door, Living Cross-Section & Veil UI Controller (web/pages/living-lens-ui.js)
  * Zero-dependency browser/Node ESM module providing:
  *   1. Global Veil Chrome (#oa-veil-mode-toggle), [popovertarget] fallback, and <dialog closedby="any"> light-dismiss fallback
  *   2. Shared Arborist Handoff modal (<dialog id="arborist-handoff-dialog">) reusable across / and /demo/
@@ -1148,8 +1148,8 @@ export function initLivingLensUI() {
     setElText(
       'qc-tape-circumference',
       imp
-        ? `Tape around trunk at 4.5 ft: ${circumferenceIn.toFixed(1)} in (${circFeet} ft ${circRemIn.toFixed(1)} in)`
-        : `Tape around trunk at 1.37 m: ${round1(dbhCm * Math.PI)} cm (${round2((dbhCm * Math.PI) / 100)} m / ${circumferenceIn.toFixed(1)} in)`
+        ? `Tape at 4.5 ft: ${circumferenceIn.toFixed(1)} in (${circFeet} ft ${circRemIn.toFixed(1)} in) · ANSI A300 (Part 9)-2017 § 93.4`
+        : `Tape at 1.37 m: ${round1(dbhCm * Math.PI)} cm (${round2((dbhCm * Math.PI) / 100)} m / ${circumferenceIn.toFixed(1)} in) · ANSI A300 (Part 9)-2017 § 93.4`
     );
     setElText(
       'qc-cavity-display',
@@ -1170,19 +1170,19 @@ export function initLivingLensUI() {
     const pressureLabel = imp ? '150 psi (10.3 bar)' : '10.3 bar (150 psi)';
     const disturbanceHintText =
       disturbancePct === 0
-        ? 'Zero trenching or grade cut inside the Critical Root Zone.'
+        ? 'Zero trenching or grade cut inside the Critical Root Zone (ANSI A300 (Part 5)-2019 § 55).'
         : disturbancePct <= 15
-        ? `Affects ~${disturbedAreaLabel} of outer feeder roots; specify ${pressureLabel} AirSpade trenching rather than mechanical cutting.`
+        ? `Affects ~${disturbedAreaLabel} of outer CRZ (ANSI A300 (Part 5)-2019 § 55); specify ${pressureLabel} AirSpade trenching rather than mechanical cutting (ANSI A300 (Part 2)-2018 § 14; Smiley 2008).`
         : rootRuleViolated
-        ? `Affects ~${disturbedAreaLabel} and exceeds the ${maxAllowedCrzPct}% CRZ disturbance threshold (${muni.name}).`
-        : `Affects ~${disturbedAreaLabel} inside the ${fmtDualFtM(crz.radius_feet, crz.radius_meters)} CRZ; protect the inner ${fmtDualFtM(srz.radius_feet, srz.radius_meters)} windthrow plate.`;
+        ? `Affects ~${disturbedAreaLabel} and exceeds the ${maxAllowedCrzPct}% CRZ disturbance threshold (${muni.plan_rules?.root_zone?.citation || muni.ordinance_numbers}).`
+        : `Affects ~${disturbedAreaLabel} inside the ${fmtDualFtM(crz.radius_feet, crz.radius_meters)} CRZ (ANSI A300 (Part 5)-2019 § 55); protect the inner ${fmtDualFtM(srz.radius_feet, srz.radius_meters)} windthrow plate (AS 4970-2009 § 3.3.5).`;
     setElText('qc-disturbance-hint', disturbanceHintText);
 
     // 2. Update Core Layer-1 Determination Grid (preserving #qc-* IDs)
     setElText('qc-species-val', speciesCommon);
-    setElText('qc-species-sub', `${speciesSci} · ${fmtDualInCm(dbhIn, dbhCm)} DBH`);
+    setElText('qc-species-sub', `${speciesSci} · ${fmtDualInCm(dbhIn, dbhCm)} DBH at 4.5 ft (ANSI A300 (Part 9)-2017 § 93.4)`);
     setElText('qc-status-val', protLabel);
-    setElText('qc-tier-sub', `${muni.ordinance_numbers} | Shell t/R = ${tOverR.toFixed(2)}`);
+    setElText('qc-tier-sub', `${muni.ordinance_numbers} | Shell t/R = ${tOverR.toFixed(2)} (Mattheck & Breloer 1994, HMSO No. 4 § 4.2)`);
 
     const permitLabel = permitIfRemoved.required
       ? 'Removal Permit Req.'
@@ -1190,38 +1190,39 @@ export function initLivingLensUI() {
       ? 'Verify City Rule'
       : 'No Permit Req.';
     setElText('qc-permit-val', permitLabel);
+    const permitSrc = mitIfRemoved?.citation || permitIfRemoved?.citation || muni.ordinance_numbers;
     const mitigationSub =
       cashInLieuUsd > 0
-        ? `Mitigation: ${formatUsd(cashInLieuUsd)} if removed`
+        ? `Mitigation: ${formatUsd(cashInLieuUsd)} if removed (${permitSrc})`
         : mitIfRemoved?.replacement_inches_owed > 0
-        ? `Replacement: ${fmtDualInCm(mitIfRemoved.replacement_inches_owed)} caliper if removed`
+        ? `Replacement: ${fmtDualInCm(mitIfRemoved.replacement_inches_owed)} caliper if removed (${permitSrc})`
         : permitIfRemoved.unknown
-        ? 'Thresholds verified; verify sub-rules'
-        : 'Protected threshold not triggered';
+        ? `Thresholds verified; verify sub-rules (${permitSrc})`
+        : `Protected threshold not triggered (${permitSrc})`;
     setElText('qc-permit-sub', mitigationSub);
 
     setElText('qc-crz-val', fmtDualFtM(crz.radius_feet, crz.radius_meters));
     setElText(
       'qc-tpz-val',
       imp
-        ? `${Math.round(crz.area_sqft).toLocaleString('en-US')} sq ft CRZ`
-        : `${round1(crz.area_sqm).toLocaleString('en-US')} m2 CRZ`
+        ? `${Math.round(crz.area_sqft).toLocaleString('en-US')} sq ft CRZ (ANSI A300 (Part 5)-2019 § 55)`
+        : `${round1(crz.area_sqm).toLocaleString('en-US')} m2 CRZ (ANSI A300 (Part 5)-2019 § 55)`
     );
-    setElText('qc-srz-val', fmtDualFtM(srz.radius_feet, srz.radius_meters));
+    setElText('qc-srz-val', `${fmtDualFtM(srz.radius_feet, srz.radius_meters)} (AS 4970-2009 § 3.3.5)`);
 
     setElText('qc-ctla-val', formatUsd(ctlaUsd));
     setElText(
       'qc-ctla-note',
-      `CTLA Trunk Formula Method model: assumes regional unit trunk cost ($65/sq in) depreciated by species, site, and condition ratings (Nowak annual ecosystem services estimate: ${formatUsd(ecoBenefits.total_annual_benefits_usd)}/yr).`
+      `CTLA Guide for Plant Appraisal, 10th Ed. (2018), Ch. 6 Trunk Formula Method: assumes $75/sq in default trunk unit cost, depreciated by species, site, and condition ratings (annual ecosystem services estimate: ${formatUsd(ecoBenefits.total_annual_benefits_usd)}/yr per Nowak 1994; Cairns et al. 1997; Xiao et al. 2000; McPherson & Simpson 1999; Nowak et al. 2006).`
     );
     setElText('qc-holobiont-val', formatUsd(holobiontUsd));
     setElText(
       'qc-holobiont-note',
-      `Experimental 200-yr holobiont ecosystem model (${valuation.veteran_keystone_habitat_multiplier}x keystone multiplier over base annual flow; uncalibrated long-horizon survival assumption, see docs/LAYERS.md kill criteria).`
+      `Experimental 200-yr holobiont ecosystem model (${valuation.veteran_keystone_habitat_multiplier}x keystone multiplier over base annual flow; uncalibrated multi-century survival curve; Open Arbor RAP-Spec v2.0, 2026, § 4; docs/LAYERS.md kill criteria).`
     );
     setElText(
       'qc-citation-line',
-      `Citation: ${muni.ordinance_numbers} | ${speciesCommon} (~${ageEst.estimated_age_years} yrs est.) | Mattheck t/R = ${tOverR.toFixed(2)}`
+      `Citation: ${muni.ordinance_numbers} | ANSI A300 (Part 5)-2019 § 55 | Mattheck & Breloer 1994 § 4.2 t/R = ${tOverR.toFixed(2)} | White 1998 FCIN12 (~${ageEst.estimated_age_years} yrs est.)`
     );
 
     const demoLink = document.getElementById('qc-open-demo-link');
@@ -1267,13 +1268,13 @@ export function initLivingLensUI() {
     const threeSentenceDiagnosis = [
       `${
         tOverR >= 0.30
-          ? `At ${dbhDualText} DBH (~${ageEst.estimated_age_years} yrs estimated), this ${speciesCommon} retains a ${shellDualText} living outer cylinder (t/R = ${tOverR.toFixed(2)}, above Claus Mattheck's 0.30 buckling threshold) anchored by a ${srzDualText} structural root plate.`
-          : `At ${dbhDualText} DBH (~${ageEst.estimated_age_years} yrs estimated), the sound wood wall measures ${shellDualText} (t/R = ${tOverR.toFixed(2)}, below Claus Mattheck's 0.30 threshold), so on-site sonic tomography and crown load reduction come before soil work.`
+          ? `At ${dbhDualText} DBH (~${ageEst.estimated_age_years} yrs estimated via White 1998 FCIN12), this ${speciesCommon} retains a ${shellDualText} living outer cylinder (t/R = ${tOverR.toFixed(2)}, above Mattheck & Breloer 1994, HMSO No. 4 § 4.2 0.30 buckling threshold) anchored by a ${srzDualText} structural root plate (AS 4970-2009 § 3.3.5).`
+          : `At ${dbhDualText} DBH (~${ageEst.estimated_age_years} yrs estimated via White 1998 FCIN12), the sound wood wall measures ${shellDualText} (t/R = ${tOverR.toFixed(2)}, below Mattheck & Breloer 1994, HMSO No. 4 § 4.2 0.30 threshold) with a ${srzDualText} structural root plate (AS 4970-2009 § 3.3.5), so on-site sonic tomography and crown load reduction come before soil work.`
       }`,
-      `Under ${muni.name}, ${muni.state} (${muni.ordinance_numbers}), it classifies as ${protLabel} (${permitLabel}) with a ${crzDualText} Critical Root Zone${
+      `Under ${muni.name}, ${muni.state} (${muni.ordinance_numbers}), it classifies as ${protLabel} (${permitLabel}) with a ${crzDualText} Critical Root Zone (ANSI A300 (Part 5)-2019 § 55)${
         disturbancePct > 0 ? ` and ${disturbancePct}% proposed root-zone trenching` : ''
       }.`,
-      `Modeled soil sponge capture is ${stormDualText} in a ${rainDepthText} rain event.`,
+      `Modeled soil sponge capture is ${stormDualText} in a ${rainDepthText} rain event (USDA NRCS 2014; Open Arbor RAP-Spec v2.0 § 3.2).`,
     ].join(' ');
     setElText('qc-innate-verdict-body', threeSentenceDiagnosis);
     setElText('qc-innate-falsifier', `Physical check: ${leoBrief.answer_first.falsifier}`);
@@ -1323,28 +1324,28 @@ export function initLivingLensUI() {
     setElText(
       'qc-future-a-mitigation',
       cashInLieuUsd > 0
-        ? `${formatUsd(cashInLieuUsd)} city mitigation fee`
-        : `${fmtDualInCm(mitIfRemoved?.replacement_inches_owed || 0)} caliper replacement`
+        ? `${formatUsd(cashInLieuUsd)} city mitigation fee (${permitSrc})`
+        : `${fmtDualInCm(mitIfRemoved?.replacement_inches_owed || 0)} caliper replacement (${permitSrc})`
     );
     setElText(
       'qc-future-a-lost',
-      `CTLA appraisal model: ${formatUsd(ctlaUsd)} | Experimental 200-yr holobiont hypothesis: ${formatUsd(holobiontUsd)}`
+      `CTLA 10th Ed. (2018) appraisal model: ${formatUsd(ctlaUsd)} | Experimental 200-yr holobiont hypothesis (RAP-Spec v2.0 § 4): ${formatUsd(holobiontUsd)}`
     );
 
     setElText('qc-future-b-stage1', formatUsd(stage1Usd));
     setElText(
       'qc-future-b-savings',
       triage.day_one_undercuts_removal
-        ? `${formatUsd(triage.day_one_savings_vs_removal_usd)} less than Day-1 removal`
-        : 'Phased Stage 1 diagnostic & root-collar relief'
+        ? `${formatUsd(triage.day_one_savings_vs_removal_usd)} less than modeled Day-1 removal (RAP-Spec v2.0 § 5; src/core/leoRapEngine.js)`
+        : 'Phased Stage 1 diagnostic & root-collar relief (RAP-Spec v2.0 § 5)'
     );
     setElText(
       'qc-future-b-sponge',
-      `${fmtDualGallons(sponge.storm_1in_capture_gallons)}${imp ? ' / 1-in storm' : ' / 25 mm storm'} + ${fmtDualGallons(sponge.som_sponge_capacity_gallons)} SOM reserve`
+      `${fmtDualGallons(sponge.storm_1in_capture_gallons)}${imp ? ' / 1-in storm' : ' / 25 mm storm'} + ${fmtDualGallons(sponge.som_sponge_capacity_gallons)} SOM reserve (USDA NRCS 2014; src/core/soilFunction.js)`
     );
     setElText(
       'qc-future-b-margin',
-      `${triage.net_margin_multiplier.toFixed(2)}x higher 5-yr arborist net margin (${formatUsd(triage.full_5yr_practitioner_net_usd)} vs ${formatUsd(triage.removal_practitioner_net_usd)})`
+      `${triage.net_margin_multiplier.toFixed(2)}x modeled 5-yr arborist net margin (${formatUsd(triage.full_5yr_practitioner_net_usd)} vs ${formatUsd(triage.removal_practitioner_net_usd)}, assuming 5-yr retention; docs/LAYERS.md hypothesis)`
     );
 
     // 6. Update Act II 3-Stage Triage Breakdown & Act IV Live LEO-RAP Preview

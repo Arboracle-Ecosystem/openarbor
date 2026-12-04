@@ -1,5 +1,5 @@
 /**
- * Open Arbor v2.0 Specification Viewer, Landing Quick-Calculator & Theme Controller (web/pages/spec-ui.js)
+ * Open Arbor v2.2 Specification Viewer, Landing Quick-Calculator & Theme Controller (web/pages/spec-ui.js)
  * Initializes:
  *   1. Shared Sunlight Field / Canopy Dark color-scheme toggle (#oa-theme-toggle)
  *   2. Root Landing Portal Instant Root-Zone & Holobiont Quick-Calculator (#landing-quick-calc)

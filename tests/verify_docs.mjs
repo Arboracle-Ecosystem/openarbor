@@ -415,6 +415,7 @@ for (const section of manifest.sections) {
     'tools/index.html',
     'mcp/index.html',
     'spec/index.html',
+    'boundary/index.html',
     'methods/index.html',
   ];
 

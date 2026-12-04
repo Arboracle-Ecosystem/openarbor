@@ -1,5 +1,5 @@
 /**
- * Open Arbor Alliance v2.0 (Municipal Ordinance Commons & Live Schema Validator UI:
+ * Open Arbor Alliance v2.2 (Municipal Ordinance Commons & Live Schema Validator UI:
  * web/pages/ordinances-ui.js)
  * Renders the 8-city comparison matrix across Central Texas and Rogue Valley, Oregon,
  * and provides an in-browser JSON Schema Draft 2020-12 validator with prototype-pollution
@@ -426,11 +426,26 @@ export function initOrdinancesExplorerUI() {
                 Primary Statute Source
               </a>
             </td>
-            <td><strong>${regDbhHtml}</strong></td>
-            <td><strong>${heritageDbhHtml}</strong></td>
-            <td>${escapeHtml(formatReplacementRatio(muni))}</td>
-            <td>${escapeHtml(formatCashInLieuRate(muni))}</td>
-            <td>${escapeHtml(formatPathogenWindow(muni))}</td>
+            <td>
+              <strong>${regDbhHtml}</strong><br />
+              <small class="hint">${escapeHtml(muni.ordinance_numbers)}</small>
+            </td>
+            <td>
+              <strong>${heritageDbhHtml}</strong><br />
+              <small class="hint">Verified ${escapeHtml(muni.last_verified_date || '2026-10-23')}</small>
+            </td>
+            <td>
+              ${escapeHtml(formatReplacementRatio(muni))}<br />
+              <small class="hint">${escapeHtml(muni.mitigation_fee_schedule?.citation || muni.ordinance_numbers)}</small>
+            </td>
+            <td>
+              ${escapeHtml(formatCashInLieuRate(muni))}<br />
+              <small class="hint">${escapeHtml(muni.mitigation_fee_schedule?.citation || muni.ordinance_numbers)}</small>
+            </td>
+            <td>
+              ${escapeHtml(formatPathogenWindow(muni))}<br />
+              <small class="hint">${escapeHtml(muni.plan_rules?.pruning?.citation || 'See provenance card')}</small>
+            </td>
             <td>
               <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start;">
                 ${statusBadge}

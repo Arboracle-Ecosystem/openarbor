@@ -47,15 +47,19 @@
         <div id="oa-deep-stack-popover" class="oa-deep-popover" popover>
           <div class="oa-deep-popover-header">
             <span>Forest OS Understory &middot; STIM-Aligned Stack</span>
-            <span>AGPL-3.0</span>
+            <span>AGPL-3.0-only</span>
           </div>
+          <a href="../boundary/index.html" class="oa-deep-popover-item">
+            <strong>Determination &amp; License Boundary</strong>
+            <span>What Open Arbor is &amp; is not, zero-CRM rule, and AGPL-3.0-only / CC0-1.0 split.</span>
+          </a>
           <a href="../tools/index.html" class="oa-deep-popover-item">
             <strong>41-Tool Forestry &amp; LiDAR Workbench</strong>
-            <span>Point clouds, dendrochronology, fire behavior, and core ESM calculators.</span>
+            <span>4 Core ESM calculators plus 37 cataloged external open-source packages.</span>
           </a>
           <a href="../mcp/index.html" class="oa-deep-popover-item">
-            <strong>MCP Agent Server Playground</strong>
-            <span>JSON-RPC 2.0 inspector so AI agents run verified math instead of guessing.</span>
+            <strong>Connect Your Agent (Unified MCP)</strong>
+            <span>One MCP connection, 1-click harness setup, and Steward Agent Pack.</span>
           </a>
           <a href="../spec/index.html" class="oa-deep-popover-item active" aria-current="page">
             <strong>RAP-Spec v2.0 &amp; 200-Yr Vault</strong>
@@ -227,7 +231,7 @@
                   <code>AS 4970 TPZ: R_m = clamp(DBH_m &times; 12, 2.0, 15.0)</code><br />
                   <code>BS 5837 RPA: R_m = min(DBH_m &times; 12, 15.0)</code>
                 </td>
-                <td>ANSI A300 (Part 5: Management of Trees and Shrubs During Site Planning, Site Development, and Construction); ISA Best Management Practices; Australian Standard AS 4970-2009; UK BS 5837:2012.</td>
+                <td>ANSI A300 (Part 5)-2019 &sect; 54-55 (Tree, Shrub, and Other Woody Plant Management: Management of Trees and Shrubs During Site Planning, Site Development, and Construction); ISA Best Management Practices: Managing Trees During Construction (2nd Ed., 2016); Australian Standard AS 4970-2009 &sect; 3.2; British Standard BS 5837:2012 &sect; 4.6.1.</td>
               </tr>
               <tr>
                 <th scope="row">Structural Root Zone (<code>SRZ</code>)<br /><small><code>src/core/rootZone.js</code></small></th>
@@ -235,7 +239,7 @@
                   <code>R_SRZ (m) = max(1.5, (D_flare_m &times; 50)^0.42 &times; 0.64)</code><br />
                   (If basal flare <code>D_flare</code> is unmeasured, estimated as <code>1.2 &times; DBH</code>)
                 </td>
-                <td>Claus Mattheck &amp; Helge Breloer (1994), <em>The Body Language of Trees: A Handbook for Failure Analysis</em>; codified in Australian Standard AS 4970-2009 § 3.3.5.</td>
+                <td>Mattheck, C. &amp; Breloer, H. (1994), <em>The Body Language of Trees: A Handbook for Failure Analysis</em> (HMSO Research Note No. 4); codified in Australian Standard AS 4970-2009 &sect; 3.3.5.</td>
               </tr>
               <tr>
                 <th scope="row">Multi-Stem DBH Aggregation &amp; 1-ft Grid Union<br /><small><code>src/core/rootZone.js</code></small></th>
@@ -244,7 +248,7 @@
                   <code>Largest + Half: d_max + 0.5 &times; sum(d_other)</code><br />
                   <code>Union Area: 1-ft Cartesian raster grid de-duplicating overlapping CRZ circles</code>
                 </td>
-                <td>ISA / CTLA <em>Guide for Plant Appraisal</em> (10th Ed.) quadratic mean stem area rule; Austin ECM § 3.5 / Georgetown UDC Ch. 8 / Liberty Hill UDC § 6.07.01 municipal multi-trunk rules.</td>
+                <td>CTLA <em>Guide for Plant Appraisal</em> (10th Ed., 2018) quadratic mean stem area rule; Austin ECM &sect; 3.5 / Georgetown UDC Ch. 8 / Liberty Hill UDC &sect; 6.07.01 municipal multi-trunk rules.</td>
               </tr>
               <tr>
                 <th scope="row">Hollow-Shell Buckling Stability (<code>t/R</code>)<br /><small><code>src/core/rapEngine.js</code></small></th>
@@ -252,7 +256,7 @@
                   <code>t/R = t_sound_shell_cm / R_trunk_radius_cm</code><br />
                   <code>Stable criterion: t/R &ge; 0.30</code> (retains full hollow-cylinder bending resistance)
                 </td>
-                <td>Mattheck, C., Bethge, K., &amp; Erb, D. (1993/1994), failure criteria for hollow tree trunks under bending and Brazier ovalization; Shigo, A. L. (1977) CODIT Walls 1 to 4.</td>
+                <td>Mattheck, C. &amp; Breloer, H. (1994), HMSO Research Note No. 4, &sect; 4.2 (failure criteria for hollow tree trunks under bending); Shigo, A. L. &amp; Marx, H. G. (1977), USDA Forest Service Agriculture Information Bulletin No. 405 (CODIT Walls 1 to 4).</td>
               </tr>
               <tr>
                 <th scope="row">Pneumatic Rhizosphere &amp; Amendment Scaling<br /><small><code>src/core/rapEngine.js</code></small></th>
@@ -261,7 +265,7 @@
                   <code>V_basin = &pi; &times; R_rce^2 &times; D_burial_m</code><br />
                   <code>Biochar = 8% V_total</code>; <code>Compost = 15% V_total</code>; <code>Humate = 1.5 kg/m3</code>; <code>Mulch = 8 cm &times; A_TIZ</code>
                 </td>
-                <td>ANSI A300 Part 2 (Soil Management: Modification, Fertilization, and Drainage); ISA BMP Soil Management for Urban Trees; RAP-Spec v2.0 Domain 2 &amp; Domain 4 prescriptions.</td>
+                <td>ANSI A300 (Part 2)-2018 &sect; 14 (Soil Management: Soil Modification, Fertilization, and Drainage); Smiley, E. T. (2008), root excavation / air-tool guidelines; ISA BMP Soil Management for Urban Trees (2014); Open Arbor RAP-Spec v2.0 (2026) &sect; 2 &amp; &sect; 4 prescriptions.</td>
               </tr>
               <tr>
                 <th scope="row">Allometric Carbon, Stormwater, Air &amp; Cooling<br /><small><code>src/core/ecosystemBenefits.js</code></small></th>
@@ -297,38 +301,43 @@
       <!-- SECTION 3: 200-Year Data Sovereignty & Heartwood Vault Architecture -->
       <section id="heartwood-vault-section" class="card" aria-labelledby="sec3-heading">
         <div class="card-header">
-          <span class="step-badge">Section 3</span>
+          <span class="step-badge">Section 3 &middot; Specification Blueprint</span>
           <h2 id="sec3-heading">200-Year Data Sovereignty &amp; Heartwood Vault Architecture (2026 to 2226)</h2>
         </div>
         <p class="subtitle">
-          A Live Oak, Pecan, or Oregon White Oak preserved today will stand in <code>2226</code>. Over those two centuries, every proprietary cloud SaaS database and binary lock-in format will vanish. Open Arbor enforces 200-Year Data Sovereignty (<code>docs/13_STRATEGIC_SPEC_2031_SOVEREIGN_ARCHITECTURE.md</code>, <code>STIM Protocol v7.0011</code>) through the Four-Namespace Botanical Directory Contract and the Heartwood/Cambium Dual-File Pattern.
+          Target archival blueprint documented in <code>docs/13_STRATEGIC_SPEC_2031_SOVEREIGN_ARCHITECTURE.md</code>: pairing plain-text UTF-8 Markdown with deterministic JSON/GeoJSON companion files.
         </p>
+
+        <div class="oa-provenance-gaps oa-provenance-gaps-warn" style="margin-bottom: 14px;">
+          <strong>Implementation Status Disclosure (Audit Boundary):</strong>
+          The <code>UNDERSTORY/</code> ESM modules (<code>src/core/</code>), JSON schemas (<code>schemas/</code>), and single-report compile/SHA-256/GeoJSON exporters (<code>compileRapEvidentiaryMarkdown</code>, <code>computeCanonicalSha256</code>, <code>toGeoJSONFeatureCollection</code>) are implemented and verified today. Automated multi-directory vault orchestration across <code>SEEDS/</code>, <code>ARBORETUM/</code>, and <code>HEARTWOOD/</code> (including <code>.dzt</code> GPR radargrams, <code>.copc.laz</code> point clouds, <code>open-nursery</code> batch tracking, and <code>Open-FVS</code>/<code>LANDIS-II</code>/<code>FlamMap</code> execution) is <em>specified, not yet implemented</em> in <code>src/</code>.
+        </div>
 
         <div class="metric-grid metric-grid-4">
           <div class="metric-box">
-            <span class="metric-label">1. <code>SEEDS/</code></span>
-            <strong class="metric-value">Immutable Evidence</strong>
-            <span class="metric-sub">Write-once primary evidence: official municipal ordinance PDFs with <code>.sha256</code> sidecars, raw GPR radargrams (<code>.dzt</code>), LiDAR point clouds (<code>.copc.laz</code>), increment cores, and wild mother-tree germplasm manifests.</span>
+            <span class="metric-label">1. <code>SEEDS/</code> (Specified, Not Yet Implemented)</span>
+            <strong class="metric-value">Immutable Evidence Spec</strong>
+            <span class="metric-sub">Target convention for write-once evidence: ordinance PDFs with <code>.sha256</code> sidecars, raw GPR radargrams (<code>.dzt</code>), LiDAR (<code>.copc.laz</code>), and germplasm manifests. No file-vault automation runtime in <code>src/</code>.</span>
           </div>
           <div class="metric-box">
-            <span class="metric-label">2. <code>ARBORETUM/</code></span>
-            <strong class="metric-value">Living Dossiers</strong>
-            <span class="metric-sub">Active cultivated projects, property Tree Preservation Plans, dual-file tree dossiers (<code>Heartwood .md</code> + <code>Cambium .jsonld/.geojson</code>), and <code>open-nursery</code> propagation batches.</span>
+            <span class="metric-label">2. <code>ARBORETUM/</code> (Partial)</span>
+            <strong class="metric-value">Living Dossiers &amp; Schema Hooks</strong>
+            <span class="metric-sub">Implemented today: Markdown + JSON/GeoJSON/SVG single-assessment export (<code>src/core/rapEngine.js</code>) and <code>open_nursery_batch_id</code> schema hook. Directory workspace manager and propagation workflows are <em>specified, not yet implemented</em>.</span>
           </div>
           <div class="metric-box">
-            <span class="metric-label">3. <code>UNDERSTORY/</code></span>
+            <span class="metric-label">3. <code>UNDERSTORY/</code> (Implemented)</span>
             <strong class="metric-value">Deterministic Kernel</strong>
-            <span class="metric-sub">Zero-dependency ECMAScript core modules (<code>rootZone.js</code>, <code>ordinanceEngine.js</code>, <code>ecosystemBenefits.js</code>, <code>rapEngine.js</code>, <code>leoRapEngine.js</code>, <code>soilFunction.js</code>, <code>fieldObservationLog.js</code>), Draft 2020-12 JSON Schemas, and the 41-tool forestry workbench catalog.</span>
+            <span class="metric-sub">Implemented in <code>src/core/</code>: 7 ESM calculation modules, Draft 2020-12 JSON Schemas (<code>CC0-1.0</code>), and the 41-entry workbench catalog JSON.</span>
           </div>
           <div class="metric-box">
-            <span class="metric-label">4. <code>HEARTWOOD/</code></span>
-            <strong class="metric-value">Bioregional Law</strong>
-            <span class="metric-sub">Watershed-scale growth and fire syntheses (<code>Open-FVS</code>, <code>LANDIS-II</code>, <code>FlamMap</code>), bioregional Oak Wilt epidemiology fronts, and Equinox/Solstice archival digests.</span>
+            <span class="metric-label">4. <code>HEARTWOOD/</code> (Specified, Not Yet Implemented)</span>
+            <strong class="metric-value">Bioregional Archive Spec</strong>
+            <span class="metric-sub">Target layout for stand syntheses (<code>Open-FVS</code>, <code>LANDIS-II</code>, <code>FlamMap</code>) and seasonal digests in <code>docs/13_STRATEGIC_SPEC_2031_SOVEREIGN_ARCHITECTURE.md</code>. External simulation runners are not bundled in <code>src/</code>.</span>
           </div>
         </div>
 
         <div class="citation-callout">
-          <strong>Fundamental Reconstructibility Invariant (<code>Cambium = compile(Heartwood, SEEDS)</code>):</strong> Every tree assessment is saved as human-readable UTF-8 Markdown (the <em>Heartwood</em> file, legible in <code>2226</code> with any plain-text reader) paired with its deterministic machine-executable <em>Cambium</em> companion (<code>RAP_v2 JSON</code>, <code>OGC CRS84 GeoJSON</code>, to-scale <code>SVG</code> protection map, and <code>OpenBadgeCredential JSON-LD</code>). Every artifact is sealed with a canonical sorted-key <code>SHA-256</code> digest via <code>computeCanonicalSha256</code>.
+          <strong>Implemented Serialization Contract Today (<code>src/core/rapEngine.js</code> &amp; <code>ecosystemBenefits.js</code>):</strong> <code>compileRapEvidentiaryMarkdown()</code> produces UTF-8 Markdown, <code>toGeoJSONFeatureCollection()</code> exports <code>OGC CRS84 GeoJSON (RFC 7946)</code>, and <code>computeCanonicalSha256()</code> computes sorted-key <code>SHA-256</code> digests (<code>NIST FIPS 180-4</code>). Multi-directory <code>SEEDS/</code> + <code>HEARTWOOD/</code> repository syncing remains <em>specified, not yet implemented</em>.
         </div>
       </section>
 
@@ -401,7 +410,7 @@
           Open Arbor v2.2 &middot; RAP-Spec v2.0 &amp; 200-Year Sovereign Architecture Reference &middot; Governed by the Open Arbor Alliance.
         </p>
         <p>
-          AGPL-3.0 for the engine and CC0-1.0 for schemas and data &middot; <a href="../LICENSE">LICENSE</a> &middot; <a href="../LICENSE-DATA">LICENSE-DATA</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+          Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
         </p>
       </div>
     </footer>

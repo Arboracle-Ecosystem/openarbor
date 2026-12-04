@@ -28,7 +28,6 @@
       </a>
       <nav class="oa-main-nav" aria-label="Primary">
         <a href="../index.html" class="oa-nav-link">Field Home</a>
-          <a href="../docs/index.html" class="oa-nav-link">Docs</a>
         <a href="./index.html" class="oa-nav-link active" aria-current="page">Field Studio</a>
         <a href="../cases/index.html" class="oa-nav-link">Case Studies</a>
         <a href="../ordinances/index.html" class="oa-nav-link">City Tree Laws</a>
@@ -38,15 +37,19 @@
       <div id="oa-deep-stack-popover" class="oa-deep-popover" popover>
         <div class="oa-deep-popover-header">
           <span>Forest OS Understory &middot; STIM-Aligned Stack</span>
-          <span>AGPL-3.0</span>
+          <span>AGPL-3.0-only</span>
         </div>
+        <a href="../boundary/index.html" class="oa-deep-popover-item">
+          <strong>Determination &amp; License Boundary</strong>
+          <span>What Open Arbor is &amp; is not, zero-CRM rule, and AGPL-3.0-only / CC0-1.0 split.</span>
+        </a>
         <a href="../tools/index.html" class="oa-deep-popover-item">
           <strong>41-Tool Workbench</strong>
-          <span>Point clouds, dendrochronology, fire behavior, and core ESM calculators.</span>
+          <span>4 Core ESM calculators plus 37 cataloged external open-source packages.</span>
         </a>
         <a href="../mcp/index.html" class="oa-deep-popover-item">
-          <strong>MCP Playground</strong>
-          <span>JSON-RPC 2.0 inspector so AI agents run verified math instead of guessing.</span>
+          <strong>Connect Your Agent (Unified MCP)</strong>
+          <span>One MCP connection, 1-click harness setup, and Steward Agent Pack.</span>
         </a>
         <a href="../spec/index.html" class="oa-deep-popover-item">
           <strong>RAP-Spec v2.0</strong>
@@ -80,6 +83,8 @@
         <span class="oa-sticky-item oa-sticky-metric-item"><strong>Replacement Owed:</strong> <span id="sticky-replacement-val">90 in</span></span>
         <span class="oa-sticky-sep" aria-hidden="true">|</span>
         <span class="oa-sticky-item oa-sticky-metric-item"><strong>Cash in Lieu:</strong> <span id="sticky-cash-val">$18,000</span></span>
+        <span class="oa-sticky-sep" aria-hidden="true">|</span>
+        <span class="oa-sticky-item oa-sticky-metric-item"><strong>Source:</strong> <span id="sticky-source-val">Austin LDC Title 25, Ch. 25-8; ANSI A300 (Part 5)-2019 &sect; 55</span></span>
       </div>
       <div class="oa-sticky-actions oa-sticky-verdict-actions">
         <button type="button" id="btn-send-to-arborist" class="btn btn-secondary btn-sm">Send to Arborist</button>
@@ -110,7 +115,7 @@
   <section class="app-header">
     <div class="container header-inner">
       <div>
-        <span class="eyebrow">AGPL-3.0 Open Standards | Forest OS &amp; STIM v7.0011 | ANSI A300 / RAP-Spec v2.0</span>
+        <span class="eyebrow">Open Arbor v2.2 &middot; AGPL-3.0-only Engine / CC0-1.0 Data &middot; ANSI A300 / RAP-Spec v2.0</span>
         <h1 id="main-content" tabindex="-1">Open Arbor Field Studio</h1>
         <p class="subtitle">Canopy essentials above, full 5-domain Cambium and Heartwood studio below. Evaluate municipal permits, root protection zones, phased root-collar triage, soil sponge capacity, multi-tree stand unions, and Open Badges 3.0 credentials locally in your browser.</p>
       </div>
@@ -168,7 +173,7 @@
           </div>
           <div class="field">
             <label for="input-ordinance-id">Select Municipal Jurisdiction</label>
-            <span id="hint-ordinance" class="hint">Evaluates statutory protection, heritage thresholds, Oak Wilt pruning windows, and mitigation schedules across 8 verified jurisdictions.</span>
+            <span id="hint-ordinance" class="hint">Evaluates statutory protection, heritage thresholds, Oak Wilt pruning windows, and mitigation schedules across 8 TX/OR jurisdictions (6 full-rule, 2 threshold-and-fee; <code>data/ordinances/*.json</code>, CC0-1.0, verified 2026-10-23).</span>
             <select id="input-ordinance-id" aria-describedby="hint-ordinance" required></select>
           </div>
           <div id="ordinance-citation-banner" class="citation-callout" aria-live="polite"></div>
@@ -211,35 +216,35 @@
               <label for="input-multistem-mode">Stem Measurement Rule</label>
               <span id="hint-stem-mode" class="hint">Single trunk or multi-stem rule</span>
               <select id="input-multistem-mode" aria-describedby="hint-stem-mode">
-                <option value="single_stem">Single Stem (4.5 ft / 1.37 m)</option>
-                <option value="largest_plus_half">Multi-Stem: Largest + 50% Others (Municipal)</option>
-                <option value="quadratic">Multi-Stem: Quadratic Mean (ISA / CTLA)</option>
+                <option value="single_stem">Single Stem (4.5 ft / 1.37 m; ANSI A300 (Part 9)-2017 &sect; 93.4)</option>
+                <option value="largest_plus_half">Multi-Stem: Largest + 50% Others (Austin ECM &sect; 3.5)</option>
+                <option value="quadratic">Multi-Stem: Quadratic Mean (CTLA 10th Ed., 2018)</option>
                 <option value="sum">Multi-Stem: Direct Sum</option>
               </select>
             </div>
 
             <div class="field" id="singlestem-input-wrap">
               <label for="input-dbh-inches" id="label-dbh-in">Trunk DBH (Inches)</label>
-              <span id="hint-dbh-in" class="hint">Diameter at 4.5 ft (0.5 to 500 in)</span>
+              <span id="hint-dbh-in" class="hint">Diameter at 4.5 ft (0.5 to 500 in; ANSI A300 (Part 9)-2017 &sect; 93.4)</span>
               <input type="number" id="input-dbh-inches" inputmode="decimal" min="0.5" max="500" step="0.1" required aria-describedby="hint-dbh-in" value="30">
               <div class="error-msg">DBH must be between 0.5 and 500 inches.</div>
             </div>
 
             <div class="field" id="multistem-input-wrap" hidden>
               <label for="input-stems-inches" id="label-stems">Stem Diameters (Inches, comma-separated)</label>
-              <span id="hint-stems" class="hint">Example: 20, 14, 10</span>
+              <span id="hint-stems" class="hint">Example: 20, 14, 10 (at 4.5 ft; Austin ECM &sect; 3.5)</span>
               <input type="text" id="input-stems-inches" aria-describedby="hint-stems" value="20, 14">
             </div>
 
             <div class="field">
               <label for="input-dbh-cm" id="label-dbh-cm">Synced DBH (cm)</label>
-              <span id="hint-dbh-cm" class="hint">Synced metric diameter (cm)</span>
+              <span id="hint-dbh-cm" class="hint">Synced metric diameter at 1.37 m (cm)</span>
               <input type="number" id="input-dbh-cm" inputmode="decimal" min="1" max="1500" step="0.01" readonly aria-describedby="hint-dbh-cm" value="76.2">
             </div>
 
             <div class="field">
               <label for="input-t-over-r">Cavity Sound Shell Ratio (t/R)</label>
-              <span id="hint-tr" class="hint">0.00 to 1.00 (&gt;= 0.30 = stable shell)</span>
+              <span id="hint-tr" class="hint">0.00 to 1.00 (&ge; 0.30 stable shell; Mattheck &amp; Breloer 1994, HMSO No. 4, &sect; 4.2)</span>
               <input type="number" id="input-t-over-r" inputmode="decimal" min="0" max="1" step="0.01" required aria-describedby="hint-tr" value="0.38">
               <div class="error-msg">Enter a ratio between 0.00 and 1.00.</div>
             </div>
@@ -247,8 +252,8 @@
 
           <div class="field-row field-row-5">
             <div class="field">
-              <label for="input-condition-class">Condition Class (ISA / CTLA)</label>
-              <span id="hint-cond" class="hint">Canopy &amp; structural vigor</span>
+              <label for="input-condition-class">Condition Class (CTLA 10th Ed., 2018)</label>
+              <span id="hint-cond" class="hint">Canopy &amp; structural rating</span>
               <select id="input-condition-class" aria-describedby="hint-cond">
                 <option value="Excellent">Excellent (1.00)</option>
                 <option value="Good" selected>Good (0.85)</option>
@@ -259,8 +264,8 @@
               </select>
             </div>
             <div class="field">
-              <label for="input-site-condition">Site Growth Context (FCIN12)</label>
-              <span id="hint-site-cond" class="hint">John White veteran age factor</span>
+              <label for="input-site-condition">Site Growth Context (White 1998 FCIN12)</label>
+              <span id="hint-site-cond" class="hint">Veteran age growth factor</span>
               <select id="input-site-condition" aria-describedby="hint-site-cond">
                 <option value="Open Grown / Parkland">Open Grown / Parkland (0.85x)</option>
                 <option value="Forest / Woodland">Forest / Woodland (1.15x)</option>
@@ -274,12 +279,12 @@
             </div>
             <div class="field">
               <label for="input-infiltration" id="label-inf">Soil Infiltration (in/hr)</label>
-              <span id="hint-inf" class="hint">Ring infiltrometer (0.63 in/hr = 16 mm/hr)</span>
+              <span id="hint-inf" class="hint">Ring infiltrometer (0.63 in/hr = 16 mm/hr; USDA NRCS 2014)</span>
               <input type="number" id="input-infiltration" inputmode="decimal" min="0" max="80" step="0.05" aria-describedby="hint-inf" value="0.63">
             </div>
             <div class="field">
               <label for="input-som-pct">Soil Organic Matter (%)</label>
-              <span id="hint-som" class="hint">Topsoil dry weight SOM %</span>
+              <span id="hint-som" class="hint">Topsoil dry weight SOM % (USDA NRCS 2014)</span>
               <input type="number" id="input-som-pct" inputmode="decimal" min="0" max="100" step="0.1" aria-describedby="hint-som" value="2.6">
             </div>
           </div>
@@ -287,7 +292,7 @@
           <div class="field-row field-row-4">
             <div class="field">
               <label for="input-disposition">Recommended Stewardship Plan</label>
-              <span id="hint-disp" class="hint">Evidentiary gate blocks unjustified removal when t/R &gt;= 0.30</span>
+              <span id="hint-disp" class="hint"><code>rapEngine.js</code> linter blocks unjustified removal when t/R &ge; 0.30 (Mattheck &amp; Breloer 1994 &sect; 4.2)</span>
               <select id="input-disposition" aria-describedby="hint-disp">
                 <option value="Preservation_With_Rhizosphere_Remediation">Preservation With Rhizosphere Remediation</option>
                 <option value="Preservation_Primary">Preservation Primary</option>
@@ -299,13 +304,13 @@
 
             <div class="field">
               <label for="input-pruning-date">Proposed Pruning Date (Oak Wilt Check)</label>
-              <span id="hint-prune-date" class="hint">Flags seasonal Texas Oak Wilt window</span>
+              <span id="hint-prune-date" class="hint">Checks seasonal Feb 1 to Jun 30 Texas Oak Wilt window (Austin ECM &sect; 3.5; TFS Oak Wilt Guidelines)</span>
               <input type="date" id="input-pruning-date" aria-describedby="hint-prune-date" value="2026-11-15">
             </div>
 
             <div class="field">
               <label for="input-crz-disturbed-pct">CRZ Disturbed (%)</label>
-              <span id="hint-crz-dist" class="hint">Root zone construction impact %</span>
+              <span id="hint-crz-dist" class="hint">Root zone construction impact % (ANSI A300 (Part 5)-2019 &sect; 55)</span>
               <input type="number" id="input-crz-disturbed-pct" inputmode="decimal" min="0" max="100" step="1" aria-describedby="hint-crz-dist" value="15">
             </div>
 
@@ -404,17 +409,17 @@
             <div class="field-row field-row-3">
               <div class="field">
                 <label for="input-cutfill-in" id="label-cutfill">Cut/Fill Depth Inside 1/2 CRZ (in)</label>
-                <span id="hint-cutfill" class="hint">Typically max 4 in (10.2 cm) allowed</span>
+                <span id="hint-cutfill" class="hint">Typically max 4 in (10.2 cm) in Austin ECM &sect; 3.5</span>
                 <input type="number" id="input-cutfill-in" inputmode="decimal" min="0" max="60" step="0.5" aria-describedby="hint-cutfill" value="2">
               </div>
               <div class="field">
                 <label for="input-impervious-pct">Impervious Cover in CRZ (%)</label>
-                <span id="hint-imp" class="hint">Typically max 20% to 25%</span>
+                <span id="hint-imp" class="hint">Typically max 20% to 25% under Austin/Georgetown CRZ limits</span>
                 <input type="number" id="input-impervious-pct" inputmode="decimal" min="0" max="100" step="1" aria-describedby="hint-imp" value="10">
               </div>
               <div class="field">
                 <label for="input-crown-removal-pct">Proposed Crown Removal (%)</label>
-                <span id="hint-crown-rem" class="hint">ANSI A300 max 25% per season</span>
+                <span id="hint-crown-rem" class="hint"><code>ANSI A300 (Part 1)-2017 &sect; 7</code> max 25% live foliage per growing season</span>
                 <input type="number" id="input-crown-removal-pct" inputmode="decimal" min="0" max="100" step="1" aria-describedby="hint-crown-rem" value="10">
               </div>
             </div>
@@ -422,7 +427,7 @@
             <div class="field-row field-row-4">
               <div class="field">
                 <label for="input-root-flare-cm" id="label-rfd">Root Flare Diameter (in)</label>
-                <span id="hint-rfd" class="hint">Basal flare for AS 4970 SRZ (in)</span>
+                <span id="hint-rfd" class="hint">Basal flare for <code>AS 4970-2009 &sect; 3.3.5</code> SRZ (in)</span>
                 <input type="number" id="input-root-flare-cm" inputmode="decimal" min="0.5" max="1000" step="0.2" aria-describedby="hint-rfd" value="38.6">
               </div>
               <div class="field">
@@ -478,7 +483,7 @@
             <div class="field-row field-row-4">
               <div class="field">
                 <label for="input-airspade-psi" id="label-psi">AirSpade Pressure (psi)</label>
-                <span id="hint-psi" class="hint">Supersonic nozzle (150 psi = 10.3 bar)</span>
+                <span id="hint-psi" class="hint">Supersonic nozzle (150 psi = 10.3 bar; <code>ANSI A300 (Part 2)-2018 &sect; 14</code>; <code>Smiley 2008</code>)</span>
                 <input type="number" id="input-airspade-psi" inputmode="numeric" min="0" max="250" step="5" aria-describedby="hint-psi" value="150">
               </div>
               <div class="field">
@@ -921,7 +926,7 @@
           <h2>Open Badges 3.0 / W3C Verifiable Credential (RAPPER) Minter</h2>
         </div>
         <p class="subtitle">
-          Mints a machine-verifiable 1EdTech Open Badges 3.0 / W3C Verifiable Credential v2.0 JSON-LD artifact using <code>mintOpenBadgeAttestation()</code> anchored by three schema-validated RAP_v2 diagnostic report SHA-256 digests.
+          Mints a local <code>1EdTech Open Badges v3.0 (2024)</code> / <code>W3C Verifiable Credential v2.0 (2025)</code> JSON-LD payload via <code>mintOpenBadgeAttestation()</code> (<code>src/core/rapEngine.js</code>) anchored by three schema-validated <code>RAP_v2</code> diagnostic report <code>SHA-256</code> digests (<code>NIST FIPS 180-4</code>). External asymmetric <code>Ed25519Signature2020</code> signing keys and hosted revocation status registries are <em>specified, not yet implemented</em>.
         </p>
 
         <div class="field-row field-row-4">
@@ -1053,8 +1058,8 @@
   </dialog>
 
   <footer class="app-footer container">
-    <p>Open Arbor v2.2 &middot; Open Arbor Alliance &middot; Zero Cloud Lock-In, 100% Local Browser Execution</p>
-    <p>AGPL-3.0 for the engine and CC0-1.0 for schemas and data &middot; <a href="../LICENSE">LICENSE</a> &middot; <a href="../LICENSE-DATA">LICENSE-DATA</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a></p>
+    <p>Open Arbor v2.2 &middot; Open Arbor Alliance &middot; Local Determination Aid (Not a Diagnosis, Appraisal, Permit Submittal, or Client CRM)</p>
+    <p>Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a></p>
   </footer>
 
   <script type="module" src="../openarbor-bundle.js"></script>

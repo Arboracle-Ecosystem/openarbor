@@ -1,0 +1,27 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Open Arbor",
+  "version": "2.2.0",
+  "description": "Open-standards arboricultural field assessment, root-zone protection (ANSI A300 / ISA BMP), allometric ecosystem models, Regenerative Arboriculture Protocol (RAP-Spec v2.0) engine, LEO-RAP Profile 01 verifier, local-first field observation log, and municipal tree ordinance commons.",
+  "codeRepository": "https://github.com/Arboracle-Ecosystem/openarbor",
+  "url": "https://openarbor.org",
+  "license": "https://spdx.org/licenses/AGPL-3.0-only",
+  "programmingLanguage": "JavaScript",
+  "runtimePlatform": "Node.js >= 18",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "George",
+      "familyName": "Steward"
+    }
+  ],
+  "keywords": [
+    "arboriculture",
+    "urban-forestry",
+    "root-zone",
+    "municipal-ordinances",
+    "model-context-protocol",
+    "open-standards"
+  ]
+}

@@ -1,10 +1,10 @@
 # Open Arbor Project Overlay
 
-**Scope:** `/home/george/Myceliate_Master/UNDERSTORY/arboracle-ecosystem/openarbor` (canonical repository for `product-openarbor`; note `/home/george/Myceliate_Master/ARBORETUM/Active/OpenArbor` is a retired stale clone and must not be read from or written to)
+**Scope:** Repository root (`product-openarbor`, canonical repository `https://github.com/Arboracle-Ecosystem/openarbor.git`)
 **Domain & Version:** `product-openarbor` (`openarbor@2.2.0`, `RAP-Spec v2.0`, `openarbor-mcp v2.2.0`) | **Canonical Repo:** `https://github.com/Arboracle-Ecosystem/openarbor.git`
 **Owner:** George Steward (`ISA Certified Arborist TX-362025A`)
 
-Global law in [`/home/george/AGENTS.md`](file:///home/george/AGENTS.md) applies at full strength; this overlay adds Project Open Arbor rules below and removes none. All `RAP` and `RAPPER` terminology, citation, and credentialing rules defined here are strictly confined to Project Open Arbor and are not universal fleet law.
+Project Open Arbor rules defined below govern this repository. All `RAP` and `RAPPER` terminology, citation, and credentialing rules defined here are strictly confined to Project Open Arbor.
 
 ---
 
@@ -40,7 +40,7 @@ Open Arbor is the zero-dependency, local-first open-standards engine, static fie
 | **Unified MCP Server (`server/mcp/`)** | `openarbor-mcp.mjs` (`v2.2.0`), `mcpCore.mjs`, `README.md` | Local stdio JSON-RPC 2.0 server exposing `openarbor_consult`, 8 specialist tools, and 3 `LEO-RAP` prompts with zero API keys |
 | **Steward Agent Pack (`agents/openarbor-steward/`)** | `SKILL.md`, `AGENTS.md`, `claude-agent.md`, `hermes-steward.yaml`, `README.md` | Drop-in cross-harness agent instructions covered by `tests/verify_mcp.mjs` and `deploy/VERIFICATION.md` |
 | **Public-Domain Schemas & Data (`schemas/`, `data/`)** | `municipal-ordinance.schema.json`, `rap_assessment.schema.json`, `rap_field_observation.schema.json`, `rap_openbadge_v3.schema.json` (plus legacy `rca_*.json`), `central_texas_ordinances.json`, `rogue_valley_oregon_ordinances.json` | JSON Schema (`Draft 2020-12` / Open Badges 3.0) contracts and verified Central Texas & Southern Oregon municipal ordinance datasets |
-| **Specifications (`docs/`)** | `13_RAP_PRACTICE_SPECIFICATION_v1.md`, `16_RAP_AND_RAPPER_ARCHITECTURE.md`, `LAYERS.md`, `14_OPENARBOR_PLATFORM_100X.md`, `13_RCA_PRACTICE_SPECIFICATION_v1.md` (redirect) | Normative `RAP-Spec v2.0` standard, `RAP` / `RAPPER` architecture & progression model, 3-layer kill criteria, and legacy redirect |
+| **Specifications (`docs/`)** | `13_RAP_PRACTICE_SPECIFICATION_v1.md`, `16_RAP_AND_RAPPER_ARCHITECTURE.md`, `LAYERS.md`, `13_RCA_PRACTICE_SPECIFICATION_v1.md` (redirect) | Normative `RAP-Spec v2.0` standard, `RAP` / `RAPPER` architecture & progression model, 3-layer kill criteria, and legacy redirect |
 | **Verification Suites (`tests/`)** | `verify_openarbor.mjs`, `verify_soil_function.mjs`, `verify_mcp.mjs`, `verify_masterwork_100x.mjs` | Deterministic verification across core math, soil provenance, MCP subprocess compliance, web bundle, `#oa1=` parity, and live `out/methods/index.html` counts |
 
 ---

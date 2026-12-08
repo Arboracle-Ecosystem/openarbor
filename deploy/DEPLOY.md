@@ -10,7 +10,7 @@
 Run the static bundler, MCP verification suite, ordinance validator, and CLI-vs-browser parity gate locally before publishing:
 
 ```bash
-cd /home/george/Myceliate_Master/UNDERSTORY/arboracle-ecosystem/openarbor
+cd <repo-root>
 
 # 1. Bundle multi-page web portal, schemas, open datasets, and static docs into out/
 npm run build:web
@@ -58,7 +58,7 @@ The root `Dockerfile` performs a two-stage build. Stage 1 (`node:20-alpine`) run
 Per governance policy, remote Cloud Run deploys require explicit operator confirmation:
 
 ```bash
-cd /home/george/Myceliate_Master/UNDERSTORY/arboracle-ecosystem/openarbor
+cd <repo-root>
 
 # Option A: Build and deploy via Google Cloud Build (cloudbuild.yaml)
 gcloud builds submit --config cloudbuild.yaml .

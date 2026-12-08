@@ -2,6 +2,7 @@
 
 **Open-Standards Arboricultural Field Assessment, Root Zone Protection (`ANSI A300` / `ISA BMP`), Allometric Ecosystem Valuation, and Municipal Tree Ordinance Engine**
 
+[![Verify Open Arbor](https://github.com/Arboracle-Ecosystem/openarbor/actions/workflows/verify.yml/badge.svg)](https://github.com/Arboracle-Ecosystem/openarbor/actions/workflows/verify.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Standards: ANSI A300 / ISA BMP](https://img.shields.io/badge/Standards-ANSI_A300_%7C_ISA_BMP-2d6a4f)](#architecture--open-standards-modules)
 [![GeoJSON: OGC CRS84](https://img.shields.io/badge/GeoJSON-OGC_CRS84-74ac00)](#architecture--open-standards-modules)
@@ -87,7 +88,7 @@ Implements the Regenerative Arboriculture Protocol (`RAP-Spec v2.0`) diagnostic 
 <a href="server/mcp/README.md"><img src="https://img.shields.io/badge/MCP-Compatible_(9_Tools)-2d6a4f.svg" alt="MCP: Compatible (9 Tools)" /></a>
 <a href="data/ordinances/CONTRIBUTING_DATA.md"><img src="https://img.shields.io/badge/Ordinance_Commons-8_Cities-74ac00.svg" alt="Ordinance Commons: 8 Cities" /></a>
 
-Open Arbor packages its seven zero-dependency calculation modules as subpath exports (`openarbor/root-zone`, `openarbor/ordinance-engine`, `openarbor/ecosystem-benefits`, `openarbor/soil-function`, `openarbor/rap-engine`, `openarbor/leo-rap`, and `openarbor/field-observation-log`, plus backward-compatible `./rca-engine` and `./leo-rca` aliases) under `AGPL-3.0-only`. Any Node.js application, GIS script, or research pipeline can import the deterministic functions directly without cloud keys or native binary compilation. See [`docs/14_OPENARBOR_PLATFORM_100X.md`](docs/14_OPENARBOR_PLATFORM_100X.md) for the platform architecture and dual-surface licensing model.
+Open Arbor packages its seven zero-dependency calculation modules as subpath exports (`openarbor/root-zone`, `openarbor/ordinance-engine`, `openarbor/ecosystem-benefits`, `openarbor/soil-function`, `openarbor/rap-engine`, `openarbor/leo-rap`, and `openarbor/field-observation-log`, plus backward-compatible `./rca-engine` and `./leo-rca` aliases) under `AGPL-3.0-only`. Any Node.js application, GIS script, or research pipeline can import the deterministic functions directly without cloud keys or native binary compilation. See [`docs/LAYERS.md`](docs/LAYERS.md) and [`docs/16_RAP_AND_RAPPER_ARCHITECTURE.md`](docs/16_RAP_AND_RAPPER_ARCHITECTURE.md) for the three-layer architecture and dual-surface licensing model.
 
 For AI assistants and local agents, [`server/mcp/openarbor-mcp.mjs`](server/mcp/openarbor-mcp.mjs) exposes the deterministic engines and the municipal ordinance catalog over newline-delimited stdio JSON-RPC 2.0 (`calculate_root_zone`, `evaluate_ordinance`, `calculate_ecosystem_benefits`, `rap_biomechanics`, `rap_lint`, `lookup_ordinance`, `validate_soil_function`, `leo_rap_verify`, and `openarbor_consult`, while continuing to accept legacy `rca_biomechanics`, `rca_lint`, and `leo_rca_verify` aliases). Register the server in Claude Desktop or Hermes using the snippets in [`server/mcp/README.md`](server/mcp/README.md) and verify subprocess protocol conformance with `npm run test:mcp`.
 

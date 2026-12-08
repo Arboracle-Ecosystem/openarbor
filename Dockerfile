@@ -8,7 +8,8 @@ RUN npm ci
 
 COPY . .
 
-RUN npm run build:web && \
+RUN npm run check:hygiene && \
+    npm run build:web && \
     npm run build:docs && \
     npm test && \
     npm run test:soil && \

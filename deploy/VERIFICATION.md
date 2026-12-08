@@ -17,7 +17,7 @@
 | `out/agents/openarbor-steward/SKILL.md` | `5104` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
 | `out/agents/openarbor-steward/claude-agent.md` | `2292` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
 | `out/agents/openarbor-steward/hermes-steward.yaml` | `1172` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
-| `out/boundary/index.html` | `22975` | Static Web Build Artifact |
+| `out/boundary/index.html` | `22904` | Static Web Build Artifact |
 | `out/cases/ashland-oregon-white-oak/index.html` | `53853` | Static Pre-Rendered Bioregional Field Case Page |
 | `out/cases/austin-heritage-live-oak/index.html` | `53394` | Static Pre-Rendered Bioregional Field Case Page |
 | `out/cases/georgetown-multistem-pecan/index.html` | `52265` | Static Pre-Rendered Bioregional Field Case Page |
@@ -30,16 +30,16 @@
 | `out/demo/index.html` | `65537` | Interactive 3-mode Open Arbor engine demo (`/demo/`) |
 | `out/docs/13_RAP_PRACTICE_SPECIFICATION_v1.html` | `22361` | Static Web Build Artifact |
 | `out/docs/13_RCA_PRACTICE_SPECIFICATION_v1.html` | `8307` | Static Web Build Artifact |
-| `out/docs/16_RAP_AND_RAPPER_ARCHITECTURE.html` | `32459` | Static Web Build Artifact |
+| `out/docs/16_RAP_AND_RAPPER_ARCHITECTURE.html` | `32319` | Static Web Build Artifact |
 | `out/docs/CONTRIBUTING_ORDINANCES.html` | `14202` | Static Web Build Artifact |
 | `out/docs/DOCUMENTATION_ARCHITECTURE.html` | `12163` | Static Web Build Artifact |
-| `out/docs/LAYERS.html` | `16156` | Static Web Build Artifact |
-| `out/docs/LAYERS.md` | `6764` | Three-Layer Epistemic Architecture & Kill Criteria (`docs/LAYERS.md`) |
+| `out/docs/LAYERS.html` | `16396` | Static Web Build Artifact |
+| `out/docs/LAYERS.md` | `6993` | Three-Layer Epistemic Architecture & Kill Criteria (`docs/LAYERS.md`) |
 | `out/docs/START_QUICKSTART.html` | `11131` | Static Web Build Artifact |
 | `out/docs/START_WHAT_OPEN_ARBOR_IS.html` | `10294` | Static Web Build Artifact |
 | `out/docs/TOOLS_DIRECTORY.html` | `17300` | Static Web Build Artifact |
 | `out/docs/docs.css` | `13423` | Static Web Build Artifact |
-| `out/docs/index.html` | `10225` | Static Web Build Artifact |
+| `out/docs/index.html` | `10148` | Static Web Build Artifact |
 | `out/icons/apple-touch-icon.png` | `50286` | PWA & Brand Icon Asset |
 | `out/icons/icon-192.png` | `65521` | PWA & Brand Icon Asset |
 | `out/icons/icon-512.png` | `49031` | PWA & Brand Icon Asset |

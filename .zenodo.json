@@ -1,0 +1,29 @@
+{
+  "title": "Open Arbor: Open-Standards Arboricultural Calculation Engine, Municipal Ordinance Commons, and MCP Server",
+  "upload_type": "software",
+  "license": "AGPL-3.0-only",
+  "creators": [
+    {
+      "name": "Steward, George"
+    }
+  ],
+  "keywords": [
+    "arboriculture",
+    "urban forestry",
+    "municipal tree ordinances",
+    "root protection zone",
+    "model context protocol"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Arboracle-Ecosystem/openarbor",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://openarbor.org",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

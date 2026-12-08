@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use Open Arbor in field reports, municipal reviews, or research, please cite it using this metadata.
+title: Open Arbor
+version: 2.2.0
+date-released: 2026-12-03
+license: AGPL-3.0-only
+repository-code: https://github.com/Arboracle-Ecosystem/openarbor
+url: https://openarbor.org
+abstract: Zero-dependency deterministic arboricultural calculation engine, local stdio MCP server, municipal tree ordinance commons, and static field portal separating statutory determinations from valuation models and practice economics.
+authors:
+  - family-names: Steward
+    given-names: George
+keywords:
+  - arboriculture
+  - urban-forestry
+  - root-protection-zone
+  - municipal-ordinances
+  - mcp
+  - open-standards

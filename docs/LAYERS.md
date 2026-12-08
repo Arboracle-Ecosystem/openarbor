@@ -1,6 +1,6 @@
 # Open Arbor Architecture Plan: Three Independently Versioned Layers & Ordinance Expiry
 
-> **Status:** Planning document only. No changes to `schemas/` or core calculation math are implemented in this pass.
+> **Status:** Active architecture (`v2.2.0`). Three-layer epistemic separation (`determination-v1.0.0`, `valuation-models-v0.3.0`, `practice-economics-v0.2.0`) is implemented in `src/core/`, `web/`, and `server/mcp/`. Section 3 (`last_verified` + `review_window_days` per-record ordinance expiry) remains scheduled for the next minor schema pass.
 
 Open Arbor's commit history (`25` commits across four identities on `master`) evolved rapidly across statutory determinations, speculative ecological valuations, and practitioner business models. Separating these concerns into three distinct, independently versioned layers ensures property owners, arborists, and municipal reviewers never mistake an uncalibrated economic model for city law or ANSI biomechanics.
 

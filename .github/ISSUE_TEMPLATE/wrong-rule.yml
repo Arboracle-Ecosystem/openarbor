@@ -1,0 +1,80 @@
+name: Report an inaccurate or outdated municipal rule
+description: Flag a municipal threshold, permit trigger, mitigation fee, root-zone cap, or broken code link that disagrees with primary city law.
+title: "[Rule Correction]: "
+labels: ["ordinance-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep Open Arbor aligned with published city law. Please never include client names, street addresses, parcel numbers, phone numbers, or emails.
+  - type: dropdown
+    id: city
+    attributes:
+      label: Municipality
+      options:
+        - tx-austin (Austin, TX)
+        - tx-georgetown (Georgetown, TX)
+        - tx-liberty-hill (Liberty Hill, TX)
+        - tx-cedar-park (Cedar Park, TX)
+        - tx-round-rock (Round Rock, TX)
+        - or-ashland (Ashland, OR)
+        - or-medford (Medford, OR)
+        - or-grants-pass (Grants Pass, OR)
+        - Other / new city
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Affected field
+      options:
+        - dbh_threshold_inches
+        - heritage_threshold_inches
+        - heritage_species_thresholds
+        - excepted_species
+        - permit_triggers_by_work_type
+        - mitigation_fee_schedule
+        - plan_rules
+        - source_url / citation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current_value
+    attributes:
+      label: Current Open Arbor value
+      description: Paste what Open Arbor currently displays or stores in JSON.
+    validations:
+      required: true
+  - type: textarea
+    id: quoted_text
+    attributes:
+      label: Primary code section and verbatim quote
+      description: Quote the exact statutory sentence from the city ordinance or criteria manual.
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Official primary code URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: attribution_mode
+    attributes:
+      label: Optional public credit preference
+      options:
+        - no attribution needed
+        - named
+        - role_only
+        - anonymous_verified
+    validations:
+      required: false
+  - type: checkboxes
+    id: pii_confirm
+    attributes:
+      label: Privacy check
+      options:
+        - label: This report contains zero client PII (no homeowner names, street addresses, phone numbers, emails, or parcel IDs).
+          required: true

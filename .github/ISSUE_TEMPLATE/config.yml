@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Arboracle-Ecosystem/openarbor/security/advisories/new
+    about: Use GitHub Security Advisories for XSS, prototype pollution, path traversal, or key leaks.
+  - name: Public Statutory Errata Log
+    url: https://openarbor.org/corrections/
+    about: Inspect past statutory corrections and current per-city peer review status before filing.

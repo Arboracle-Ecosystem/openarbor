@@ -417,6 +417,7 @@ for (const section of manifest.sections) {
     'spec/index.html',
     'boundary/index.html',
     'methods/index.html',
+    'corrections/index.html',
   ];
 
   for (const rel of portalFiles) {

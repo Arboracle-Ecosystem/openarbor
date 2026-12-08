@@ -14,7 +14,11 @@ This document describes project stewardship, open licensing boundaries, municipa
 Municipal tree codes under `data/ordinances/*.json` govern Layer 1 (`determination-v1.0.0`) legal outputs and carry strict provenance requirements:
 
 1. **No Guessing:** Any field that cannot be confirmed directly from primary municipal code text stays `UNVERIFIED`. Rules are never interpolated from neighboring cities.
-2. **Two-Person Review Rule:** Once independent peer reviewers (practicing arborists or municipal forestry staff) are onboarded for a covered city, any pull request modifying `data/ordinances/` requires approval from at least one reviewer who did not author the change. Until an independent reviewer signs a record, that record stays labeled as author-verified.
+2. **Two-Person Review Rule:** Single-maintainer governance remains active while Open Arbor operates with one steward. Once independent peer reviewers (practicing ISA Certified Arborists or municipal forestry staff) join the `@Arboracle-Ecosystem/ordinance-reviewers` team, any pull request modifying `data/ordinances/` requires approval from at least one reviewer who did not author the change. Until an independent reviewer signs a record, that record stays labeled as author-verified.
+   To activate enforcement on `master`:
+   - Create `@Arboracle-Ecosystem/ordinance-reviewers` and `@Arboracle-Ecosystem/stewards` in GitHub organization settings.
+   - Uncomment the path ownership rules in [`.github/CODEOWNERS`](./.github/CODEOWNERS).
+   - Enable GitHub branch protection on `master` with "Require a pull request before merging", "Require approvals: 1", "Require review from Code Owners", and required CI status check `verify` from [`.github/workflows/verify.yml`](./.github/workflows/verify.yml).
 3. **Optional Reviewer Attribution:** Peer reviewers choose their public attribution mode on verified records:
    - `named`: public name, role label, and region label.
    - `role_only`: role and region label only (no personal name stored).

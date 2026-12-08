@@ -47,6 +47,7 @@
   ],
   "scripts": {
     "check:hygiene": "node scripts/check-public-hygiene.mjs",
+    "check:cohort": "node scripts/check-cohort.mjs",
     "prepare": "git config core.hooksPath .githooks || true",
     "test": "node tests/verify_openarbor.mjs && node tests/verify_docs.mjs",
     "test:soil": "node tests/verify_soil_function.mjs",

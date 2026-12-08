@@ -1,5 +1,5 @@
 {
-  "title": "Open Arbor: Open-Standards Arboricultural Calculation Engine, Municipal Ordinance Commons, and MCP Server",
+  "title": "Open Arbor: Open-Standards Arboricultural Calculation Engine, Primary-Source Municipal Ordinance Commons, and MCP Server",
   "upload_type": "software",
   "license": "AGPL-3.0-only",
   "creators": [
@@ -12,7 +12,8 @@
     "urban forestry",
     "municipal tree ordinances",
     "root protection zone",
-    "model context protocol"
+    "model context protocol",
+    "open badges"
   ],
   "related_identifiers": [
     {

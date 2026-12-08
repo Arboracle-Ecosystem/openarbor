@@ -1,0 +1,84 @@
+name: Submit an independent arborist peer review
+description: Practicing ISA Certified Arborists and municipal foresters can independently verify a covered city ordinance pack (optional named, role-only, or anonymous credit).
+title: "[Peer Review]: "
+labels: ["peer-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Independent practitioner verification raises a city record to `is_independent_reviewer: true`. Please do not post personal email addresses, phone numbers, or client property details here.
+  - type: dropdown
+    id: city
+    attributes:
+      label: Municipality verified
+      options:
+        - tx-austin (Austin, TX)
+        - tx-georgetown (Georgetown, TX)
+        - tx-liberty-hill (Liberty Hill, TX)
+        - tx-cedar-park (Cedar Park, TX)
+        - tx-round-rock (Round Rock, TX)
+        - or-ashland (Ashland, OR)
+        - or-medford (Medford, OR)
+        - or-grants-pass (Grants Pass, OR)
+    validations:
+      required: true
+  - type: dropdown
+    id: attribution_mode
+    attributes:
+      label: Preferred public attribution mode
+      description: Choose how your independent review is credited in the CC0-1.0 JSON record.
+      options:
+        - named
+        - role_only
+        - anonymous_verified
+    validations:
+      required: true
+  - type: input
+    id: display_name
+    attributes:
+      label: Display name (fill only if attribution mode is "named")
+      description: Leave blank if you chose "role_only" or "anonymous_verified".
+      placeholder: Leave blank unless named attribution is chosen
+    validations:
+      required: false
+  - type: input
+    id: role_label
+    attributes:
+      label: Professional credential or role label
+      placeholder: ISA Certified Arborist TX-0000A or Municipal Forester
+    validations:
+      required: true
+  - type: input
+    id: region_label
+    attributes:
+      label: Practice region (broad region only, no street address)
+      placeholder: Central Texas or Southern Oregon
+    validations:
+      required: true
+  - type: checkboxes
+    id: review_steps
+    attributes:
+      label: Verification steps completed
+      options:
+        - label: Opened the official primary code URL and compared it to `data/ordinances/` and `data/ordinances/verification/<city-id>.md`.
+          required: true
+        - label: Checked Protected DBH, Heritage DBH, species overrides, and excepted species.
+          required: true
+        - label: Checked permit triggers, mitigation fees or ratios, and root-zone caps (or confirmed `UNVERIFIED` markers are accurate).
+          required: true
+        - label: Confirmed zero personal contact info or client PII is included in this submission.
+          required: true
+  - type: textarea
+    id: discrepancies
+    attributes:
+      label: Discrepancies found (if any)
+      description: List exact field, quoted statutory text, and code section if anything in Open Arbor needs correction. Write "None confirmed" if everything matches.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Attribution consent
+      options:
+        - label: I consent to recording my chosen attribution mode (`named`, `role_only`, or `anonymous_verified`) and today's verification date in the public CC0-1.0 record.
+          required: true

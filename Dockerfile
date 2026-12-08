@@ -9,6 +9,7 @@ RUN npm ci
 COPY . .
 
 RUN npm run check:hygiene && \
+    npm run check:cohort && \
     npm run build:web && \
     npm run build:docs && \
     npm test && \

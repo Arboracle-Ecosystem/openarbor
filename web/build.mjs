@@ -95,11 +95,28 @@ if (fs.existsSync(agentsSrcDir)) {
   }
 }
 
-// 4c. Copy root license, notice, contributing, and layer governance docs into out/
-for (const rootDoc of ['LICENSE', 'LICENSE-DATA', 'NOTICE', 'CONTRIBUTING.md']) {
+// 4c. Copy root license, notice, governance, citation, contributing, errata, cohort, and layer docs into out/
+for (const rootDoc of ['LICENSE', 'LICENSE-DATA', 'NOTICE', 'CONTRIBUTING.md', 'GOVERNANCE.md', 'CITATION.cff', 'codemeta.json']) {
   const srcDoc = path.join(rootDir, rootDoc);
   if (fs.existsSync(srcDoc)) {
     fs.copyFileSync(srcDoc, path.join(outDir, rootDoc));
+  }
+}
+const correctionsSrc = path.join(rootDir, 'data', 'ordinances', 'CORRECTIONS.md');
+if (fs.existsSync(correctionsSrc)) {
+  const ordOutDir = path.join(outDir, 'data', 'ordinances');
+  fs.mkdirSync(ordOutDir, { recursive: true });
+  fs.copyFileSync(correctionsSrc, path.join(ordOutDir, 'CORRECTIONS.md'));
+}
+const cohortsSrcDir = path.join(rootDir, 'data', 'cohorts');
+if (fs.existsSync(cohortsSrcDir)) {
+  const cohortsOutDir = path.join(outDir, 'data', 'cohorts');
+  fs.mkdirSync(cohortsOutDir, { recursive: true });
+  for (const cohortFile of ['README.md', 'published_cohort.jsonl']) {
+    const srcCohort = path.join(cohortsSrcDir, cohortFile);
+    if (fs.existsSync(srcCohort)) {
+      fs.copyFileSync(srcCohort, path.join(cohortsOutDir, cohortFile));
+    }
   }
 }
 const layersSrc = path.join(rootDir, 'docs', 'LAYERS.md');

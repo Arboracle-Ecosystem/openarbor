@@ -395,6 +395,35 @@ if (process.env.OA_SKIP_D7_GATE === '1') {
     `D7 FAIL: out/methods/index.html contains ${templateLeakCount} unescaped "\${" template fragment(s)`
   );
 
+  // Assert 4: Longitudinal Cohort Ledger & Technical Note link appear cleanly
+  assert.ok(
+    methodsHtml.includes('data-cohort-count="0"') && methodsHtml.includes('UNCALIBRATED'),
+    'D7 FAIL: out/methods/index.html must display the live N = 0 / 10 UNCALIBRATED cohort ledger'
+  );
+  assert.ok(
+    methodsHtml.includes('../docs/METHODS_TECHNICAL_NOTE.html'),
+    'D7 FAIL: out/methods/index.html must link to ../docs/METHODS_TECHNICAL_NOTE.html'
+  );
+
+  // Assert 5: Public Statutory Errata & Peer Review route (out/corrections/index.html)
+  const correctionsHtmlPath = path.join(outDir, 'corrections/index.html');
+  assert.ok(
+    fs.existsSync(correctionsHtmlPath),
+    'D7 FAIL: out/corrections/index.html missing (run npm run build:web)'
+  );
+  const correctionsHtml = fs.readFileSync(correctionsHtmlPath, 'utf8');
+  assert.equal(
+    (correctionsHtml.match(/\$\{/g) || []).length,
+    0,
+    'D7 FAIL: out/corrections/index.html contains unescaped "${" template fragment(s)'
+  );
+  assert.ok(
+    correctionsHtml.includes('4dc8ef9') &&
+      correctionsHtml.includes('wrong-rule.yml') &&
+      correctionsHtml.includes('peer-review.yml'),
+    'D7 FAIL: out/corrections/index.html must render 4dc8ef9 errata rows and GitHub issue links'
+  );
+
   console.log(
     `[PASS] D7. Falsifiability Page (out/methods/index.html) verified with ${liveTotalPassGroups}/${liveTotalPassGroups} live suite verification groups`
   );

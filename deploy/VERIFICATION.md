@@ -9,7 +9,9 @@
 | File Path | Size (Bytes) | Role |
 | :--- | :--- | :--- |
 | `out/.well-known/did.json` | `821` | Static Web Build Artifact |
+| `out/CITATION.cff` | `812` | Static Web Build Artifact |
 | `out/CONTRIBUTING.md` | `2887` | Open Arbor Contributor & Statutory Verification Guide |
+| `out/GOVERNANCE.md` | `4040` | Static Web Build Artifact |
 | `out/LICENSE` | `34523` | Engine & Web Portal License (`AGPL-3.0-only`) |
 | `out/LICENSE-DATA` | `7048` | Schemas & Municipal Datasets Public Domain Dedication (`CC0-1.0`) |
 | `out/NOTICE` | `286` | Open Arbor Attribution & Governance Notice |
@@ -18,30 +20,37 @@
 | `out/agents/openarbor-steward/SKILL.md` | `5104` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
 | `out/agents/openarbor-steward/claude-agent.md` | `2292` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
 | `out/agents/openarbor-steward/hermes-steward.yaml` | `1172` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
-| `out/boundary/index.html` | `22904` | Static Web Build Artifact |
-| `out/cases/ashland-oregon-white-oak/index.html` | `54431` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/austin-heritage-live-oak/index.html` | `53998` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/georgetown-multistem-pecan/index.html` | `53104` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/index.html` | `33948` | 5-Case Bioregional Field Gallery Index (`/cases/`) |
-| `out/cases/liberty-hill-post-oak/index.html` | `53023` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/medford-ponderosa-pine/index.html` | `54704` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/boundary/index.html` | `23170` | Static Web Build Artifact |
+| `out/cases/ashland-oregon-white-oak/index.html` | `54692` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/austin-heritage-live-oak/index.html` | `54259` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/georgetown-multistem-pecan/index.html` | `53365` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/index.html` | `34206` | 5-Case Bioregional Field Gallery Index (`/cases/`) |
+| `out/cases/liberty-hill-post-oak/index.html` | `53284` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/medford-ponderosa-pine/index.html` | `54965` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/codemeta.json` | `1041` | Static Web Build Artifact |
+| `out/corrections/index.html` | `25972` | Static Web Build Artifact |
 | `out/credentials/revocation-list.json` | `157` | Static Web Build Artifact |
 | `out/data/catalog/forestry-tools.json` | `22589` | Published open dataset JSON |
+| `out/data/cohorts/README.md` | `1694` | Published open dataset JSON |
+| `out/data/cohorts/published_cohort.jsonl` | `0` | Published open dataset JSON |
+| `out/data/ordinances/CORRECTIONS.md` | `5465` | Published open dataset JSON |
 | `out/data/ordinances/central_texas_ordinances.json` | `31889` | Published open dataset JSON |
 | `out/data/ordinances/rogue_valley_oregon_ordinances.json` | `13888` | Published open dataset JSON |
-| `out/demo/index.html` | `65961` | Interactive 3-mode Open Arbor engine demo (`/demo/`) |
-| `out/docs/13_RAP_PRACTICE_SPECIFICATION_v1.html` | `22925` | Static Web Build Artifact |
-| `out/docs/13_RCA_PRACTICE_SPECIFICATION_v1.html` | `8307` | Static Web Build Artifact |
-| `out/docs/16_RAP_AND_RAPPER_ARCHITECTURE.html` | `32319` | Static Web Build Artifact |
-| `out/docs/CONTRIBUTING_ORDINANCES.html` | `14202` | Static Web Build Artifact |
-| `out/docs/DOCUMENTATION_ARCHITECTURE.html` | `12163` | Static Web Build Artifact |
-| `out/docs/LAYERS.html` | `16396` | Static Web Build Artifact |
-| `out/docs/LAYERS.md` | `6993` | Three-Layer Epistemic Architecture & Kill Criteria (`docs/LAYERS.md`) |
-| `out/docs/START_QUICKSTART.html` | `11131` | Static Web Build Artifact |
-| `out/docs/START_WHAT_OPEN_ARBOR_IS.html` | `10294` | Static Web Build Artifact |
-| `out/docs/TOOLS_DIRECTORY.html` | `18313` | Static Web Build Artifact |
+| `out/demo/index.html` | `66219` | Interactive 3-mode Open Arbor engine demo (`/demo/`) |
+| `out/docs/13_RAP_PRACTICE_SPECIFICATION_v1.html` | `23139` | Static Web Build Artifact |
+| `out/docs/13_RCA_PRACTICE_SPECIFICATION_v1.html` | `8548` | Static Web Build Artifact |
+| `out/docs/16_RAP_AND_RAPPER_ARCHITECTURE.html` | `32533` | Static Web Build Artifact |
+| `out/docs/CONTRIBUTING_ORDINANCES.html` | `14426` | Static Web Build Artifact |
+| `out/docs/DOCUMENTATION_ARCHITECTURE.html` | `12377` | Static Web Build Artifact |
+| `out/docs/LAYERS.html` | `16685` | Static Web Build Artifact |
+| `out/docs/LAYERS.md` | `6977` | Three-Layer Epistemic Architecture & Kill Criteria (`docs/LAYERS.md`) |
+| `out/docs/METHODS_TECHNICAL_NOTE.html` | `17402` | Static Web Build Artifact |
+| `out/docs/PEER_REVIEW_PROTOCOL.html` | `10767` | Static Web Build Artifact |
+| `out/docs/START_QUICKSTART.html` | `11345` | Static Web Build Artifact |
+| `out/docs/START_WHAT_OPEN_ARBOR_IS.html` | `10508` | Static Web Build Artifact |
+| `out/docs/TOOLS_DIRECTORY.html` | `18517` | Static Web Build Artifact |
 | `out/docs/docs.css` | `13423` | Static Web Build Artifact |
-| `out/docs/index.html` | `10148` | Static Web Build Artifact |
+| `out/docs/index.html` | `10862` | Static Web Build Artifact |
 | `out/icons/apple-touch-icon.png` | `50286` | PWA & Brand Icon Asset |
 | `out/icons/icon-192.png` | `65521` | PWA & Brand Icon Asset |
 | `out/icons/icon-512.png` | `49031` | PWA & Brand Icon Asset |
@@ -50,22 +59,22 @@
 | `out/icons/icon.svg` | `5008` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-desktop.png` | `216969` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-mobile.png` | `147971` | PWA & Brand Icon Asset |
-| `out/index.html` | `31923` | Open Arbor (`openarbor.org`) root landing and alliance portal |
+| `out/index.html` | `32345` | Open Arbor (`openarbor.org`) root landing and alliance portal |
 | `out/manifest.webmanifest` | `2656` | PWA Web Application Manifest |
-| `out/mcp/index.html` | `25512` | 8-Tool MCP Server Playground & JSON-RPC Tester (`/mcp/`) |
-| `out/methods/index.html` | `71038` | Executable Proof & Falsifiability Ledger (`/methods/`) |
-| `out/openarbor-bundle.js` | `608826` | Compiled ESM browser bundle (engines + ordinances + catalog + schemas + UI) |
-| `out/ordinances/index.html` | `14631` | 8-City Municipal Ordinance Commons & Schema Validator (`/ordinances/`) |
+| `out/mcp/index.html` | `25778` | 8-Tool MCP Server Playground & JSON-RPC Tester (`/mcp/`) |
+| `out/methods/index.html` | `76550` | Executable Proof & Falsifiability Ledger (`/methods/`) |
+| `out/openarbor-bundle.js` | `609014` | Compiled ESM browser bundle (engines + ordinances + catalog + schemas + UI) |
+| `out/ordinances/index.html` | `14897` | 8-City Municipal Ordinance Commons & Schema Validator (`/ordinances/`) |
 | `out/schemas/municipal-ordinance.schema.json` | `5705` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rap_assessment.schema.json` | `43105` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rap_field_observation.schema.json` | `6317` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rap_openbadge_v3.schema.json` | `26589` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rca_assessment.schema.json` | `42896` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rca_openbadge_v3.schema.json` | `26473` | Published JSON Schema (Draft 2020-12) |
-| `out/spec/index.html` | `29764` | RAP-Spec v2.0 & 200-Year Heartwood Vault Reference (`/spec/`) |
+| `out/spec/index.html` | `30030` | RAP-Spec v2.0 & 200-Year Heartwood Vault Reference (`/spec/`) |
 | `out/styles.css` | `88708` | Shared Sunlight Field & Canopy Dark design system stylesheet |
-| `out/sw.js` | `5582` | Offline-First Service Worker Cache Shell |
-| `out/tools/index.html` | `14709` | 41-tool Open-Source Forestry & Arboriculture Workbench (`/tools/`) |
+| `out/sw.js` | `5794` | Offline-First Service Worker Cache Shell |
+| `out/tools/index.html` | `14975` | 41-tool Open-Source Forestry & Arboriculture Workbench (`/tools/`) |
 
 ## 2. Executive Summary of 4 Fixed Bioregional Input Cases (Texas & Oregon)
 

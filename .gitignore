@@ -31,6 +31,8 @@ docs/*
 !docs/13_RAP_PRACTICE_SPECIFICATION_v1.md
 !docs/13_RCA_PRACTICE_SPECIFICATION_v1.md
 !docs/16_RAP_AND_RAPPER_ARCHITECTURE.md
+!docs/PEER_REVIEW_PROTOCOL.md
+!docs/METHODS_TECHNICAL_NOTE.md
 
 # But keep these public-facing
 !.gitignore

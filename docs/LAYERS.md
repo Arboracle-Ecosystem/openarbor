@@ -1,6 +1,6 @@
 # Open Arbor Architecture Plan: Three Independently Versioned Layers & Ordinance Expiry
 
-> **Status:** Active architecture (`v2.2.0`). Three-layer epistemic separation (`determination-v1.0.0`, `valuation-models-v0.3.0`, `practice-economics-v0.2.0`) is implemented in `src/core/`, `web/`, and `server/mcp/`. Section 3 (`last_verified` + `review_window_days` per-record ordinance expiry) remains scheduled for the next minor schema pass.
+> **Status:** Active architecture (`v2.2.0`). Three-layer epistemic separation (`determination-v1.0.0`, `valuation-models-v0.3.0`, `practice-economics-v0.2.0`) and per-record statutory expiry (`last_verified` + `review_window_days`) are implemented in `src/core/`, `web/`, `scripts/validate-ordinance.mjs`, and `server/mcp/`.
 
 Open Arbor's commit history (`25` commits across four identities on `master`) evolved rapidly across statutory determinations, speculative ecological valuations, and practitioner business models. Separating these concerns into three distinct, independently versioned layers ensures property owners, arborists, and municipal reviewers never mistake an uncalibrated economic model for city law or ANSI biomechanics.
 
@@ -39,14 +39,14 @@ Every Layer 2 and Layer 3 model is treated as a falsifiable hypothesis with decl
 
 ---
 
-## 3. Ordinance Expiry Proposal (`last_verified` + `review_window_days`)
+## 3. Ordinance Expiry (`last_verified` + `review_window_days`)
 
-Municipal tree ordinances change through council amendments and Development Code updates. Right now `web/pages/masterwork-core.js` tracks a single dataset timestamp (`DATASET_LAST_VERIFIED`), and individual city records under `data/ordinances/` do not expire automatically.
+Municipal tree ordinances change through council amendments and Development Code updates. Beginning in `v2.2.0`, every municipality record under `data/ordinances/` carries per-record `provenance` metadata validated by `schemas/municipal-ordinance.schema.json`:
 
-**Proposed Schema Addition (Deferred to Next Minor Schema Pass):**
-1. Add per-record verification metadata to `schemas/municipal-ordinance.schema.json`:
-   - `last_verified` (`string`, `format: "date"`): ISO 8601 date when the primary municipal code text (`source_url`) was last audited against published law.
-   - `review_window_days` (`integer`, default `365`): Maximum days before the statutory audit record enters stale-review status.
-2. **Runtime & CI Behavior Once Adopted:**
-   - **UI Provenance Panel:** Compute `is_expired = (today - last_verified) > review_window_days` inside `inspectMunicipalityProvenance`. When expired, downgrade displayed confidence messaging with a visible warning banner (`Citation Review Overdue`) and prompt the practitioner to click `source_url` before relying on automated fee or threshold calculations.
-   - **CI Check (`scripts/validate-ordinance.mjs`):** Emit non-blocking warnings when records approach 30 days of expiry and report stale counts in verification output.
+1. **Per-Record Verification Metadata (`schemas/municipal-ordinance.schema.json`):**
+   - `provenance.last_verified` (`string`, `format: "date"`): ISO 8601 date when the primary municipal code text (`source_url`) was last audited against published law.
+   - `provenance.review_window_days` (`integer`, default `365`): Maximum days before the statutory audit record enters stale-review status.
+   - `rules[]` with verbatim `quoted_text` and exact `section` strings on every `VERIFIED` entry.
+2. **Runtime & CI Enforcement (Shipped):**
+   - **UI Provenance Panel:** `inspectMunicipalityProvenance()` computes `is_expired = (today - last_verified) > review_window_days` and surfaces `Citation review overdue` in `#oa-source-line` and `#qc-provenance-panel` when overdue.
+   - **CI Check (`scripts/validate-ordinance.mjs`):** Validates `provenance` fields, enforces `quoted_text` on `VERIFIED` rules, blocks name leaks on `role_only` or `anonymous_verified` attributions, and reports stale or soon-to-expire citations in verification output.

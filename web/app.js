@@ -2932,15 +2932,19 @@ export function initRootDeterminationInstrument() {
     const isExpired = Boolean(provenance?.is_expired);
     const verifiedDateStr = provenance?.last_verified || DATASET_LAST_VERIFIED;
     const attrLabel = provenance?.attribution?.label || 'Author-verified';
-    if (sourceLineEl) {
-      sourceLineEl.dataset.expired = isExpired ? 'true' : 'false';
-    }
     const sourceText = isGeneric
       ? `Source: Generic standard (outside covered cities) | ${shortCit} | No local ordinance pack loaded (dataset v${DATASET_VERSION} checked ${DATASET_LAST_VERIFIED}).`
       : `Source: ${muni.name}, ${muni.state} | ${shortCit} | Verified ${verifiedDateStr} (${attrLabel}).${
           isExpired ? ' Citation review overdue.' : ''
         }`;
-    setText(sourceLineEl, sourceText);
+    if (sourceLineEl) {
+      sourceLineEl.dataset.expired = isExpired ? 'true' : 'false';
+      sourceLineEl.textContent = `${sourceText} | `;
+      const correctionsLink = document.createElement('a');
+      correctionsLink.href = './corrections/index.html';
+      correctionsLink.textContent = 'Corrections';
+      sourceLineEl.appendChild(correctionsLink);
+    }
 
     // 4. Depth 1 Plain Answer Rows
     if (answerGapsRow) {

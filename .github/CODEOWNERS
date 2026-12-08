@@ -1,0 +1,18 @@
+# Open Arbor Code Owners (Two-Person Review Readiness)
+#
+# Single-maintainer governance is active until the first independent peer
+# reviewer joins the Arboracle-Ecosystem GitHub organization. Once onboarded:
+#   1. Create the `@Arboracle-Ecosystem/ordinance-reviewers` and
+#      `@Arboracle-Ecosystem/stewards` GitHub teams.
+#   2. Uncomment the rules below.
+#   3. Enable "Require review from Code Owners" and "Require approvals: 1" on
+#      branch `master` (see GOVERNANCE.md Section 2).
+
+# /data/ordinances/                     @Arboracle-Ecosystem/ordinance-reviewers
+# /schemas/                             @Arboracle-Ecosystem/stewards
+# /docs/13_RAP_PRACTICE_SPECIFICATION_v1.md @Arboracle-Ecosystem/stewards
+# /docs/LAYERS.md                       @Arboracle-Ecosystem/stewards
+# /web/.well-known/did.json             @Arboracle-Ecosystem/stewards
+# /web/credentials/revocation-list.json @Arboracle-Ecosystem/stewards
+# /GOVERNANCE.md                        @Arboracle-Ecosystem/stewards
+# /.github/                             @Arboracle-Ecosystem/stewards

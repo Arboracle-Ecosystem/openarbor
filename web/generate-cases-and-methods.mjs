@@ -86,6 +86,7 @@ import {
 } from '../web/pages/unit-system.js';
 
 import { validateOrdinanceFile } from '../scripts/validate-ordinance.mjs';
+import { loadPublishedCohortSummary } from '../scripts/check-cohort.mjs';
 
 function dualHtml(formatter, ...args) {
   return dualUnitSpanHtml(formatter(...args, 'imperial'), formatter(...args, 'metric'));
@@ -354,6 +355,12 @@ function renderSharedHeader(relRoot, activeRoute) {
       title: 'Executable Proof & Falsifiability',
       desc: 'Bit-for-bit parity audits, STIM epistemic sieve, and physical kill criteria.',
       id: 'methods',
+    },
+    {
+      href: `${relRoot}/corrections/index.html`,
+      title: 'Public Errata & Peer Review',
+      desc: 'Recorded statutory corrections, per-city independent review status, and error reporting.',
+      id: 'corrections',
     },
   ];
 
@@ -1565,10 +1572,14 @@ function renderMethodsHtml(rootDir, allMunicipalities) {
       const tierBadge =
         rec.completeness.tier === 'Full_Rule_Record' ? 'badge-protected' : 'badge-warn';
       const gapsCount = prov?.unverified_gaps?.length || 0;
+      const heritageClause =
+        muniObj?.heritage_threshold_inches != null
+          ? `Heritage >= ${muniObj.heritage_threshold_inches} in`
+          : 'Heritage: none codified';
       return `            <tr>
               <th scope="row"><code>${escapeHtml(rec.id)}</code><br /><small>${escapeHtml(rec.name)}, ${escapeHtml(rec.state)}</small></th>
               <td><span class="badge badge-protected">${escapeHtml(rec.valid ? 'SCHEMA VALID' : 'INVALID')}</span> <span class="badge ${tierBadge}">${escapeHtml(rec.completeness.tier)}</span></td>
-              <td>Protected &ge; ${escapeHtml(muniObj?.dbh_threshold_inches)} in | Heritage &ge; ${escapeHtml(muniObj?.heritage_threshold_inches)} in | ${escapeHtml(gapsCount === 0 ? 'All statutory sections verified (0 gaps)' : `${gapsCount} unverified statutory sub-sections explicitly flagged`)}</td>
+              <td>Protected &ge; ${escapeHtml(muniObj?.dbh_threshold_inches)} in | ${escapeHtml(heritageClause)} | ${escapeHtml(gapsCount === 0 ? 'All statutory sections verified (0 gaps)' : `${gapsCount} unverified statutory sub-sections explicitly flagged`)}</td>
               <td><code>${escapeHtml(rec.sourceFile)}</code><br /><small>${escapeHtml(muniObj?.ordinance_numbers || '')}</small></td>
               <td><code>node scripts/validate-ordinance.mjs ${escapeHtml(rec.sourceFile)}</code></td>
             </tr>`;
@@ -1659,6 +1670,24 @@ ${renderGroupRows(soilGroups)}
   const parityRunnerNum = soilGroups.length > 0 ? 5 : 4;
   const masterworkRunnerNum = soilGroups.length > 0 ? 6 : 5;
 
+  const cohortSummary = loadPublishedCohortSummary(rootDir, 10);
+  const cohortBadgeClass = cohortSummary.calibrated ? 'badge-protected' : 'badge-warn';
+  const cohortDateWindow = cohortSummary.date_range
+    ? `${cohortSummary.date_range.start} to ${cohortSummary.date_range.end}`
+    : 'No consultations published yet';
+  const cohortTwigReadout =
+    cohortSummary.mean_twig_extension_cm != null
+      ? `${cohortSummary.mean_twig_extension_cm} cm mean`
+      : 'Unmeasured (N = 0)';
+  const cohortInfilReadout =
+    cohortSummary.mean_infiltration_mm_hr != null
+      ? `${cohortSummary.mean_infiltration_mm_hr} mm/hr mean`
+      : 'Unmeasured (N = 0)';
+  const partialCityNames =
+    boundaryMunicipalities.length > 0
+      ? boundaryMunicipalities.map((p) => p.municipality_name).join(' and ')
+      : 'partial-record municipalities';
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -1747,6 +1776,87 @@ ${renderSharedHeader('..', 'methods')}
           <button type="button" class="btn btn-outline btn-xs" data-copy-target="cmd-reproduce-all">Copy Command</button>
         </div>
         <pre id="cmd-reproduce-all" class="code-preview">node tests/verify_openarbor.mjs &amp;&amp; ${soilCliClause}node tests/verify_mcp.mjs &amp;&amp; node scripts/validate-ordinance.mjs &amp;&amp; node deploy/verify-parity.mjs &amp;&amp; node tests/verify_masterwork_100x.mjs</pre>
+      </div>
+      <div class="header-actions" style="margin-top: 12px;">
+        <a href="../docs/METHODS_TECHNICAL_NOTE.html" class="btn btn-primary">Read Methods Technical Note</a>
+        <a href="../corrections/index.html" class="btn btn-outline">Public Errata &amp; Peer Review</a>
+        <a href="../docs/PEER_REVIEW_PROTOCOL.html" class="btn btn-outline">Peer Review Protocol</a>
+      </div>
+    </section>
+
+    <!-- Longitudinal Field Cohort & Empirical Kill Criteria -->
+    <section class="card" aria-labelledby="cohort-ledger-heading" data-cohort-count="${cohortSummary.count}" data-cohort-target="${cohortSummary.target_cohort_size}" data-cohort-status="${escapeHtml(cohortSummary.calibration_status)}">
+      <div class="card-header">
+        <span class="badge ${cohortBadgeClass}">${escapeHtml(cohortSummary.calibration_status)}</span>
+        <h2 id="cohort-ledger-heading">Longitudinal Field Cohort (${cohortSummary.count} / ${cohortSummary.target_cohort_size} Consultations) &amp; Empirical Kill Criteria</h2>
+      </div>
+      <p class="subtitle">
+        Evaluated deterministically from <code>${escapeHtml(cohortSummary.file_rel)}</code> via <code>npm run check:cohort</code>. Practitioner field logs captured via <code>openarbor-rap observe</code> or <a href="../demo/index.html">Field Studio</a> stay strictly private on each practitioner's device unless explicitly exported with zero client PII and coarsened <code>XXXXXX00+</code> watershed cells.
+      </p>
+
+      <div class="metric-grid metric-grid-4">
+        <div class="metric-box">
+          <span class="metric-label">Published Consultations</span>
+          <strong class="metric-value">${cohortSummary.count} / ${cohortSummary.target_cohort_size} Trees</strong>
+          <span class="metric-sub">${cohortSummary.progress_pct}% of target calibration cohort (${cohortDateWindow})</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Decay Measurement Provenance</span>
+          <strong class="metric-value">${cohortSummary.instrument_verified_count} Instrument / ${cohortSummary.visual_only_count} Visual</strong>
+          <span class="metric-sub">Visual-only observations require <code>measured_t_over_r: null</code></span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Outcomes (Positive / Negative)</span>
+          <strong class="metric-value">${cohortSummary.positive_or_stable_count} Stable / ${cohortSummary.negative_outcomes_count} Decline</strong>
+          <span class="metric-sub">Negative and mortality cases are never filtered out</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Mean Physiology Readouts</span>
+          <strong class="metric-value">${escapeHtml(cohortTwigReadout)}</strong>
+          <span class="metric-sub">Infiltration: ${escapeHtml(cohortInfilReadout)}</span>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="cohort-hypotheses-caption" class="table-wrapper" style="margin-top: 12px;">
+        <table
+          class="data-table"
+          style="
+            --label-1: 'Hypothesis';
+            --label-2: 'Empirical Claim Under Test';
+            --label-3: 'Falsification Kill Criterion';
+            --label-4: 'Current Status';
+          "
+        >
+          <caption id="cohort-hypotheses-caption" class="sr-only">Open Arbor Longitudinal Cohort Hypotheses H-RAP-1 through H-RAP-3</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Empirical Claim Under Test</th>
+              <th scope="col">Kill Criterion</th>
+              <th scope="col">Cohort Standing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>H-RAP-1</code></th>
+              <td>Stripping unmeasured <code>t/R</code> guesses and bid anchors from <code>composeArboristHandoffBrief</code> while providing city thresholds and <code>CRZ</code> geometry increases cooperating inspections.</td>
+              <td>If over 50% of contacted arborists across the first 10 live consultations refuse inspection or dismiss the brief, rewrite the handoff template from verbatim practitioner feedback.</td>
+              <td><span class="badge ${cohortBadgeClass}">${escapeHtml(cohortSummary.calibration_status)} (${cohortSummary.count}/10)</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>H-RAP-2</code></th>
+              <td>Capping <code>STAGE_1_COLLAR_AND_STABILITY_TRIAGE</code> at &le; 72% of a removal bid increases homeowner diagnosis election on sound (<code>t/R &ge; 0.30</code>) specimens with positive crew margin.</td>
+              <td>If 10 live mature-tree cases yield Stage 1 acceptance below 30% or negative margin after mobilization, retire the <code>0.24 / 0.72</code> ratio in favor of local labor inputs.</td>
+              <td><span class="badge ${cohortBadgeClass}">${escapeHtml(cohortSummary.calibration_status)} (${cohortSummary.count}/10)</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>H-RAP-3</code></th>
+              <td>Leading municipal filings with Register A (<code>Regenerative Arboriculture Protocol Practitioner in Ecological Restoration</code>) prevents distraction from the <code>RAPPER</code> acronym in city plan reviews.</td>
+              <td>If municipal reviewers or hearing officers object to <code>RAPPER</code> inside attached badge credentials, restrict <code>RAPPER</code> to Register B guild artifacts only.</td>
+              <td><span class="badge ${cohortBadgeClass}">${escapeHtml(cohortSummary.calibration_status)} (${cohortSummary.count}/10)</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -1928,7 +2038,7 @@ ${renderGroupRows(masterworkGroups)}
         <h2 id="epistemic-boundary-heading">What This Engine Does Not Claim (Explicit Statutory &amp; Physical Boundaries)</h2>
       </div>
       <p class="subtitle">
-        Under Open Arbor's Integrity Law, missing statutory sub-sections are left visibly flagged as <code>UNVERIFIED</code> rather than filled by cross-city assumption. Below are the exact unverified statutory gaps surfaced by <code>inspectMunicipalityProvenance()</code> for <code>Threshold_And_Fee_Record</code> municipalities (Cedar Park and Round Rock), plus engine-wide physical boundaries.
+        Under Open Arbor's Integrity Law, missing statutory sub-sections are left visibly flagged as <code>UNVERIFIED</code> rather than filled by cross-city assumption. Below are the exact unverified statutory gaps surfaced by <code>inspectMunicipalityProvenance()</code> for partial-record municipalities (${escapeHtml(partialCityNames)}), plus engine-wide physical boundaries.
       </p>
 
       <div tabindex="0" role="region" aria-labelledby="boundary-table-caption" class="table-wrapper">
@@ -1982,6 +2092,248 @@ ${boundaryRowsHtml}
       </p>
       <p>
         Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="../openarbor-bundle.js"></script>
+</body>
+</html>
+`;
+}
+
+function parseCorrectionsMarkdown(rootDir) {
+  const corrPath = path.join(rootDir, 'data/ordinances/CORRECTIONS.md');
+  const raw = fs.readFileSync(corrPath, 'utf8');
+  const rows = [];
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('|')) continue;
+    const cells = trimmed
+      .slice(1, -1)
+      .split('|')
+      .map((c) => c.trim());
+    if (cells.length < 7) continue;
+    if (cells[0] === 'Date' || /^:?-{2,}:?$/.test(cells[0])) continue;
+    rows.push({
+      date: cells[0],
+      city: cells[1].replace(/^`|`$/g, ''),
+      field: cells[2],
+      previousValue: cells[3],
+      correctedValue: cells[4],
+      citation: cells[5],
+      commit: cells[6].replace(/^`|`$/g, ''),
+    });
+  }
+  assert.ok(
+    rows.length >= 8,
+    `Build-time gate FAIL: expected >= 8 errata rows in data/ordinances/CORRECTIONS.md, got ${rows.length}`
+  );
+  return rows;
+}
+
+function renderCorrectionsHtml(rootDir, allMunicipalities) {
+  const errataRows = parseCorrectionsMarkdown(rootDir);
+  const provList = allMunicipalities.map((m) => ({
+    muni: m,
+    prov: inspectMunicipalityProvenance(m),
+  }));
+  const peerReviewedCount = provList.filter(
+    (item) => item.prov?.attribution?.is_independent_reviewer
+  ).length;
+  const authorVerifiedCount = provList.length - peerReviewedCount;
+
+  const cityStatusRowsHtml = provList
+    .map(({ muni, prov }) => {
+      const isPeer = Boolean(prov?.attribution?.is_independent_reviewer);
+      const attrLabel = prov?.attribution?.label || 'Author-verified';
+      const attrMode = prov?.attribution?.mode || 'named';
+      const tierBadge =
+        prov?.record_tier === 'Full_Rule_Record' ? 'badge-protected' : 'badge-warn';
+      const revBadge = isPeer ? 'badge-protected' : 'badge-warn';
+      const sourceHref = muni.source_url
+        ? `<a href="${escapeHtml(muni.source_url)}" target="_blank" rel="noopener noreferrer">Primary code</a>`
+        : 'Unlinked';
+      return `            <tr>
+              <th scope="row"><strong>${escapeHtml(muni.name)}, ${escapeHtml(muni.state)}</strong><br /><small><code>${escapeHtml(muni.id)}</code></small></th>
+              <td><span class="badge ${tierBadge}">${escapeHtml(prov?.record_tier || 'UNVERIFIED')}</span></td>
+              <td><span class="badge ${revBadge}">${escapeHtml(isPeer ? 'Independent peer-reviewed' : 'Author-verified (seeking peer)')}</span><br /><small>${escapeHtml(attrLabel)} (mode: <code>${escapeHtml(attrMode)}</code>)</small></td>
+              <td>Verified <code>${escapeHtml(prov?.last_verified || 'UNVERIFIED')}</code><br /><small>${escapeHtml(prov?.review_window_days || 365)}-day window | ${sourceHref}</small></td>
+              <td><a href="https://github.com/Arboracle-Ecosystem/openarbor/issues/new?template=peer-review.yml" target="_blank" rel="noopener noreferrer">Verify this city</a></td>
+            </tr>`;
+    })
+    .join('\n');
+
+  const errataTableRowsHtml = errataRows
+    .map((r) => {
+      const commitUrl = `https://github.com/Arboracle-Ecosystem/openarbor/commit/${encodeURIComponent(r.commit)}`;
+      return `            <tr class="errata-row">
+              <th scope="row"><code>${escapeHtml(r.date)}</code></th>
+              <td><code>${escapeHtml(r.city)}</code></td>
+              <td>${escapeHtml(r.field)}</td>
+              <td>${escapeHtml(r.previousValue)}</td>
+              <td>${escapeHtml(r.correctedValue)}</td>
+              <td>${escapeHtml(r.citation)}</td>
+              <td><a href="${commitUrl}" target="_blank" rel="noopener noreferrer"><code>${escapeHtml(r.commit)}</code></a></td>
+            </tr>`;
+    })
+    .join('\n');
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08110b" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5ef" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Public Statutory Errata &amp; Peer Review Log (${errataRows.length} Logged Edits) | Open Arbor v2.2</title>
+  <meta
+    name="description"
+    content="Open Arbor chronological statutory errata log and per-city independent arborist peer review standing across Central Texas and Southern Oregon."
+  />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-errata-count="${errataRows.length}" data-peer-reviewed-count="${peerReviewedCount}" data-total-cities="${provList.length}">
+${renderSharedHeader('..', 'corrections')}
+
+  <main>
+  <section class="app-header">
+    <div class="container header-inner">
+      <div>
+        <span class="eyebrow">Public Statutory Errata &middot; CC0-1.0 Ordinance Commons &middot; Verifiable Primary Audits</span>
+        <h1 id="main-content" tabindex="-1">Public Statutory Errata &amp; Peer Review Log</h1>
+        <p class="subtitle">
+          Every threshold correction, fee-tier adjustment, broken link repair, and completeness downgrade across Open Arbor's municipal ordinance packs is logged publicly with its primary code section and commit hash.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a href="https://github.com/Arboracle-Ecosystem/openarbor/issues/new?template=wrong-rule.yml" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Report a wrong rule</a>
+        <a href="https://github.com/Arboracle-Ecosystem/openarbor/issues/new?template=peer-review.yml" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Submit independent peer review</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container main-layout">
+    <section class="card" aria-labelledby="corrections-summary-heading">
+      <div class="card-header">
+        <span class="step-badge">Live Audit Standing</span>
+        <h2 id="corrections-summary-heading">Independent Review &amp; Correction Standing</h2>
+      </div>
+      <div class="metric-grid metric-grid-4">
+        <div class="metric-box highlight-box">
+          <span class="metric-label">Independent Peer Reviews</span>
+          <strong class="metric-value">${peerReviewedCount} / ${provList.length} Cities</strong>
+          <span class="metric-sub">${authorVerifiedCount} author-verified from primary code; seeking outside arborists</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Logged Errata Entries</span>
+          <strong class="metric-value">${errataRows.length} Corrections</strong>
+          <span class="metric-sub">Generated from <code>data/ordinances/CORRECTIONS.md</code></span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Attribution Privacy Options</span>
+          <strong class="metric-value">3 Modes</strong>
+          <span class="metric-sub"><code>named</code>, <code>role_only</code>, or <code>anonymous_verified</code></span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Verification Protocol</span>
+          <strong class="metric-value"><a href="../docs/PEER_REVIEW_PROTOCOL.html">10-Minute Guide</a></strong>
+          <span class="metric-sub">Also see <a href="../methods/index.html">Falsifiability &amp; Cohort Ledger</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="peer-review-table-heading">
+      <div class="card-header">
+        <span class="step-badge">Per-City Review Status</span>
+        <h2 id="peer-review-table-heading">Municipal Ordinance Verification &amp; Attribution Matrix (${provList.length} Cities)</h2>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="peer-review-table-caption" class="table-wrapper">
+        <table
+          class="data-table"
+          style="
+            --label-1: 'City';
+            --label-2: 'Record Tier';
+            --label-3: 'Reviewer Standing &amp; Attribution';
+            --label-4: 'Verification Date &amp; Primary Source';
+            --label-5: 'Peer Review';
+          "
+        >
+          <caption id="peer-review-table-caption" class="sr-only">Per-city verification and independent peer review standing</caption>
+          <thead>
+            <tr>
+              <th scope="col">Municipality</th>
+              <th scope="col">Completeness Tier</th>
+              <th scope="col">Reviewer Standing &amp; Attribution Mode</th>
+              <th scope="col">Last Verified &amp; Primary Code</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+${cityStatusRowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="errata-table-heading">
+      <div class="card-header">
+        <span class="step-badge">Chronological Ledger</span>
+        <h2 id="errata-table-heading">Recorded Statutory Corrections &amp; Verification Audits</h2>
+      </div>
+      <p class="subtitle">
+        Primary Markdown source: <a href="../data/ordinances/CORRECTIONS.md"><code>data/ordinances/CORRECTIONS.md</code></a> (<code>CC0-1.0</code>).
+      </p>
+      <div tabindex="0" role="region" aria-labelledby="errata-table-caption" class="table-wrapper">
+        <table
+          class="data-table"
+          style="
+            --label-1: 'Date';
+            --label-2: 'City';
+            --label-3: 'Field';
+            --label-4: 'Previous Value';
+            --label-5: 'Corrected Value';
+            --label-6: 'Citation';
+            --label-7: 'Commit';
+          "
+        >
+          <caption id="errata-table-caption" class="sr-only">Chronological table of statutory corrections in Open Arbor municipal packs</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">City</th>
+              <th scope="col">Field</th>
+              <th scope="col">Previous Value</th>
+              <th scope="col">Corrected Value</th>
+              <th scope="col">Primary Code Citation</th>
+              <th scope="col">Commit</th>
+            </tr>
+          </thead>
+          <tbody>
+${errataTableRowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>
+        Open Arbor v2.2 &middot; Public Statutory Errata &amp; Peer Review Log &middot; ${errataRows.length} Logged Corrections.
+      </p>
+      <p>
+        Code: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Datasets &amp; Errata: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../docs/index.html">Documentation</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
       </p>
     </div>
   </footer>
@@ -2049,10 +2401,25 @@ export function generateCasesAndMethods(rootDir = DEFAULT_ROOT_DIR, outDir = pat
     'utf8'
   );
 
+  // 4. Write out/corrections/index.html
+  const correctionsDir = path.join(outDir, 'corrections');
+  fs.mkdirSync(correctionsDir, { recursive: true });
+  const correctionsHtml = renderCorrectionsHtml(rootDir, allMunicipalities);
+  assert.ok(
+    !correctionsHtml.includes('${'),
+    'Build-time gate FAIL: out/corrections/index.html contains unescaped ${ template fragment'
+  );
+  fs.writeFileSync(
+    path.join(correctionsDir, 'index.html'),
+    correctionsHtml,
+    'utf8'
+  );
+
   return {
     casesGenerated: evaluatedCases.length,
     caseSlugs: evaluatedCases.map((c) => c.caseObj.slug),
     methodsGenerated: true,
+    correctionsGenerated: true,
   };
 }
 

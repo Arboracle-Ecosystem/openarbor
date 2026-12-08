@@ -22,8 +22,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Public repository hygiene check
-        run: npm run check:hygiene
+      - name: Public repository hygiene and cohort checks
+        run: |
+          npm run check:hygiene
+          npm run check:cohort
 
       - name: Build static web portal and docs
         run: |

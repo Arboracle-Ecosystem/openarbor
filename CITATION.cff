@@ -2,11 +2,11 @@ cff-version: 1.2.0
 message: If you use Open Arbor in field reports, municipal reviews, or research, please cite it using this metadata.
 title: Open Arbor
 version: 2.2.0
-date-released: 2026-12-03
+date-released: 2026-12-08
 license: AGPL-3.0-only
 repository-code: https://github.com/Arboracle-Ecosystem/openarbor
 url: https://openarbor.org
-abstract: Zero-dependency deterministic arboricultural calculation engine, local stdio MCP server, municipal tree ordinance commons, and static field portal separating statutory determinations from valuation models and practice economics.
+abstract: Zero-dependency deterministic arboricultural calculation engine, local stdio MCP server, verified CC0-1.0 municipal tree ordinance commons with statutory errata logging, and offline-verifiable Ed25519 practitioner credentials separating statutory determinations from valuation models and practice economics.
 authors:
   - family-names: Steward
     given-names: George

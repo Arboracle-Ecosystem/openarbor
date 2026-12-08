@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "Open Arbor",
   "version": "2.2.0",
-  "description": "Open-standards arboricultural field assessment, root-zone protection (ANSI A300 / ISA BMP), allometric ecosystem models, Regenerative Arboriculture Protocol (RAP-Spec v2.0) engine, LEO-RAP Profile 01 verifier, local-first field observation log, and municipal tree ordinance commons.",
+  "description": "Open-standards arboricultural field assessment, root-zone protection (ANSI A300 / ISA BMP), allometric ecosystem models, Regenerative Arboriculture Protocol (RAP-Spec v2.0) engine, LEO-RAP Profile 01 verifier, local-first field observation log, primary-source verified municipal tree ordinance commons with public errata tracking, and offline Ed25519 credentials.",
   "codeRepository": "https://github.com/Arboracle-Ecosystem/openarbor",
   "url": "https://openarbor.org",
   "license": "https://spdx.org/licenses/AGPL-3.0-only",

@@ -151,7 +151,7 @@ const sampleStand = [
   const mit = computeMitigationPlan(rows, libertyHill);
   const rem = estimateRootZoneRemediation(rows);
   assert.equal(mit.protected_total_inches, 50);
-  assert.equal(mit.exemption_cap_inches, 10);
+  assert.equal(mit.exemption_cap_inches, 15);
   assert.equal(mit.cash_in_lieu_usd, 2250);
   assert.equal(rem.retained_tree_count, 1);
 

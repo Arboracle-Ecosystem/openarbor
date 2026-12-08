@@ -138,10 +138,10 @@ try {
   const ashlandData = JSON.parse(lookupOk.result.content[0].text);
   assert.equal(ashlandData.ordinance.id, 'or-ashland');
   assert.equal(ashlandData.ordinance.dbh_threshold_inches, 6);
-  assert.equal(ashlandData.provenance_summary.last_verified, '2026-10-23');
+  assert.equal(ashlandData.provenance_summary.last_verified, '2026-12-08');
   assert.equal(typeof ashlandData.provenance_summary.is_expired, 'boolean');
   assert.equal(ashlandData.provenance_summary.attribution.label, 'Author-verified');
-  assert.ok(ashlandData.provenance_summary.rules_summary.total_rules >= 3);
+  assert.ok(ashlandData.provenance_summary.rules_summary.verified_quote_count >= 3);
 
   const lookupErr = await sendRpc('tools/call', {
     name: 'lookup_ordinance',
@@ -542,8 +542,8 @@ try {
     name: 'openarbor_consult',
     arguments: {
       dbh_inches: 24,
-      species: 'Live Oak',
-      jurisdiction_id: 'tx-cedar-park',
+      species: 'Oregon White Oak',
+      jurisdiction_id: 'or-medford',
       audience: 'municipal',
     },
   });

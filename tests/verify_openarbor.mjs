@@ -74,10 +74,12 @@ import {
 
 import {
   exportPublicKeyMultibase,
+  importPublicKeyFromMultibase,
   verifyOpenBadgeAttestation,
 } from '../src/core/badgeSignature.js';
 
 import { validateOrdinanceFile } from '../scripts/validate-ordinance.mjs';
+import { summarizeOrdinanceRules } from '../src/core/ordinanceProvenance.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -209,7 +211,7 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
 
   const mit = computeMitigationPlan(rows, libertyHill);
   assert.equal(mit.protected_total_inches, 50);
-  assert.equal(mit.exemption_cap_inches, 10);
+  assert.equal(mit.exemption_cap_inches, 15);
   assert.equal(mit.lines[0].tag, 'T-102');
   assert.equal(mit.lines[0].exempt, true);
   assert.equal(mit.lines[1].tag, 'T-103');
@@ -524,7 +526,9 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
   assert.equal(ashlandPermit.removalRequired, true);
   assert.ok(ashlandPermit.citation.includes('AMC'));
 
-  // Medford: 12-in protected removal + 28-in heritage retention
+  // Medford: MMC Sec. 6.700-6.750 Public/Street Trees (Threshold_And_Fee_Record, heritage_threshold_inches: null)
+  assert.equal(medford.dbh_threshold_inches, 2);
+  assert.equal(medford.heritage_threshold_inches, null);
   const medfordEval = evaluateTreeInventory(
     [
       {
@@ -536,6 +540,7 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
         lng: -122.8756,
         condition_score: 8,
         removal: true,
+        pruning_date: '2026-05-15',
       },
       {
         tag: 'MED-02',
@@ -552,15 +557,17 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
   );
   assert.equal(medfordEval[0].protected, true);
   assert.equal(medfordEval[0].heritage, false);
+  assert.equal(medfordEval[0].flags.length, 0);
   assert.equal(medfordEval[1].protected, true);
-  assert.equal(medfordEval[1].heritage, true);
+  assert.equal(medfordEval[1].heritage, false);
 
   const medfordPermit = permitDetermination(medfordEval, medford);
-  assert.equal(medfordPermit.required, true); // Defect 1 fix verified!
-  assert.equal(medfordPermit.removalRequired, true);
-  assert.ok(medfordPermit.citation.includes('MMC'));
+  assert.equal(medfordPermit.unknown, true);
+  assert.equal(medfordPermit.citation, null);
 
-  // Grants Pass: 14-in protected removal + 22-in heritage retention
+  // Grants Pass: Development Code Art. 11 & Art. 23 (Threshold_And_Fee_Record, heritage_threshold_inches: null)
+  assert.equal(grantsPass.dbh_threshold_inches, 2);
+  assert.equal(grantsPass.heritage_threshold_inches, null);
   const gpEval = evaluateTreeInventory(
     [
       {
@@ -575,13 +582,14 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
       },
       {
         tag: 'GP-02',
-        species_common: 'Ponderosa Pine',
-        species_scientific: 'Pinus ponderosa',
+        species_common: 'Oregon White Oak',
+        species_scientific: 'Quercus garryana',
         stems_inches: [22],
         lat: 42.4391,
         lng: -123.3285,
         condition_score: 8,
         removal: false,
+        pruning_date: '2026-05-15',
       },
     ],
     grantsPass
@@ -589,12 +597,12 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
   assert.equal(gpEval[0].protected, true);
   assert.equal(gpEval[0].heritage, false);
   assert.equal(gpEval[1].protected, true);
-  assert.equal(gpEval[1].heritage, true);
+  assert.equal(gpEval[1].heritage, false);
+  assert.equal(gpEval[1].flags.length, 0);
 
   const gpPermit = permitDetermination(gpEval, grantsPass);
-  assert.equal(gpPermit.required, true); // Defect 1 fix verified!
-  assert.equal(gpPermit.removalRequired, true);
-  assert.ok(gpPermit.citation.includes('Grants Pass'));
+  assert.equal(gpPermit.unknown, true);
+  assert.equal(gpPermit.citation, null);
 
   console.log('[PASS] 8. Rogue Valley Oregon Bioregional Municipal Ordinances (Ashland, Medford, Grants Pass)');
 }
@@ -836,8 +844,12 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
   ];
   assert.equal(allOrdRecords.length, 8);
   for (const m of allOrdRecords) {
-    assert.ok(m.provenance && m.provenance.last_verified, `Expected provenance on ${m.id}`);
-    assert.ok(Array.isArray(m.rules) && m.rules.length >= 3, `Expected rules[] on ${m.id}`);
+    assert.ok(m.provenance && m.provenance.last_verified === '2026-12-08', `Expected 2026-12-08 last_verified on ${m.id}`);
+    assert.match(m.provenance.source_snapshot_sha256 || '', /^[a-f0-9]{64}$/i, `Expected real snapshot sha256 on ${m.id}`);
+    const rulesSum = summarizeOrdinanceRules(m.rules);
+    assert.ok(rulesSum.verified_quote_count >= 3, `Expected >= 3 verified primary quotes on ${m.id}`);
+    const sheetPath = path.join(rootDir, 'data/ordinances/verification', `${m.id}.md`);
+    assert.ok(fs.existsSync(sheetPath), `Expected verification sheet ${sheetPath}`);
   }
 
   // 12b. Attribution privacy & expiry checks
@@ -1165,11 +1177,33 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
     assert.notEqual(verifyRevoked.status, 0);
     assert.ok(verifyRevoked.stderr.includes('CREDENTIAL_REVOKED'));
 
-    // Shipped web/.well-known/did.json stays honest until operator keygen
+    // Shipped web/.well-known/did.json publishes George's active public multikey & rejects ephemeral key signatures
     const repoDid = JSON.parse(
       fs.readFileSync(path.join(rootDir, 'web/.well-known/did.json'), 'utf8')
     );
-    const pendingVerify = verifyOpenBadgeAttestation(signedBadgeObj, repoDid);
+    const activeVm = repoDid.verificationMethod?.[0];
+    assert.equal(activeVm?.status, 'active');
+    assert.ok(typeof activeVm?.publicKeyMultibase === 'string' && activeVm.publicKeyMultibase.startsWith('z6Mk'));
+    assert.ok(repoDid.assertionMethod.includes(activeVm.id));
+    assert.equal(importPublicKeyFromMultibase(activeVm.publicKeyMultibase).asymmetricKeyType, 'ed25519');
+    const mismatchVerify = verifyOpenBadgeAttestation(signedBadgeObj, repoDid);
+    assert.equal(mismatchVerify.valid, false);
+    assert.ok(mismatchVerify.errors.some((e) => e.includes('SIGNATURE_INVALID')));
+
+    // Synthetic pending DID document must still fail with ISSUER_KEY_PENDING
+    const pendingVerify = verifyOpenBadgeAttestation(signedBadgeObj, {
+      id: 'did:web:openarbor.org',
+      verificationMethod: [
+        {
+          id: 'did:web:openarbor.org#key-2026-01',
+          type: 'Multikey',
+          controller: 'did:web:openarbor.org',
+          status: 'pending_operator_keygen',
+          publicKeyMultibase: null,
+        },
+      ],
+      assertionMethod: [],
+    });
     assert.equal(pendingVerify.valid, false);
     assert.ok(pendingVerify.errors.some((e) => e.includes('ISSUER_KEY_PENDING')));
   } finally {

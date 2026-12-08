@@ -69,7 +69,7 @@ A complete reference case is stored at `examples/ashland_oregon_white_oak_rap_v2
 
 ### 6.2 Signing Key Status
 
-`src/core/badgeSignature.js` and `bin/openarbor-rap.mjs` (`sign-badge`, `verify-badge`, and `pubkey-multibase`) implement zero-dependency offline W3C Data Integrity `eddsa-jcs-2022` Ed25519 signing and verification using Node's built-in `node:crypto` against `web/.well-known/did.json` (`did:web:openarbor.org`) and `web/credentials/revocation-list.json`. Browser-minted credentials (`mintOpenBadgeAttestation`) continue to carry a `sha256-integrity` digest, and the production Ed25519 issuer private key stays offline outside git and Cloud Run while `did:web:openarbor.org#key-2026-01` awaits operator public-key publication.
+`src/core/badgeSignature.js` and `bin/openarbor-rap.mjs` (`sign-badge`, `verify-badge`, and `pubkey-multibase`) implement zero-dependency offline W3C Data Integrity `eddsa-jcs-2022` Ed25519 signing and verification using Node's built-in `node:crypto` against `web/.well-known/did.json` (`did:web:openarbor.org`) and `web/credentials/revocation-list.json`. `did:web:openarbor.org#key-2026-01` publishes the active Ed25519 public multikey (`z6Mkrr1Xi3zciv25GcB6jhCTHfsVeFoXf45q6EEDuUf9qMKC`), while the production private signing key stays offline outside git and Cloud Run. Browser-minted credentials (`mintOpenBadgeAttestation`) carry a `sha256-integrity` digest.
 
 ### 6.3 Local-First Anonymized Field Observation Log (`schemas/rap_field_observation.schema.json`)
 

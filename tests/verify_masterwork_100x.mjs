@@ -243,22 +243,26 @@ const bundle = await import(bundlePath);
     'D5 FAIL: bundle.inspectMunicipalityProvenance must be exported'
   );
 
-  const cedarPark = bundle.findMunicipality('tx-cedar-park');
-  const roundRock = bundle.findMunicipality('tx-round-rock');
+  const medfordMuni = bundle.findMunicipality('or-medford');
+  const grantsPassMuni = bundle.findMunicipality('or-grants-pass');
+  const libertyHillMuni = bundle.findMunicipality('tx-liberty-hill');
   const austin = bundle.findMunicipality('tx-austin');
 
-  const cpProv = bundle.inspectMunicipalityProvenance(cedarPark);
-  const rrProv = bundle.inspectMunicipalityProvenance(roundRock);
+  const medProv = bundle.inspectMunicipalityProvenance(medfordMuni);
+  const gpProv = bundle.inspectMunicipalityProvenance(grantsPassMuni);
+  const lhProv = bundle.inspectMunicipalityProvenance(libertyHillMuni);
   const atxProv = bundle.inspectMunicipalityProvenance(austin);
 
-  assert.equal(cpProv.record_tier, 'Threshold_And_Fee_Record', 'D5 FAIL: Cedar Park must be Threshold_And_Fee_Record');
-  assert.equal(rrProv.record_tier, 'Threshold_And_Fee_Record', 'D5 FAIL: Round Rock must be Threshold_And_Fee_Record');
+  assert.equal(medProv.record_tier, 'Threshold_And_Fee_Record', 'D5 FAIL: Medford must be Threshold_And_Fee_Record');
+  assert.equal(gpProv.record_tier, 'Threshold_And_Fee_Record', 'D5 FAIL: Grants Pass must be Threshold_And_Fee_Record');
+  assert.equal(lhProv.record_tier, 'Full_Rule_Record', 'D5 FAIL: Liberty Hill must be Full_Rule_Record');
   assert.equal(atxProv.record_tier, 'Full_Rule_Record', 'D5 FAIL: Austin must be Full_Rule_Record');
 
-  assert.ok(cpProv.unverified_gaps.length >= 4, 'D5 FAIL: Cedar Park must report at least 4 unverified statutory sub-sections');
-  assert.ok(rrProv.unverified_gaps.length >= 3, 'D5 FAIL: Round Rock must report at least 3 unverified statutory sub-sections');
-  assert.equal(atxProv.unverified_gaps.length, 0, 'D5 FAIL: Austin Full_Rule_Record should have 0 unverified gaps');
+  assert.ok(medProv.unverified_gaps.length >= 4, 'D5 FAIL: Medford must report at least 4 unverified statutory sub-sections');
+  assert.ok(gpProv.unverified_gaps.length >= 4, 'D5 FAIL: Grants Pass must report at least 4 unverified statutory sub-sections');
+  assert.equal(lhProv.unverified_gaps.length, 0, 'D5 FAIL: Liberty Hill Full_Rule_Record should have 0 unverified gaps');
   assert.equal(atxProv.attribution.label, 'Author-verified', 'D5 FAIL: Austin attribution label mismatch');
+  assert.ok(Array.isArray(atxProv.quoted_rules) && atxProv.quoted_rules.length >= 3, 'D5 FAIL: Austin must expose primary verbatim quotes');
   const atxExpired = bundle.inspectMunicipalityProvenance(austin, { now: '2028-01-01' });
   assert.equal(atxExpired.is_expired, true, 'D5 FAIL: Austin must flag expired citation after review window');
   assert.equal(atxExpired.expiry_warning, 'Citation review overdue', 'D5 FAIL: Austin expiry_warning text mismatch');
@@ -276,7 +280,7 @@ const bundle = await import(bundlePath);
     'D5 FAIL: #qc-provenance-panel must use data-provenance-tier="full"'
   );
 
-  console.log(`[PASS] D5. Provenance Surface & Epistemic Gap Inspector verified (Cedar Park: ${cpProv.unverified_gaps.length} gaps, Round Rock: ${rrProv.unverified_gaps.length} gaps)`);
+  console.log(`[PASS] D5. Provenance Surface & Epistemic Gap Inspector verified (Medford: ${medProv.unverified_gaps.length} gaps, Grants Pass: ${gpProv.unverified_gaps.length} gaps)`);
 }
 
 // D6. Evidentiary Print Report
@@ -566,34 +570,34 @@ if (process.env.OA_SKIP_D7_GATE === '1') {
     'D9 FAIL: Sabotage fixture 3 must catch EPISTEMIC_STATUS_DRIFT'
   );
 
-  // Cedar Park Threshold_And_Fee_Record epistemic reconciliation check
-  const cedarPark = bundle.findMunicipality('tx-cedar-park');
-  const cpProv = bundle.inspectMunicipalityProvenance(cedarPark);
-  const cpBrief = bundle.compileLeoRapBrief(baseAssessment, {
-    municipality: cedarPark,
-    provenance: cpProv,
+  // Medford Threshold_And_Fee_Record epistemic reconciliation check
+  const medford = bundle.findMunicipality('or-medford');
+  const medProvBrief = bundle.inspectMunicipalityProvenance(medford);
+  const medBrief = bundle.compileLeoRapBrief(baseAssessment, {
+    municipality: medford,
+    provenance: medProvBrief,
   });
 
-  const statutoryTokens = cpBrief.unverified_tokens.filter(
+  const statutoryTokens = medBrief.unverified_tokens.filter(
     (t) => t.category === 'STATUTORY_RULE' && t.token.startsWith('UNVERIFIED[STATUTORY_RULE]:')
   );
   assert.ok(
     statutoryTokens.length >= 4,
-    `D9 FAIL: Cedar Park Threshold_And_Fee_Record must emit >= 4 UNVERIFIED[STATUTORY_RULE] tokens, got ${statutoryTokens.length}`
+    `D9 FAIL: Medford Threshold_And_Fee_Record must emit >= 4 UNVERIFIED[STATUTORY_RULE] tokens, got ${statutoryTokens.length}`
   );
   assert.ok(
-    cpBrief.status_line.includes(`unverified citations: ${cpBrief.unverified_tokens.length}`),
-    `D9 FAIL: Cedar Park STATUS header (${cpBrief.status_line}) must reconcile exact unverified token count (${cpBrief.unverified_tokens.length})`
+    medBrief.status_line.includes(`unverified citations: ${medBrief.unverified_tokens.length}`),
+    `D9 FAIL: Medford STATUS header (${medBrief.status_line}) must reconcile exact unverified token count (${medBrief.unverified_tokens.length})`
   );
 
-  const cpVerified = bundle.verifyLeoRapNarrative(cpBrief.brief_markdown, baseAssessment, {
-    municipality: cedarPark,
-    provenance: cpProv,
+  const medVerified = bundle.verifyLeoRapNarrative(medBrief.brief_markdown, baseAssessment, {
+    municipality: medford,
+    provenance: medProvBrief,
   });
   assert.equal(
-    cpVerified.valid,
+    medVerified.valid,
     true,
-    `D9 FAIL: Compiled Cedar Park LEO-RAP brief must pass verifyLeoRapNarrative with 0 errors, got ${JSON.stringify(cpVerified.errors)}`
+    `D9 FAIL: Compiled Medford LEO-RAP brief must pass verifyLeoRapNarrative with 0 errors, got ${JSON.stringify(medVerified.errors)}`
   );
 
   const indexHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
@@ -604,7 +608,7 @@ if (process.env.OA_SKIP_D7_GATE === '1') {
   );
 
   console.log(
-    `[PASS] D9. LEO-RAP 6-Slot Compiler, Oracle Verifier & 3/3 Sabotage Self-Audit verified (Cedar Park reconciled: ${cpBrief.unverified_tokens.length} UNVERIFIED tokens)`
+    `[PASS] D9. LEO-RAP 6-Slot Compiler, Oracle Verifier & 3/3 Sabotage Self-Audit verified (Medford reconciled: ${medBrief.unverified_tokens.length} UNVERIFIED tokens)`
   );
 }
 

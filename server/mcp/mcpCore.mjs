@@ -116,10 +116,12 @@ export function inspectOrdinanceGaps(muni, options = {}) {
   const hasCivilPenalty = muni.mitigation_fee_schedule?.penalty_civil_per_tree !== undefined;
   const recordTier = hasPermitTriggers && hasPlanRules ? 'Full_Rule_Record' : 'Threshold_And_Fee_Record';
 
+  const hasHeritage = muni.heritage_threshold_inches != null && Number(muni.heritage_threshold_inches) > 0;
+  const heritageText = hasHeritage ? `Heritage >= ${muni.heritage_threshold_inches} in` : 'Heritage: none codified';
   const verifiedSections = [
     {
       field: 'dbh_threshold_inches & heritage_threshold_inches',
-      value: `Protected >= ${muni.dbh_threshold_inches} in; Heritage >= ${muni.heritage_threshold_inches ?? 'N/A'} in`,
+      value: `Protected >= ${muni.dbh_threshold_inches} in; ${heritageText}`,
       citation: muni.ordinance_numbers,
     },
     {
@@ -197,7 +199,9 @@ export function inspectOrdinanceGaps(muni, options = {}) {
     unverifiedGaps.push({
       field: 'heritage_species_thresholds',
       status: 'UNVERIFIED',
-      description: `Species-specific Heritage overrides are not encoded; general ${muni.heritage_threshold_inches}-inch threshold applies.`,
+      description: hasHeritage
+        ? `Species-specific Heritage overrides are not encoded; general ${muni.heritage_threshold_inches}-inch threshold applies.`
+        : 'Species-specific Heritage DBH overrides and a general Heritage threshold are not codified or encoded.',
     });
   }
   if (!hasCivilPenalty) {

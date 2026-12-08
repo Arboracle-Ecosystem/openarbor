@@ -8,7 +8,7 @@
 
 | File Path | Size (Bytes) | Role |
 | :--- | :--- | :--- |
-| `out/.well-known/did.json` | `794` | Static Web Build Artifact |
+| `out/.well-known/did.json` | `821` | Static Web Build Artifact |
 | `out/CONTRIBUTING.md` | `2887` | Open Arbor Contributor & Statutory Verification Guide |
 | `out/LICENSE` | `34523` | Engine & Web Portal License (`AGPL-3.0-only`) |
 | `out/LICENSE-DATA` | `7048` | Schemas & Municipal Datasets Public Domain Dedication (`CC0-1.0`) |
@@ -19,18 +19,18 @@
 | `out/agents/openarbor-steward/claude-agent.md` | `2292` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
 | `out/agents/openarbor-steward/hermes-steward.yaml` | `1172` | Portable OpenArbor Steward Agent Pack (`LEO-RAP`) |
 | `out/boundary/index.html` | `22904` | Static Web Build Artifact |
-| `out/cases/ashland-oregon-white-oak/index.html` | `53871` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/austin-heritage-live-oak/index.html` | `53412` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/georgetown-multistem-pecan/index.html` | `52283` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/index.html` | `33215` | 5-Case Bioregional Field Gallery Index (`/cases/`) |
-| `out/cases/liberty-hill-post-oak/index.html` | `52557` | Static Pre-Rendered Bioregional Field Case Page |
-| `out/cases/medford-ponderosa-pine/index.html` | `53270` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/ashland-oregon-white-oak/index.html` | `54431` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/austin-heritage-live-oak/index.html` | `53998` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/georgetown-multistem-pecan/index.html` | `53104` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/index.html` | `33948` | 5-Case Bioregional Field Gallery Index (`/cases/`) |
+| `out/cases/liberty-hill-post-oak/index.html` | `53023` | Static Pre-Rendered Bioregional Field Case Page |
+| `out/cases/medford-ponderosa-pine/index.html` | `54704` | Static Pre-Rendered Bioregional Field Case Page |
 | `out/credentials/revocation-list.json` | `157` | Static Web Build Artifact |
 | `out/data/catalog/forestry-tools.json` | `22589` | Published open dataset JSON |
-| `out/data/ordinances/central_texas_ordinances.json` | `18745` | Published open dataset JSON |
-| `out/data/ordinances/rogue_valley_oregon_ordinances.json` | `13427` | Published open dataset JSON |
-| `out/demo/index.html` | `65900` | Interactive 3-mode Open Arbor engine demo (`/demo/`) |
-| `out/docs/13_RAP_PRACTICE_SPECIFICATION_v1.html` | `22877` | Static Web Build Artifact |
+| `out/data/ordinances/central_texas_ordinances.json` | `31889` | Published open dataset JSON |
+| `out/data/ordinances/rogue_valley_oregon_ordinances.json` | `13888` | Published open dataset JSON |
+| `out/demo/index.html` | `65961` | Interactive 3-mode Open Arbor engine demo (`/demo/`) |
+| `out/docs/13_RAP_PRACTICE_SPECIFICATION_v1.html` | `22925` | Static Web Build Artifact |
 | `out/docs/13_RCA_PRACTICE_SPECIFICATION_v1.html` | `8307` | Static Web Build Artifact |
 | `out/docs/16_RAP_AND_RAPPER_ARCHITECTURE.html` | `32319` | Static Web Build Artifact |
 | `out/docs/CONTRIBUTING_ORDINANCES.html` | `14202` | Static Web Build Artifact |
@@ -50,11 +50,11 @@
 | `out/icons/icon.svg` | `5008` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-desktop.png` | `216969` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-mobile.png` | `147971` | PWA & Brand Icon Asset |
-| `out/index.html` | `31112` | Open Arbor (`openarbor.org`) root landing and alliance portal |
+| `out/index.html` | `31923` | Open Arbor (`openarbor.org`) root landing and alliance portal |
 | `out/manifest.webmanifest` | `2656` | PWA Web Application Manifest |
 | `out/mcp/index.html` | `25512` | 8-Tool MCP Server Playground & JSON-RPC Tester (`/mcp/`) |
-| `out/methods/index.html` | `62906` | Executable Proof & Falsifiability Ledger (`/methods/`) |
-| `out/openarbor-bundle.js` | `595938` | Compiled ESM browser bundle (engines + ordinances + catalog + schemas + UI) |
+| `out/methods/index.html` | `71038` | Executable Proof & Falsifiability Ledger (`/methods/`) |
+| `out/openarbor-bundle.js` | `608826` | Compiled ESM browser bundle (engines + ordinances + catalog + schemas + UI) |
 | `out/ordinances/index.html` | `14631` | 8-City Municipal Ordinance Commons & Schema Validator (`/ordinances/`) |
 | `out/schemas/municipal-ordinance.schema.json` | `5705` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rap_assessment.schema.json` | `43105` | Published JSON Schema (Draft 2020-12) |
@@ -87,8 +87,8 @@
 | Output Metric / Artifact | Local CLI (`bin/openarbor-rap.mjs` + Node Core) | Browser Bundle (`out/openarbor-bundle.js`) | Match |
 | :--- | :--- | :--- | :--- |
 | **RAP_v2 Canonical SHA-256 Digest** | `369f3fbe5f1ceb13e7d384248bd2462ffadb37129e980af0cc71372d0a39bd6f` | `369f3fbe5f1ceb13e7d384248bd2462ffadb37129e980af0cc71372d0a39bd6f` | **IDENTICAL** |
-| **CLI compile Report Markdown Length (chars)** | `6694` | `6694` | **IDENTICAL** |
-| **CLI compile Report Exact String Match** | `SHA256:f19a96a635a7a52cce6fa7d9046f99741075d9355ce5b3312be9dc6a79fca2d6` | `SHA256:f19a96a635a7a52cce6fa7d9046f99741075d9355ce5b3312be9dc6a79fca2d6` | **IDENTICAL** |
+| **CLI compile Report Markdown Length (chars)** | `6721` | `6721` | **IDENTICAL** |
+| **CLI compile Report Exact String Match** | `SHA256:e3ced0e535a89ea7c9796ff6f7f3bc8a405348c02041bbf9582733d5a838b7a4` | `SHA256:e3ced0e535a89ea7c9796ff6f7f3bc8a405348c02041bbf9582733d5a838b7a4` | **IDENTICAL** |
 | **CLI counter-notice Exact String Match** | `SHA256:9d34e55e149f3c20bdede438ed0dbf0ebe2f703aa5b3ba26060f5fbece08d152` | `SHA256:9d34e55e149f3c20bdede438ed0dbf0ebe2f703aa5b3ba26060f5fbece08d152` | **IDENTICAL** |
 | **Evidentiary Linter Status (Passed Checks)** | `true (9)` | `true (9)` | **IDENTICAL** |
 | **Evaluated DBH (cm / inches)** | `76.2 cm / 30 in` | `76.2 cm / 30 in` | **IDENTICAL** |
@@ -96,7 +96,7 @@
 | **Root Zones: SRZ / CRZ / TIZ Radius (m)** | `3.28 m / 9.14 m / 13.71 m` | `3.28 m / 9.14 m / 13.71 m` | **IDENTICAL** |
 | **AirSpade Decompacted Soil Volume (m3)** | `7.64 m3` | `7.64 m3` | **IDENTICAL** |
 | **Amendments: Biochar (L) / Compost (m3) / Mulch (m3)** | `611 L / 1.15 m3 / 47.24 m3` | `611 L / 1.15 m3 / 47.24 m3` | **IDENTICAL** |
-| **Municipal Protection Tier & Citation** | `Heritage (Austin LDC § 25-8-604 / ECM Section 3.5)` | `Heritage (Austin LDC § 25-8-604 / ECM Section 3.5)` | **IDENTICAL** |
+| **Municipal Protection Tier & Citation** | `Heritage (Austin LDC § 25-8-604(D), § 25-8-621 & § 25-8-641 / ECM § 3.5.2.A.2)` | `Heritage (Austin LDC § 25-8-604(D), § 25-8-621 & § 25-8-641 / ECM § 3.5.2.A.2)` | **IDENTICAL** |
 | **Municipal Permit Verdict** | `Permit required: ATX-QV-101 Live Oak (pruning).` | `Permit required: ATX-QV-101 Live Oak (pruning).` | **IDENTICAL** |
 | **Mitigation If Destroyed (Cash-in-Lieu / Inches)** | `$18000 (90 in)` | `$18000 (90 in)` | **IDENTICAL** |
 | **Classical CTLA 10th Ed. Depreciated Value (USD)** | `$13699` | `$13699` | **IDENTICAL** |
@@ -106,7 +106,7 @@
 | **John White (FCIN12) Estimated Tree Age** | `291 yrs (factor 3.83)` | `291 yrs (factor 3.83)` | **IDENTICAL** |
 | **Allometric Carbon Stored / Annual Runoff Avoided** | `3465.2 lbs / 16189 gal/yr` | `3465.2 lbs / 16189 gal/yr` | **IDENTICAL** |
 | **Allometric Annual / 20-Yr Projected Benefits (USD)** | `$496.47/yr / $10724` | `$496.47/yr / $10724` | **IDENTICAL** |
-| **OGC CRS84 GeoJSON Export SHA-256** | `fecc012c6aa629499474a8679940b17593e75e49ee41063e4f7414b91ec3a760` | `fecc012c6aa629499474a8679940b17593e75e49ee41063e4f7414b91ec3a760` | **IDENTICAL** |
+| **OGC CRS84 GeoJSON Export SHA-256** | `78e7157973222ecc656dc50d0feb3256e52b5dae5f000673779c958f80e6b99d` | `78e7157973222ecc656dc50d0feb3256e52b5dae5f000673779c958f80e6b99d` | **IDENTICAL** |
 
 ## 3.2 Case 2: Georgetown Multi-Stem Heritage Pecan (27 in DBH)
 
@@ -119,8 +119,8 @@
 | Output Metric / Artifact | Local CLI (`bin/openarbor-rap.mjs` + Node Core) | Browser Bundle (`out/openarbor-bundle.js`) | Match |
 | :--- | :--- | :--- | :--- |
 | **RAP_v2 Canonical SHA-256 Digest** | `c458a0d5a84412f49c76a70a9beccd92a8e023e818fe84569083390422ace4de` | `c458a0d5a84412f49c76a70a9beccd92a8e023e818fe84569083390422ace4de` | **IDENTICAL** |
-| **CLI compile Report Markdown Length (chars)** | `6414` | `6414` | **IDENTICAL** |
-| **CLI compile Report Exact String Match** | `SHA256:429dbbc96016dbc7acd386b118e41bd62f432d974c56440ab278609b8d541cd2` | `SHA256:429dbbc96016dbc7acd386b118e41bd62f432d974c56440ab278609b8d541cd2` | **IDENTICAL** |
+| **CLI compile Report Markdown Length (chars)** | `6454` | `6454` | **IDENTICAL** |
+| **CLI compile Report Exact String Match** | `SHA256:387d621bfcf405e7d4b02e8e84a3aab55d9f920602665133d16294a9c6198245` | `SHA256:387d621bfcf405e7d4b02e8e84a3aab55d9f920602665133d16294a9c6198245` | **IDENTICAL** |
 | **CLI counter-notice Exact String Match** | `SHA256:4e3db904cf474b4e7feb0a5f3f7eb4fe4ad87caeb5a7fc2fada430163c6fc4f8` | `SHA256:4e3db904cf474b4e7feb0a5f3f7eb4fe4ad87caeb5a7fc2fada430163c6fc4f8` | **IDENTICAL** |
 | **Evidentiary Linter Status (Passed Checks)** | `true (9)` | `true (9)` | **IDENTICAL** |
 | **Evaluated DBH (cm / inches)** | `68.58 cm / 27 in` | `68.58 cm / 27 in` | **IDENTICAL** |
@@ -128,9 +128,9 @@
 | **Root Zones: SRZ / CRZ / TIZ Radius (m)** | `3.11 m / 8.23 m / 12.34 m` | `3.11 m / 8.23 m / 12.34 m` | **IDENTICAL** |
 | **AirSpade Decompacted Soil Volume (m3)** | `4.96 m3` | `4.96 m3` | **IDENTICAL** |
 | **Amendments: Biochar (L) / Compost (m3) / Mulch (m3)** | `397 L / 0.74 m3 / 38.27 m3` | `397 L / 0.74 m3 / 38.27 m3` | **IDENTICAL** |
-| **Municipal Protection Tier & Citation** | `Heritage (Georgetown UDC § 8.02)` | `Heritage (Georgetown UDC § 8.02)` | **IDENTICAL** |
+| **Municipal Protection Tier & Citation** | `Heritage (Georgetown UDC § 8.02.030.A & B; § 3.23; § 3.24)` | `Heritage (Georgetown UDC § 8.02.030.A & B; § 3.23; § 3.24)` | **IDENTICAL** |
 | **Municipal Permit Verdict** | `Permit required: GTN-CI-204 Pecan (pruning).` | `Permit required: GTN-CI-204 Pecan (pruning).` | **IDENTICAL** |
-| **Mitigation If Destroyed (Cash-in-Lieu / Inches)** | `$8100 (81 in)` | `$8100 (81 in)` | **IDENTICAL** |
+| **Mitigation If Destroyed (Cash-in-Lieu / Inches)** | `$0 (81 in)` | `$0 (81 in)` | **IDENTICAL** |
 | **Classical CTLA 10th Ed. Depreciated Value (USD)** | `$13432` | `$13432` | **IDENTICAL** |
 | **200-Yr Holobiont Biological Equity (USD)** | `$124448 (9.27x)` | `$124448 (9.27x)` | **IDENTICAL** |
 | **Legacy Removal Bid Gross / Net Margin (USD)** | `$2936 / $940` | `$2936 / $940` | **IDENTICAL** |
@@ -138,7 +138,7 @@
 | **John White (FCIN12) Estimated Tree Age** | `315 yrs (factor 4.6)` | `315 yrs (factor 4.6)` | **IDENTICAL** |
 | **Allometric Carbon Stored / Annual Runoff Avoided** | `2710.2 lbs / 12638 gal/yr` | `2710.2 lbs / 12638 gal/yr` | **IDENTICAL** |
 | **Allometric Annual / 20-Yr Projected Benefits (USD)** | `$391.48/yr / $8456` | `$391.48/yr / $8456` | **IDENTICAL** |
-| **OGC CRS84 GeoJSON Export SHA-256** | `d0c41393db527da8977dda8b2ed79a824b25a516ae0b9a259da1f8b3a7af7241` | `d0c41393db527da8977dda8b2ed79a824b25a516ae0b9a259da1f8b3a7af7241` | **IDENTICAL** |
+| **OGC CRS84 GeoJSON Export SHA-256** | `5c4791cd84813ed1c869cf3f154d9d156d815178dbe69015eafd6b0221b7b9ff` | `5c4791cd84813ed1c869cf3f154d9d156d815178dbe69015eafd6b0221b7b9ff` | **IDENTICAL** |
 
 ## 3.3 Case 3: Liberty Hill Protected Post Oak (20 in DBH)
 
@@ -151,8 +151,8 @@
 | Output Metric / Artifact | Local CLI (`bin/openarbor-rap.mjs` + Node Core) | Browser Bundle (`out/openarbor-bundle.js`) | Match |
 | :--- | :--- | :--- | :--- |
 | **RAP_v2 Canonical SHA-256 Digest** | `a40732dc070b402f8239f0a7d9b910dfc0590ef0c413d0cdb32011e5223c9d6f` | `a40732dc070b402f8239f0a7d9b910dfc0590ef0c413d0cdb32011e5223c9d6f` | **IDENTICAL** |
-| **CLI compile Report Markdown Length (chars)** | `6546` | `6546` | **IDENTICAL** |
-| **CLI compile Report Exact String Match** | `SHA256:48559a60f67c5f33e8e1903f603706b5735f24c5dc5ade2ca61485b8c08df3e2` | `SHA256:48559a60f67c5f33e8e1903f603706b5735f24c5dc5ade2ca61485b8c08df3e2` | **IDENTICAL** |
+| **CLI compile Report Markdown Length (chars)** | `6587` | `6587` | **IDENTICAL** |
+| **CLI compile Report Exact String Match** | `SHA256:12f0f6410b21d1c8e1eabd01f6e9239d9ec7c3f9fbee3f3eb303767eec093a0b` | `SHA256:12f0f6410b21d1c8e1eabd01f6e9239d9ec7c3f9fbee3f3eb303767eec093a0b` | **IDENTICAL** |
 | **CLI counter-notice Exact String Match** | `SHA256:32a935d5d8ce84561b11af87e4fedca2f8396eb8edba8939e3201fcde9734eef` | `SHA256:32a935d5d8ce84561b11af87e4fedca2f8396eb8edba8939e3201fcde9734eef` | **IDENTICAL** |
 | **Evidentiary Linter Status (Passed Checks)** | `true (9)` | `true (9)` | **IDENTICAL** |
 | **Evaluated DBH (cm / inches)** | `50.8 cm / 20 in` | `50.8 cm / 20 in` | **IDENTICAL** |
@@ -160,9 +160,9 @@
 | **Root Zones: SRZ / CRZ / TIZ Radius (m)** | `2.74 m / 6.1 m / 9.15 m` | `2.74 m / 6.1 m / 9.15 m` | **IDENTICAL** |
 | **AirSpade Decompacted Soil Volume (m3)** | `6.02 m3` | `6.02 m3` | **IDENTICAL** |
 | **Amendments: Biochar (L) / Compost (m3) / Mulch (m3)** | `482 L / 0.9 m3 / 21.04 m3` | `482 L / 0.9 m3 / 21.04 m3` | **IDENTICAL** |
-| **Municipal Protection Tier & Citation** | `Protected (Liberty Hill UDC § 6.07.01(c))` | `Protected (Liberty Hill UDC § 6.07.01(c))` | **IDENTICAL** |
+| **Municipal Protection Tier & Citation** | `Protected (Liberty Hill UDC § 6.07.01(c)(2)(A) & § 6.07.02)` | `Protected (Liberty Hill UDC § 6.07.01(c)(2)(A) & § 6.07.02)` | **IDENTICAL** |
 | **Municipal Permit Verdict** | `No permit-triggering work on protected trees.` | `No permit-triggering work on protected trees.` | **IDENTICAL** |
-| **Mitigation If Destroyed (Cash-in-Lieu / Inches)** | `$4500 (40 in)` | `$4500 (40 in)` | **IDENTICAL** |
+| **Mitigation If Destroyed (Cash-in-Lieu / Inches)** | `$6000 (40 in)` | `$6000 (40 in)` | **IDENTICAL** |
 | **Classical CTLA 10th Ed. Depreciated Value (USD)** | `$5127` | `$5127` | **IDENTICAL** |
 | **200-Yr Holobiont Biological Equity (USD)** | `$69172 (13.49x)` | `$69172 (13.49x)` | **IDENTICAL** |
 | **Legacy Removal Bid Gross / Net Margin (USD)** | `$2460 / $787` | `$2460 / $787` | **IDENTICAL** |
@@ -170,7 +170,7 @@
 | **John White (FCIN12) Estimated Tree Age** | `279 yrs (factor 5.5)` | `279 yrs (factor 5.5)` | **IDENTICAL** |
 | **Allometric Carbon Stored / Annual Runoff Avoided** | `1346 lbs / 4853 gal/yr` | `1346 lbs / 4853 gal/yr` | **IDENTICAL** |
 | **Allometric Annual / 20-Yr Projected Benefits (USD)** | `$148.97/yr / $3218` | `$148.97/yr / $3218` | **IDENTICAL** |
-| **OGC CRS84 GeoJSON Export SHA-256** | `216ee59620115da4cc26ee056e41db56784eaf4120b5b96707623289fb05c0dc` | `216ee59620115da4cc26ee056e41db56784eaf4120b5b96707623289fb05c0dc` | **IDENTICAL** |
+| **OGC CRS84 GeoJSON Export SHA-256** | `f1079d92f9915103d6306dcc0f350b36ac3fd4f7a8783c1a793e10a99c76f964` | `f1079d92f9915103d6306dcc0f350b36ac3fd4f7a8783c1a793e10a99c76f964` | **IDENTICAL** |
 
 ## 3.4 Case 4: Ashland Heritage Oregon White Oak (41.3 in DBH)
 
@@ -183,8 +183,8 @@
 | Output Metric / Artifact | Local CLI (`bin/openarbor-rap.mjs` + Node Core) | Browser Bundle (`out/openarbor-bundle.js`) | Match |
 | :--- | :--- | :--- | :--- |
 | **RAP_v2 Canonical SHA-256 Digest** | `e09796c9fadd669144ae4b7bbfc08e1d2cb8fa09716b9f630e2047059a92634f` | `e09796c9fadd669144ae4b7bbfc08e1d2cb8fa09716b9f630e2047059a92634f` | **IDENTICAL** |
-| **CLI compile Report Markdown Length (chars)** | `6830` | `6830` | **IDENTICAL** |
-| **CLI compile Report Exact String Match** | `SHA256:c8ccf66433e398d9a8b8ca27db75f2e47b3f5c507136735035ad5b27547434be` | `SHA256:c8ccf66433e398d9a8b8ca27db75f2e47b3f5c507136735035ad5b27547434be` | **IDENTICAL** |
+| **CLI compile Report Markdown Length (chars)** | `6847` | `6847` | **IDENTICAL** |
+| **CLI compile Report Exact String Match** | `SHA256:3f6d00c5aea8b05f4601848e70436d338e315a958ffcce40643b7e6a0a83d6d9` | `SHA256:3f6d00c5aea8b05f4601848e70436d338e315a958ffcce40643b7e6a0a83d6d9` | **IDENTICAL** |
 | **CLI counter-notice Exact String Match** | `SHA256:20d94c4dd2e5d8e028e95e7537ed078e228e504137ffaa788ed025609ba6453f` | `SHA256:20d94c4dd2e5d8e028e95e7537ed078e228e504137ffaa788ed025609ba6453f` | **IDENTICAL** |
 | **Evidentiary Linter Status (Passed Checks)** | `true (9)` | `true (9)` | **IDENTICAL** |
 | **Evaluated DBH (cm / inches)** | `105 cm / 41.34 in` | `105 cm / 41.34 in` | **IDENTICAL** |
@@ -192,9 +192,9 @@
 | **Root Zones: SRZ / CRZ / TIZ Radius (m)** | `3.77 m / 12.6 m / 16.5 m` | `3.77 m / 12.6 m / 16.5 m` | **IDENTICAL** |
 | **AirSpade Decompacted Soil Volume (m3)** | `10.79 m3` | `10.79 m3` | **IDENTICAL** |
 | **Amendments: Biochar (L) / Compost (m3) / Mulch (m3)** | `863 L / 1.62 m3 / 68.42 m3` | `863 L / 1.62 m3 / 68.42 m3` | **IDENTICAL** |
-| **Municipal Protection Tier & Citation** | `Heritage (AMC § 18.5.7.020 / AMC § 18.4.5.030)` | `Heritage (AMC § 18.5.7.020 / AMC § 18.4.5.030)` | **IDENTICAL** |
+| **Municipal Protection Tier & Citation** | `Heritage (AMC § 18.5.7.020.B (Type I Removal & Topping Permits))` | `Heritage (AMC § 18.5.7.020.B (Type I Removal & Topping Permits))` | **IDENTICAL** |
 | **Municipal Permit Verdict** | `Permit required: ASH-QG-105 Oregon White Oak (pruning).` | `Permit required: ASH-QG-105 Oregon White Oak (pruning).` | **IDENTICAL** |
-| **Mitigation If Destroyed (Cash-in-Lieu / Inches)** | `$6201 (82.68 in)` | `$6201 (82.68 in)` | **IDENTICAL** |
+| **Mitigation If Destroyed (Cash-in-Lieu / Inches)** | `$0 (41.34 in)` | `$0 (41.34 in)` | **IDENTICAL** |
 | **Classical CTLA 10th Ed. Depreciated Value (USD)** | `$23273` | `$23273` | **IDENTICAL** |
 | **200-Yr Holobiont Biological Equity (USD)** | `$427039 (18.35x)` | `$427039 (18.35x)` | **IDENTICAL** |
 | **Legacy Removal Bid Gross / Net Margin (USD)** | `$3911 / $1252` | `$3911 / $1252` | **IDENTICAL** |
@@ -202,7 +202,7 @@
 | **John White (FCIN12) Estimated Tree Age** | `446 yrs (factor 4.25)` | `446 yrs (factor 4.25)` | **IDENTICAL** |
 | **Allometric Carbon Stored / Annual Runoff Avoided** | `7319.8 lbs / 14479 gal/yr` | `7319.8 lbs / 14479 gal/yr` | **IDENTICAL** |
 | **Allometric Annual / 20-Yr Projected Benefits (USD)** | `$448.99/yr / $9698` | `$448.99/yr / $9698` | **IDENTICAL** |
-| **OGC CRS84 GeoJSON Export SHA-256** | `887cf7b51905db1fa406e62c0349396485b8a5dbc0256cd6e02d5d5338caca88` | `887cf7b51905db1fa406e62c0349396485b8a5dbc0256cd6e02d5d5338caca88` | **IDENTICAL** |
+| **OGC CRS84 GeoJSON Export SHA-256** | `bef05e87e70435ad583dbf677b98aa2c5e04f6076164cacc0a4f6d5969090fc6` | `bef05e87e70435ad583dbf677b98aa2c5e04f6076164cacc0a4f6d5969090fc6` | **IDENTICAL** |
 
 ## 4. Findings & Engine Observations
 

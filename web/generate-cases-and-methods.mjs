@@ -1415,13 +1415,13 @@ function extractPassGroupsFromFile(filePath, relFilePath, cliCommand, invariantD
 function renderMethodsHtml(rootDir, allMunicipalities) {
   const openArborInvariants = {
     '1': 'Proves ANSI A300 Part 5 CRZ (1.0 ft/in DBH), AS 4970 TPZ (12x DBH clamped 2m to 15m), AS 4970 SRZ windthrow plate ((D*50)^0.42 * 0.64), and multi-stem DBH aggregation (largest_plus_half = 31.0 in; quadratic = 25.4 in).',
-    '2': 'Proves Liberty Hill UDC § 6.07.01 protected/heritage evaluation, seasonal Ceratocystis fagacearum (Oak Wilt) pruning window violation flagging, ascending whole-tree 20% diameter exemption walk ($2,250 cash-in-lieu), and vector SVG site map generation.',
+    '2': 'Proves Liberty Hill UDC § 6.07.01 protected/heritage evaluation, seasonal Ceratocystis fagacearum (Oak Wilt) pruning window violation flagging, ascending whole-tree 30% diameter exemption walk ($2,250 cash-in-lieu), and vector SVG site map generation.',
     '3': 'Proves John White (FCIN12) site-adjusted veteran tree age estimation (>400 yrs), Nowak/Cairns/Xiao/McPherson allometric carbon, stormwater, cooling, and OGC CRS84 GeoJSON FeatureCollection export.',
     '4': 'Proves Claus Mattheck hollow-cylinder shell buckling stability criterion (t/R >= 0.30 sound vs. t/R = 0.18 buckling risk), stem-girdling root (SGR) vascular constriction relief ratios, and 150 psi AirSpade radial trenching & biochar/compost/humate scaling.',
     '5': 'Proves CTLA 10th Edition Trunk Formula depreciation vs. 200-year Holobiont Biological Equity valuation with 3.5x Veteran Keystone Habitat Multiplier and >=10.0x ecological inversion ratio.',
     '6': 'Proves 5-dimension Open Sanctuary Scorecard parcel rollup (Soil Health, Canopy, Water Dynamics, Biodiversity, Restoration) and 1-ft spatial Cartesian grid union de-duplication (unionRootZoneArea).',
     '7': 'Proves ASCA/RAP hard evidentiary linter blocking unjustified removal when t/R >= 0.30 (UNJUSTIFIED_REMOVAL, EVIDENTIARY_DEFECT) and strict Draft 2020-12 additionalProperties: false schema enforcement.',
-    '8': 'Proves Rogue Valley, Oregon bioregional municipal ordinances (Ashland AMC 18.4.5, Medford MMC/MLDC, Grants Pass DC Art. 11) with zero false Texas Oak Wilt flags during May pruning in Oregon.',
+    '8': 'Proves Rogue Valley, Oregon bioregional municipal ordinances (Ashland AMC 18.4.5 & 18.5.7 Full_Rule_Record, Medford MMC 6.700-6.750 & Grants Pass DC Art. 11/23 Threshold_And_Fee_Record) with zero false Texas Oak Wilt flags during May pruning in Oregon.',
     '9': 'Proves bin/openarbor-rap.mjs CLI subcommands (compile, counter-notice, economics --json, attest Open Badges 3.0 minting) plus backward-compatible openarbor-rca shims, negative-path CLI sabotage, and __proto__/constructor prototype-pollution rejection.',
     '10': 'Proves static multi-page web build (out/) across all routes and executes deploy/verify-parity.mjs asserting 4/4 bit-for-bit CLI-to-browser parity.',
     '11': 'Verifies 6-character Plus Code watershed coarsening, zero-PII key/regex blocking, instrument honesty (visual_only_unmeasured -> null t/R), canonical SHA-256 sealing, and JSONL cohort export.',
@@ -1492,11 +1492,11 @@ function renderMethodsHtml(rootDir, allMunicipalities) {
     D2: 'Proves sticky determination summary bar (#sticky-determination-bar) DOM contract, live status/DBH/CRZ/replacement/cash-in-lieu readouts, and keyboard-reachable verdict link copy button.',
     D3: 'Proves build-time static crawlable Case Gallery (out/cases/index.html + 5 case pages) containing pre-rendered determinations, inline <svg> root zone maps, and #oa1= links with JavaScript disabled.',
     D4: 'Proves offline field mode Service Worker (out/sw.js) pre-caching openarbor-bundle.js, municipal ordinance datasets, schemas, and offline fetch handler.',
-    D5: 'Proves municipal provenance surface and epistemic gap inspector (inspectMunicipalityProvenance) explicitly enumerating UNVERIFIED statutory sub-sections for Cedar Park and Round Rock Threshold_And_Fee_Record entries.',
+    D5: 'Proves municipal provenance surface and epistemic gap inspector (inspectMunicipalityProvenance) explicitly enumerating UNVERIFIED statutory sub-sections for Medford and Grants Pass Threshold_And_Fee_Record entries.',
     D6: 'Proves evidentiary print report stylesheet (@media print, @page Letter) and #evidentiary-print-sheet practitioner attestation & signature block.',
     D7: `Proves falsifiability & verification methodology page (out/methods/index.html) generated dynamically from live test suites with ${totalVerificationGroups}/${totalVerificationGroups} executable verification groups and zero drift.`,
     D8: 'Proves 3-Stage Phased Stewardship Triage (Day-1 Root-Collar Triage undercutting chainsaw removal on Austin and Ashland heritage oaks), dual-voice Arborist Handoff Brief (#oa1=), and native <dialog id="arborist-handoff-dialog" closedby="any"> across Field Home and Field Studio.',
-    D9: 'Proves deterministic 6-slot LEO-RAP Profile 01 compiler, anti-liquidation oracle verifier (catching Mattheck t/R violations, drifted oracle numbers, and epistemic count mismatches across 3/3 negative sabotage fixtures), Cedar Park Threshold_And_Fee_Record UNVERIFIED[STATUTORY_RULE] reconciliation, and zero raw backticks on Field Home.',
+    D9: 'Proves deterministic 6-slot LEO-RAP Profile 01 compiler, anti-liquidation oracle verifier (catching Mattheck t/R violations, drifted oracle numbers, and epistemic count mismatches across 3/3 negative sabotage fixtures), Medford Threshold_And_Fee_Record UNVERIFIED[STATUTORY_RULE] reconciliation, and zero raw backticks on Field Home.',
   };
 
   const masterworkGroups = rawMasterworkGroups.map((g) => {

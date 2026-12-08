@@ -18,7 +18,7 @@ import {
 
 export const ENGINE_VERSION = '2.2.0';
 export const DATASET_VERSION = '2.0.0';
-export const DATASET_LAST_VERIFIED = '2026-10-23';
+export const DATASET_LAST_VERIFIED = '2026-12-08';
 
 export const MEDFORD_PONDEROSA_CASE = {
   id: 'case-5-medford-ponderosa-pine',
@@ -790,10 +790,12 @@ export function inspectMunicipalityProvenance(muni, options = {}) {
 
   const recordTier = hasPermitTriggers && hasPlanRules ? 'Full_Rule_Record' : 'Threshold_And_Fee_Record';
 
+  const hasHeritage = muni.heritage_threshold_inches != null && Number(muni.heritage_threshold_inches) > 0;
+  const heritageText = hasHeritage ? `Heritage >= ${muni.heritage_threshold_inches} in` : 'Heritage: none codified';
   const verifiedSections = [
     {
       field: 'dbh_threshold_inches & heritage_threshold_inches',
-      value: `Protected >= ${muni.dbh_threshold_inches} in; Heritage >= ${muni.heritage_threshold_inches ?? 'N/A'} in`,
+      value: `Protected >= ${muni.dbh_threshold_inches} in; ${heritageText}`,
       citation: muni.ordinance_numbers,
     },
     {
@@ -877,8 +879,9 @@ export function inspectMunicipalityProvenance(muni, options = {}) {
     unverifiedGaps.push({
       field: 'heritage_species_thresholds',
       status: 'UNVERIFIED',
-      description:
-        `Species-specific Heritage DBH overrides are not encoded in this record. Engine evaluates Heritage qualification using the general ${muni.heritage_threshold_inches}-inch threshold only.`,
+      description: hasHeritage
+        ? `Species-specific Heritage DBH overrides are not encoded in this record. Engine evaluates Heritage qualification using the general ${muni.heritage_threshold_inches}-inch threshold only.`
+        : 'Species-specific Heritage DBH overrides and a general Heritage threshold are not codified or encoded in this record.',
     });
   }
   if (!hasCivilPenalty) {

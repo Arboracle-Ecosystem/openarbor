@@ -12,7 +12,7 @@
  */
 
 export const DATASET_VERSION = '2.0.0';
-export const DATASET_LAST_VERIFIED = '2026-10-23';
+export const DATASET_LAST_VERIFIED = '2026-12-08';
 export const DEFAULT_REVIEW_WINDOW_DAYS = 365;
 export const EXPIRING_SOON_DAYS = 30;
 

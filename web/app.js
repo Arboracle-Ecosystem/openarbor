@@ -2871,17 +2871,22 @@ export function initRootDeterminationInstrument() {
     }
     setText(verdictEl, verdictText);
 
+    const hasHeritage = muni?.heritage_threshold_inches != null && Number(muni.heritage_threshold_inches) > 0;
+    const heritageStatusClause = hasHeritage
+      ? `Heritage >= ${muni.heritage_threshold_inches} in`
+      : 'Heritage: none codified';
+
     if (isGeneric) {
       setText(outStatus, 'Not determined (no local ordinance loaded)');
     } else if (row.excepted) {
       setText(
         outStatus,
-        `Excepted species (Protected >= ${muni.dbh_threshold_inches} in; Heritage >= ${muni.heritage_threshold_inches} in)`
+        `Excepted species (Protected >= ${muni.dbh_threshold_inches} in; ${heritageStatusClause})`
       );
     } else {
       setText(
         outStatus,
-        `${protLabel} (Protected >= ${muni.dbh_threshold_inches} in; Heritage >= ${muni.heritage_threshold_inches} in)`
+        `${protLabel} (Protected >= ${muni.dbh_threshold_inches} in; ${heritageStatusClause})`
       );
     }
 
@@ -3003,16 +3008,14 @@ export function initRootDeterminationInstrument() {
     setText(answerRootEl, rootAnswer);
 
     // Row 3: What we still do not know
+    const gapList = provenance?.unverified_gaps || [];
     let gapsAnswer = '';
     if (isGeneric) {
       gapsAnswer =
         'Outside covered cities, Open Arbor cannot verify whether a municipal tree ordinance, heritage threshold, mitigation fee, or oak wilt restriction applies. It also cannot evaluate structural decay, root-plate stability, or soil compaction without an on-site inspection.';
-    } else if (muni.id === 'tx-cedar-park') {
-      gapsAnswer =
-        'This record verifies DBH thresholds and mitigation fee tiers only. Cedar Park work-type permit triggers, multi-stem survey formulas, CRZ disturbance caps, seasonal oak wilt rules, species-specific Heritage overrides, and civil penalty citations (6 schema domains) remain UNVERIFIED and must be checked directly in Cedar Park Code Ch. 14, Art. 14.07.';
-    } else if (muni.id === 'tx-round-rock') {
-      gapsAnswer =
-        'This record verifies DBH thresholds, 3 species Heritage overrides, and mitigation fee tiers only. Round Rock work-type permit triggers, multi-stem survey formulas, CRZ disturbance caps, seasonal oak wilt rules, and civil penalty citations (5 schema domains) remain UNVERIFIED and must be checked directly in Round Rock Code Ch. 8, Art. I.';
+    } else if (gapList.length > 0) {
+      const gapNames = gapList.map((g) => g.field).join('; ');
+      gapsAnswer = `This ${provenance.record_tier} leaves ${gapList.length} schema field(s) UNVERIFIED (${gapNames}) and does not measure internal trunk decay or site-specific variance criteria. Confirm those sections directly in ${muni.ordinance_numbers}.`;
     } else {
       gapsAnswer = `This browser check does not measure internal trunk decay, root-collar burial, utility conflicts, or parcel-specific variance eligibility. Confirm property zoning, multi-stem field measurements, and current code amendments with a local arborist and ${muni.name} review staff.`;
     }
@@ -3061,7 +3064,10 @@ export function initRootDeterminationInstrument() {
           const feeUsd = Math.round(mitigation?.cash_in_lieu_usd || 0).toLocaleString('en-US');
           mitText = `Mitigation rate at ${dbhText} in DBH: $${owedLine.rate}/in ($${feeUsd}) and ${owedLine.ratio}:1 replacement (${muni.mitigation_fee_schedule?.citation || muni.ordinance_numbers}).`;
         }
-        provThresholdsEl.textContent = `Protected threshold: >= ${muni.dbh_threshold_inches} in DBH. Heritage threshold: >= ${muni.heritage_threshold_inches} in DBH${speciesClause}. Excepted species: ${exceptedList}. ${mitText}`;
+        const heritageLabel = hasHeritage
+          ? `Heritage threshold: >= ${muni.heritage_threshold_inches} in DBH${speciesClause}.`
+          : 'Heritage threshold: none codified.';
+        provThresholdsEl.textContent = `Protected threshold: >= ${muni.dbh_threshold_inches} in DBH. ${heritageLabel} Excepted species: ${exceptedList}. ${mitText}`;
       }
     }
 
@@ -3069,11 +3075,11 @@ export function initRootDeterminationInstrument() {
       if (isGeneric) {
         provStatusEl.textContent = `Dataset v${DATASET_VERSION} checked ${DATASET_LAST_VERIFIED}. Tier: Generic_Standard_Only (outside covered cities).`;
       } else if (tierKey === 'threshold') {
-        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${verifiedDateStr} (${attrLabel}). Tier: Threshold_And_Fee_Record (thresholds and fee schedule encoded; work-type triggers and site-plan rules unverified).${
+        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${verifiedDateStr} (${attrLabel}). Tier: Threshold_And_Fee_Record (${gapList.length} unverified schema sections flagged).${
           isExpired ? ' Citation review overdue.' : ''
         }`;
       } else {
-        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${verifiedDateStr} (${attrLabel}). Tier: Full_Rule_Record (7 of 7 core statutory domains encoded).${
+        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${verifiedDateStr} (${attrLabel}). Tier: Full_Rule_Record (${provenance.verified_sections.length} statutory domains encoded).${
           isExpired ? ' Citation review overdue.' : ''
         }`;
       }
@@ -3083,12 +3089,9 @@ export function initRootDeterminationInstrument() {
       if (isGeneric) {
         provGapsEl.textContent =
           '100% of local municipal rules are UNVERIFIED outside the 8 covered jurisdictions. Root-zone distances reflect industry baseline geometry only.';
-      } else if (muni.id === 'tx-cedar-park') {
-        provGapsEl.textContent =
-          '6 UNVERIFIED schema domains: permit_triggers_by_work_type, plan_rules.survey, plan_rules.root_zone, plan_rules.pruning, heritage_species_thresholds, and mitigation_fee_schedule.penalty_civil_per_tree. Engine evaluates DBH tier and fee schedule only without borrowing rules from other cities.';
-      } else if (muni.id === 'tx-round-rock') {
-        provGapsEl.textContent =
-          '5 UNVERIFIED schema domains: permit_triggers_by_work_type, plan_rules.survey, plan_rules.root_zone, plan_rules.pruning, and mitigation_fee_schedule.penalty_civil_per_tree. Engine evaluates DBH tier, 3 species Heritage overrides, and fee schedule only without borrowing rules from other cities.';
+      } else if (gapList.length > 0) {
+        const gapNames = gapList.map((g) => g.field).join(', ');
+        provGapsEl.textContent = `${gapList.length} UNVERIFIED schema field(s): ${gapNames}. Engine uses only verified provisions without borrowing rules from other cities.`;
       } else {
         provGapsEl.textContent = `0 missing core schema domains (${provenance.verified_sections.length} statutory sections encoded with section citations). Confirm site-specific Heritage variance criteria, residential vs. commercial exemptions, and post-${verifiedDateStr} council amendments with city staff.`;
       }

@@ -3653,6 +3653,11 @@ summary.oa-disclosure-summary:focus-visible,
   font-variant-numeric: tabular-nums;
 }
 
+.oa-source-line[data-expired="true"] {
+  color: var(--oxide-red-text);
+  font-weight: 600;
+}
+
 .oa-result-body-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

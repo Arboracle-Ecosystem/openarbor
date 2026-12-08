@@ -98,6 +98,53 @@
           }
         }
       }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["last_verified", "review_window_days", "verification_method", "reviewer"],
+      "properties": {
+        "last_verified": { "type": "string", "format": "date" },
+        "review_window_days": { "type": "integer", "minimum": 1, "maximum": 1825 },
+        "source_retrieved": { "type": ["string", "null"], "format": "date" },
+        "source_snapshot_sha256": { "type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$" },
+        "source_snapshot_archive_url": { "type": ["string", "null"], "format": "uri" },
+        "verification_method": {
+          "type": "string",
+          "enum": ["primary_text_read", "official_pdf_parse", "municipal_staff_confirmation"]
+        },
+        "reviewer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["attribution_mode", "role_label", "is_independent_reviewer"],
+          "properties": {
+            "attribution_mode": {
+              "type": "string",
+              "enum": ["named", "role_only", "anonymous_verified"]
+            },
+            "display_name": { "type": ["string", "null"] },
+            "role_label": { "type": "string", "minLength": 2 },
+            "region_label": { "type": ["string", "null"] },
+            "is_independent_reviewer": { "type": "boolean" },
+            "consent_recorded_date": { "type": ["string", "null"], "format": "date" }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "value", "section", "quoted_text", "status"],
+        "properties": {
+          "field": { "type": "string", "minLength": 1 },
+          "value": { "type": ["string", "number", "boolean", "array", "object", "null"] },
+          "section": { "type": ["string", "null"] },
+          "quoted_text": { "type": ["string", "null"] },
+          "status": { "type": "string", "enum": ["VERIFIED", "UNVERIFIED"] }
+        }
+      }
     }
   }
 }

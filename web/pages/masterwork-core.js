@@ -10,6 +10,11 @@
 import { FIXED_PARITY_CASES } from '../presets.js';
 import { statusLabel } from '../../src/core/ordinanceEngine.js';
 import { calculateCRZ, calculateSRZ } from '../../src/core/rootZone.js';
+import {
+  computeOrdinanceExpiry,
+  formatReviewerAttribution,
+  summarizeOrdinanceRules,
+} from '../../src/core/ordinanceProvenance.js';
 
 export const ENGINE_VERSION = '2.2.0';
 export const DATASET_VERSION = '2.0.0';
@@ -768,7 +773,7 @@ export function formatStickyDeterminationSummary(evalResult) {
  * D5. Inspect a municipality record and return its provenance metadata and explicit
  * "What this record does not know" list of UNVERIFIED statutory sub-sections.
  */
-export function inspectMunicipalityProvenance(muni) {
+export function inspectMunicipalityProvenance(muni, options = {}) {
   if (!muni) return null;
 
   const hasPermitTriggers = Boolean(
@@ -885,6 +890,10 @@ export function inspectMunicipalityProvenance(muni) {
     });
   }
 
+  const expiry = computeOrdinanceExpiry(muni.provenance, options);
+  const attribution = formatReviewerAttribution(muni.provenance?.reviewer);
+  const rulesSummary = summarizeOrdinanceRules(muni.rules);
+
   return {
     dataset_version: DATASET_VERSION,
     dataset_standard: 'OpenArbor Municipal Tree Protection Ordinance Schema v2.0',
@@ -893,7 +902,22 @@ export function inspectMunicipalityProvenance(muni) {
     record_tier: recordTier,
     primary_citation: muni.ordinance_numbers,
     source_url: muni.source_url,
-    last_verified: DATASET_LAST_VERIFIED,
+    last_verified: expiry.last_verified,
+    review_window_days: expiry.review_window_days,
+    days_since_verified: expiry.days_since_verified,
+    days_until_expiry: expiry.days_until_expiry,
+    is_expired: expiry.is_expired,
+    is_expiring_soon: expiry.is_expiring_soon,
+    expiry_warning: expiry.expiry_warning,
+    provenance: muni.provenance || null,
+    attribution,
+    quoted_rules: rulesSummary.verified_rules,
+    pending_quote_rules: rulesSummary.pending_rules,
+    rules_summary: {
+      total_rules: rulesSummary.total_rules,
+      verified_quote_count: rulesSummary.verified_quote_count,
+      pending_quote_count: rulesSummary.pending_quote_count,
+    },
     verified_sections: verifiedSections,
     unverified_gaps: unverifiedGaps,
   };

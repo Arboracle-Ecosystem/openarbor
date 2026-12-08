@@ -6,7 +6,7 @@ Every executable surface in the repository, what it does, and when to use it. If
 
 | Tool | What it does | When to use it |
 | --- | --- | --- |
-| `bin/openarbor-rap.mjs` | Compiles a RAP-Spec v2.0 assessment into a report, a counter notice, an economics payload, or a signed attestation | Any time an assessment has to leave the file system. Four subcommands: `compile`, `counter-notice`, `economics`, `attest` |
+| `bin/openarbor-rap.mjs` | Compiles a RAP-Spec v2.0 assessment into a report, a counter notice, an economics payload, a field observation cohort record, or an Ed25519 signed attestation | Any time an assessment or credential leaves the file system. Eight subcommands: `compile`, `counter-notice`, `economics`, `attest`, `observe`, `sign-badge`, `verify-badge`, `pubkey-multibase` |
 | `bin/openarbor-mcp.mjs` | Launches the zero-key local stdio JSON-RPC 2.0 MCP server (`openarbor_consult` plus 8 specialist tools) | Connecting Claude Code, Codex, Hermes, or Cursor to Open Arbor |
 | `scripts/validate-ordinance.mjs` | Validates every municipal record against the JSON Schema and reports its tier | Before contributing a record, and in CI on every change to `data/ordinances/` |
 
@@ -20,13 +20,15 @@ Every executable surface in the repository, what it does, and when to use it. If
 | `src/core/soilFunction.js` | Validates soil provenance and estimates vadose sponge function against NRCS parameters | When soil disturbance or compaction is the question rather than canopy |
 | `src/core/rapEngine.js` | RAP-Spec v2.0 five-domain diagnostics, Mattheck t/R biomechanics, dual valuation, economics, and the CLI compilers | Structural risk calls and evidentiary reports |
 | `src/core/leoRapEngine.js` | LEO-RAP Profile 01 six-slot compiler, three-stage phased triage, oracle verification, and handoff briefs | Municipal or legal review where the assessment has to survive challenge |
+| `src/core/ordinanceProvenance.js` | Per-record citation expiry, optional reviewer attribution formatting, privacy checks, and quoted statutory rule validation | Checking ordinance staleness and surfacing primary citations and attribution modes |
+| `src/core/badgeSignature.js` | Zero-dependency Node Ed25519 `eddsa-jcs-2022` signing, offline `did:web` multikey resolution, and revocation verification | Signing and verifying Open Badges 3.0 credentials offline via `openarbor-rap` |
 | `src/core/fieldObservationLog.js` | Local-first zero-PII observation log (`RAP_Field_Observation_v1`), Plus Code watershed coarsening, and JSONL cohort export | Logging longitudinal field survival and infiltration outcomes without client PII |
 
 ## Verification suites
 
 | Suite | What it proves |
 | --- | --- |
-| `tests/verify_openarbor.mjs` | Eleven PASS groups across root zones, ordinances, ecosystem values, schemas, PII-stripped observation logs, and the CLI, including an evidentiary linter that blocks a lazy removal recommendation |
+| `tests/verify_openarbor.mjs` | Twelve PASS groups across root zones, ordinances, provenance gates, ecosystem values, schemas, PII-stripped observation logs, CLI `observe` cohorts, and offline Ed25519 `RAPPER` credentials |
 | `tests/verify_docs.mjs` | Manifest completeness, internal and relative link integrity, sidebar order, zero external assets, and `/docs/` navigation reachability across all portal routes |
 | `tests/verify_soil_function.mjs` | Soil provenance and GeoJSON backward parity |
 | `tests/verify_mcp.mjs` | Eleven PASS groups across subprocess MCP JSON-RPC round trips and Steward Agent Pack checks |
@@ -55,7 +57,7 @@ Every executable surface in the repository, what it does, and when to use it. If
 ## Verified today
 
 ```
-  npm test                    eleven PASS groups + docs suite, exit 0
+  npm test                    twelve PASS groups + docs suite, exit 0
   npm run validate:ordinances 8 records valid, 6 Full_Rule_Record, 2 Threshold_And_Fee_Record
   compile on the example      exit 0, report with a SHA-256 digest and a passing
                               evidentiary linter

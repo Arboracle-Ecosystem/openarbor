@@ -16,6 +16,8 @@
     "./soil-function": "./src/core/soilFunction.js",
     "./rap-engine": "./src/core/rapEngine.js",
     "./leo-rap": "./src/core/leoRapEngine.js",
+    "./ordinance-provenance": "./src/core/ordinanceProvenance.js",
+    "./badge-signature": "./src/core/badgeSignature.js",
     "./field-observation-log": "./src/core/fieldObservationLog.js",
     "./rca-engine": "./src/core/rcaEngine.js",
     "./leo-rca": "./src/core/leoRcaEngine.js",

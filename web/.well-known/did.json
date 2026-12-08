@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/multikey/v1"
+  ],
+  "id": "did:web:openarbor.org",
+  "controller": "did:web:openarbor.org",
+  "alsoKnownAs": [
+    "https://openarbor.org"
+  ],
+  "verificationMethod": [
+    {
+      "id": "did:web:openarbor.org#key-2026-01",
+      "type": "Multikey",
+      "controller": "did:web:openarbor.org",
+      "status": "pending_operator_keygen",
+      "publicKeyMultibase": null
+    }
+  ],
+  "assertionMethod": [],
+  "governanceNote": "Production Ed25519 private key is generated and held offline by the Open Arbor maintainer outside git and Cloud Run. Future steward keys (for example #key-2027-01) can be appended to verificationMethod and assertionMethod without invalidating badges signed under #key-2026-01."
+}

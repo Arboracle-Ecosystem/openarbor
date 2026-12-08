@@ -138,6 +138,10 @@ try {
   const ashlandData = JSON.parse(lookupOk.result.content[0].text);
   assert.equal(ashlandData.ordinance.id, 'or-ashland');
   assert.equal(ashlandData.ordinance.dbh_threshold_inches, 6);
+  assert.equal(ashlandData.provenance_summary.last_verified, '2026-10-23');
+  assert.equal(typeof ashlandData.provenance_summary.is_expired, 'boolean');
+  assert.equal(ashlandData.provenance_summary.attribution.label, 'Author-verified');
+  assert.ok(ashlandData.provenance_summary.rules_summary.total_rules >= 3);
 
   const lookupErr = await sendRpc('tools/call', {
     name: 'lookup_ordinance',

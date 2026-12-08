@@ -14,6 +14,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  isValidIsoDate,
+  summarizeOrdinanceRules,
+  validateProvenanceAndRules,
+} from '../src/core/ordinanceProvenance.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -102,6 +107,11 @@ export function validateAgainstSchema(instance, schema, jsonPath = '$') {
         errors.push(`${jsonPath}: value "${instance}" is not a valid HTTP/HTTPS URI`);
       }
     }
+    if (schema.format === 'date') {
+      if (!isValidIsoDate(instance)) {
+        errors.push(`${jsonPath}: value "${instance}" is not a valid YYYY-MM-DD calendar date`);
+      }
+    }
   }
 
   // 5. Array constraints
@@ -161,7 +171,7 @@ export function validateAgainstSchema(instance, schema, jsonPath = '$') {
  * @param {string} filePath
  * @param {object} schema
  */
-export function validateOrdinanceFile(filePath, schema) {
+export function validateOrdinanceFile(filePath, schema, options = {}) {
   const rawText = fs.readFileSync(filePath, 'utf8');
   const parsed = JSON.parse(rawText);
 
@@ -184,10 +194,14 @@ export function validateOrdinanceFile(filePath, schema) {
 
   const recordReports = [];
   const allErrors = [];
+  const allWarnings = [];
 
   records.forEach((record, index) => {
     const label = record?.id || `record[${index}]`;
-    const result = validateAgainstSchema(record, schema, `$.municipalities[${label}]`);
+    const jsonPath = `$.municipalities[${label}]`;
+    const result = validateAgainstSchema(record, schema, jsonPath);
+    const provRes = validateProvenanceAndRules(record, jsonPath, options);
+    const combinedErrors = [...result.errors, ...provRes.errors];
     const hasPlanRules = Boolean(record?.plan_rules && Object.keys(record.plan_rules).length > 0);
     const hasPermitTriggers = Boolean(
       record?.permit_triggers_by_work_type &&
@@ -199,8 +213,12 @@ export function validateOrdinanceFile(filePath, schema) {
       id: record?.id || null,
       name: record?.name || null,
       state: record?.state || null,
-      valid: result.valid,
-      errors: result.errors,
+      valid: combinedErrors.length === 0,
+      errors: combinedErrors,
+      warnings: provRes.warnings,
+      expiry: provRes.expiry,
+      provenance: record?.provenance || null,
+      rules_summary: summarizeOrdinanceRules(record?.rules),
       completeness: {
         mitigation_fee_schedule: hasFeeSchedule,
         permit_triggers_by_work_type: hasPermitTriggers,
@@ -209,7 +227,8 @@ export function validateOrdinanceFile(filePath, schema) {
       },
     });
 
-    allErrors.push(...result.errors);
+    allErrors.push(...combinedErrors);
+    allWarnings.push(...provRes.warnings);
   });
 
   return {
@@ -217,16 +236,28 @@ export function validateOrdinanceFile(filePath, schema) {
     valid: allErrors.length === 0,
     records: recordReports,
     errors: allErrors,
+    warnings: allWarnings,
   };
 }
 
 function main() {
   const args = process.argv.slice(2);
+  let asOfDate = null;
+  const positionalArgs = [];
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === '--as-of' && i + 1 < args.length) {
+      asOfDate = args[i + 1];
+      i += 1;
+    } else {
+      positionalArgs.push(args[i]);
+    }
+  }
+
   const schema = JSON.parse(fs.readFileSync(DEFAULT_SCHEMA_PATH, 'utf8'));
 
   const targetFiles =
-    args.length > 0
-      ? args.map((p) => path.resolve(process.cwd(), p))
+    positionalArgs.length > 0
+      ? positionalArgs.map((p) => path.resolve(process.cwd(), p))
       : fs
           .readdirSync(DEFAULT_ORDINANCES_DIR)
           .filter((f) => f.endsWith('.json'))
@@ -236,6 +267,7 @@ function main() {
   let overallValid = true;
   let totalCities = 0;
   let fullRuleCities = 0;
+  let expiredCities = 0;
 
   for (const target of targetFiles) {
     if (!fs.existsSync(target)) {
@@ -246,7 +278,7 @@ function main() {
 
     let report;
     try {
-      report = validateOrdinanceFile(target, schema);
+      report = validateOrdinanceFile(target, schema, asOfDate ? { now: asOfDate } : {});
     } catch (err) {
       console.error(`[FAIL] ${path.relative(REPO_ROOT, target)}: JSON parse error: ${err.message}`);
       overallValid = false;
@@ -261,6 +293,9 @@ function main() {
       if (rec.completeness.tier === 'Full_Rule_Record') {
         fullRuleCities += 1;
       }
+      if (rec.expiry?.is_expired) {
+        expiredCities += 1;
+      }
       if (rec.valid) {
         const unverifiedNotes = [];
         if (!rec.completeness.permit_triggers_by_work_type) {
@@ -269,11 +304,17 @@ function main() {
         if (!rec.completeness.plan_rules) {
           unverifiedNotes.push('plan_rules: UNVERIFIED');
         }
+        if (rec.expiry?.is_expired) {
+          unverifiedNotes.push('Citation review overdue');
+        }
         const suffix =
           unverifiedNotes.length > 0
             ? ` [${rec.completeness.tier}; ${unverifiedNotes.join(', ')}]`
             : ` [${rec.completeness.tier}]`;
         console.log(`  [PASS] ${rec.id} (${rec.name}, ${rec.state})${suffix}`);
+        for (const w of rec.warnings || []) {
+          console.warn(`  [WARN] ${w}`);
+        }
       } else {
         overallValid = false;
         console.error(`  [FAIL] ${rec.id || 'unknown'} (${rec.name || 'unnamed'}):`);
@@ -284,10 +325,11 @@ function main() {
     }
   }
 
+  const expiredSuffix = expiredCities > 0 ? `, ${expiredCities} citation review overdue` : '';
   console.log(
     `\nSummary: ${totalCities} municipality records validated (${fullRuleCities} Full_Rule_Record, ${
       totalCities - fullRuleCities
-    } Threshold_And_Fee_Record). Status: ${overallValid ? 'VALID' : 'INVALID'}`
+    } Threshold_And_Fee_Record${expiredSuffix}). Status: ${overallValid ? 'VALID' : 'INVALID'}`
   );
 
   process.exit(overallValid ? 0 : 1);

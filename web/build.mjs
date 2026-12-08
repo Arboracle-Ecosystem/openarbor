@@ -109,6 +109,20 @@ if (fs.existsSync(layersSrc)) {
   fs.copyFileSync(layersSrc, path.join(docsOutDir, 'LAYERS.md'));
 }
 
+// 4d. Copy did:web public key & static revocation list artifacts to out/
+const didSrcPath = path.join(rootDir, 'web/.well-known/did.json');
+if (fs.existsSync(didSrcPath)) {
+  const wellKnownOut = path.join(outDir, '.well-known');
+  fs.mkdirSync(wellKnownOut, { recursive: true });
+  fs.copyFileSync(didSrcPath, path.join(wellKnownOut, 'did.json'));
+}
+const revocationSrcPath = path.join(rootDir, 'web/credentials/revocation-list.json');
+if (fs.existsSync(revocationSrcPath)) {
+  const credentialsOut = path.join(outDir, 'credentials');
+  fs.mkdirSync(credentialsOut, { recursive: true });
+  fs.copyFileSync(revocationSrcPath, path.join(credentialsOut, 'revocation-list.json'));
+}
+
 // 5. Generate Deliverable D3 (/cases/ + 5 static case pages), Deliverable D7 (/methods/), and PWA Manifest & Icons
 generateCasesAndMethods(rootDir, outDir);
 generatePwaAssets(outDir);

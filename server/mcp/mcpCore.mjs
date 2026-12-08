@@ -43,6 +43,11 @@ import {
   runLeoRapSelfAudit,
   composeArboristHandoffBrief,
 } from '../../src/core/leoRapEngine.js';
+import {
+  computeOrdinanceExpiry,
+  formatReviewerAttribution,
+  summarizeOrdinanceRules,
+} from '../../src/core/ordinanceProvenance.js';
 
 export const MAX_EVALUATE_TREES = 500;
 export const MAX_JURISDICTION_ID_LENGTH = 128;
@@ -96,7 +101,7 @@ function resolveSpeciesInfo(rawSpecies) {
 /**
  * Inspect municipal ordinance coverage and enumerate explicit UNVERIFIED statutory gaps.
  */
-export function inspectOrdinanceGaps(muni) {
+export function inspectOrdinanceGaps(muni, options = {}) {
   if (!muni) return null;
   const hasPermitTriggers = Boolean(
     muni.permit_triggers_by_work_type && Object.keys(muni.permit_triggers_by_work_type).length > 0
@@ -203,10 +208,26 @@ export function inspectOrdinanceGaps(muni) {
     });
   }
 
+  const expiry = computeOrdinanceExpiry(muni.provenance, options);
+  const attribution = formatReviewerAttribution(muni.provenance?.reviewer);
+  const rulesSummary = summarizeOrdinanceRules(muni.rules);
+
   return {
     record_tier: recordTier,
     primary_citation: muni.ordinance_numbers,
     source_url: muni.source_url,
+    last_verified: expiry.last_verified,
+    review_window_days: expiry.review_window_days,
+    days_since_verified: expiry.days_since_verified,
+    is_expired: expiry.is_expired,
+    expiry_warning: expiry.expiry_warning,
+    attribution,
+    quoted_rules: rulesSummary.verified_rules,
+    rules_summary: {
+      total_rules: rulesSummary.total_rules,
+      verified_quote_count: rulesSummary.verified_quote_count,
+      pending_quote_count: rulesSummary.pending_quote_count,
+    },
     verified_sections: verifiedSections,
     unverified_gaps: unverifiedGaps,
   };
@@ -1242,6 +1263,7 @@ export function executeMcpTool(name, args = {}, ordinanceCatalog = new Map()) {
         dataset_file: entry.file,
         dataset_region: entry.region,
         ordinance: entry.record,
+        provenance_summary: inspectOrdinanceGaps(entry.record),
       });
     }
 

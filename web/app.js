@@ -1575,12 +1575,16 @@ export function initFieldToolUI() {
     const provMetaStrip = el('provenance-meta-strip');
     const provUnverifiedPanel = el('provenance-unverified-panel');
     if (prov && provMetaStrip && provUnverifiedPanel) {
+      const expiredBadgeHtml = prov.is_expired
+        ? ' <span><span class="badge badge-warn">Citation review overdue</span></span>'
+        : '';
       provMetaStrip.innerHTML = `
-        <span><strong>Dataset Version:</strong> ${prov.dataset_version}</span>
-        <span><strong>Record ID:</strong> <code>${prov.record_id}</code></span>
-        <span><strong>Record Tier:</strong> <span class="badge ${prov.record_tier === 'Full_Rule_Record' ? 'badge-protected' : 'badge-warn'}">${prov.record_tier}</span></span>
-        <span><strong>Last Verified:</strong> ${prov.last_verified}</span>
-        <span><strong>Primary Citation:</strong> <a href="${prov.source_url}" target="_blank" rel="noopener noreferrer">${prov.primary_citation}</a></span>
+        <span><strong>Dataset Version:</strong> ${escapeUiHtml(prov.dataset_version)}</span>
+        <span><strong>Record ID:</strong> <code>${escapeUiHtml(prov.record_id)}</code></span>
+        <span><strong>Record Tier:</strong> <span class="badge ${prov.record_tier === 'Full_Rule_Record' ? 'badge-protected' : 'badge-warn'}">${escapeUiHtml(prov.record_tier)}</span></span>
+        <span><strong>Last Verified:</strong> ${escapeUiHtml(prov.last_verified)}</span>
+        <span><strong>Attribution:</strong> ${escapeUiHtml(prov.attribution?.label || 'Author-verified')}</span>${expiredBadgeHtml}
+        <span><strong>Primary Citation:</strong> <a href="${escapeUiHtml(prov.source_url)}" target="_blank" rel="noopener noreferrer">${escapeUiHtml(prov.primary_citation)}</a></span>
       `;
 
       if (prov.unverified_gaps.length === 0) {
@@ -1619,6 +1623,16 @@ export function initFieldToolUI() {
               )
               .join('')}</ul>`;
 
+      const quotedRulesHtml =
+        Array.isArray(prov.quoted_rules) && prov.quoted_rules.length > 0
+          ? `<div style="margin-top: 6px;"><strong>Quoted Statutory Text:</strong><ul>${prov.quoted_rules
+              .map(
+                (r) =>
+                  `<li>"${escapeUiHtml(r.quoted_text)}" (<code>${escapeUiHtml(r.section)}</code>)</li>`
+              )
+              .join('')}</ul></div>`
+          : `<p style="margin: 6px 0 0;"><strong>Quoted Statutory Text:</strong> Verbatim primary-code quote capture pending; verify exact wording against <code>${escapeUiHtml(prov.source_url)}</code>.</p>`;
+
       printBodyEl.innerHTML = `
         <div class="oa-print-header">
           <h2 class="oa-print-title">Open Arbor Evidentiary Determination Report</h2>
@@ -1631,7 +1645,9 @@ export function initFieldToolUI() {
             <strong>Ordinance Citation:</strong> ${prov.primary_citation} |
             <strong>Dataset Version:</strong> ${prov.dataset_version} |
             <strong>Last Verified:</strong> ${prov.last_verified} |
-            <strong>Record Tier:</strong> ${prov.record_tier}
+            <strong>Record Tier:</strong> ${prov.record_tier}<br>
+            <strong>Attribution:</strong> ${escapeUiHtml(prov.attribution?.detail_text || 'Author-verified')} |
+            <strong>Review Status:</strong> ${prov.is_expired ? 'Citation review overdue' : `Within ${prov.review_window_days}-day review window`}
           </p>
           <p class="oa-print-meta">
             <strong>Canonical SHA-256 Digest:</strong> ${renderExpandableHashHtml(res.compiledReport.sha256)}<br>
@@ -1692,6 +1708,7 @@ export function initFieldToolUI() {
           <div class="oa-print-epistemic">
             <strong>What this record does not know (Epistemic &amp; Statutory Boundaries):</strong>
             ${provPrintHtml}
+            ${quotedRulesHtml}
           </div>
         </section>
 
@@ -2728,6 +2745,7 @@ export function initRootDeterminationInstrument() {
   const provThresholdsEl = document.getElementById('oa-prov-thresholds');
   const provStatusEl = document.getElementById('oa-prov-status');
   const provGapsEl = document.getElementById('oa-prov-gaps');
+  const provQuotesEl = document.getElementById('oa-prov-quotes');
 
   const openDemoLink = document.getElementById('oa-open-demo-link');
   const openHandoffBtn = document.getElementById('oa-open-handoff-btn');
@@ -2901,13 +2919,22 @@ export function initRootDeterminationInstrument() {
     );
 
     // 3. Visible source line
+    const shortCit = isGeneric
+      ? 'ANSI A300 (Part 5)-2019 Sec. 55 and AS 4970-2009 Sec. 3.3.5'
+      : muni.id === 'tx-austin'
+      ? 'City of Austin LDC Title 25, Ch. 25-8, Subch. B (Sec. 25-8-604, Sec. 25-8-643); ECM Sec. 3.5'
+      : muni.ordinance_numbers;
+    const isExpired = Boolean(provenance?.is_expired);
+    const verifiedDateStr = provenance?.last_verified || DATASET_LAST_VERIFIED;
+    const attrLabel = provenance?.attribution?.label || 'Author-verified';
+    if (sourceLineEl) {
+      sourceLineEl.dataset.expired = isExpired ? 'true' : 'false';
+    }
     const sourceText = isGeneric
-      ? `Source: Generic standard (outside covered cities) | ANSI A300 (Part 5)-2019 Sec. 55 and AS 4970-2009 Sec. 3.3.5 | No local ordinance pack loaded (dataset v${DATASET_VERSION} checked ${DATASET_LAST_VERIFIED}).`
-      : `Source: ${muni.name}, ${muni.state} | ${
-          muni.id === 'tx-austin'
-            ? 'City of Austin LDC Title 25, Ch. 25-8, Subch. B (Sec. 25-8-604, Sec. 25-8-643); ECM Sec. 3.5'
-            : muni.ordinance_numbers
-        } | Rule pack v${DATASET_VERSION}, verified ${DATASET_LAST_VERIFIED}.`;
+      ? `Source: Generic standard (outside covered cities) | ${shortCit} | No local ordinance pack loaded (dataset v${DATASET_VERSION} checked ${DATASET_LAST_VERIFIED}).`
+      : `Source: ${muni.name}, ${muni.state} | ${shortCit} | Verified ${verifiedDateStr} (${attrLabel}).${
+          isExpired ? ' Citation review overdue.' : ''
+        }`;
     setText(sourceLineEl, sourceText);
 
     // 4. Depth 1 Plain Answer Rows
@@ -3042,9 +3069,13 @@ export function initRootDeterminationInstrument() {
       if (isGeneric) {
         provStatusEl.textContent = `Dataset v${DATASET_VERSION} checked ${DATASET_LAST_VERIFIED}. Tier: Generic_Standard_Only (outside covered cities).`;
       } else if (tierKey === 'threshold') {
-        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${DATASET_LAST_VERIFIED}. Tier: Threshold_And_Fee_Record (thresholds and fee schedule encoded; work-type triggers and site-plan rules unverified).`;
+        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${verifiedDateStr} (${attrLabel}). Tier: Threshold_And_Fee_Record (thresholds and fee schedule encoded; work-type triggers and site-plan rules unverified).${
+          isExpired ? ' Citation review overdue.' : ''
+        }`;
       } else {
-        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${DATASET_LAST_VERIFIED}. Tier: Full_Rule_Record (7 of 7 core statutory domains encoded).`;
+        provStatusEl.textContent = `Rule pack v${DATASET_VERSION}, verified ${verifiedDateStr} (${attrLabel}). Tier: Full_Rule_Record (7 of 7 core statutory domains encoded).${
+          isExpired ? ' Citation review overdue.' : ''
+        }`;
       }
     }
 
@@ -3059,7 +3090,29 @@ export function initRootDeterminationInstrument() {
         provGapsEl.textContent =
           '5 UNVERIFIED schema domains: permit_triggers_by_work_type, plan_rules.survey, plan_rules.root_zone, plan_rules.pruning, and mitigation_fee_schedule.penalty_civil_per_tree. Engine evaluates DBH tier, 3 species Heritage overrides, and fee schedule only without borrowing rules from other cities.';
       } else {
-        provGapsEl.textContent = `0 missing core schema domains (${provenance.verified_sections.length} statutory sections encoded with section citations). Confirm site-specific Heritage variance criteria, residential vs. commercial exemptions, and post-${DATASET_LAST_VERIFIED} council amendments with city staff.`;
+        provGapsEl.textContent = `0 missing core schema domains (${provenance.verified_sections.length} statutory sections encoded with section citations). Confirm site-specific Heritage variance criteria, residential vs. commercial exemptions, and post-${verifiedDateStr} council amendments with city staff.`;
+      }
+    }
+
+    if (provQuotesEl) {
+      if (isGeneric) {
+        provQuotesEl.textContent =
+          'Generic standards mode does not load municipal ordinance text or reviewer attribution.';
+      } else {
+        const attrDetail = provenance?.attribution?.detail_text || attrLabel;
+        const windowDays = provenance?.review_window_days || 365;
+        const headerLine = `${attrDetail} on ${verifiedDateStr} (${windowDays}-day review window${
+          isExpired ? '; Citation review overdue' : ''
+        }).`;
+        const quotedRules = Array.isArray(provenance?.quoted_rules) ? provenance.quoted_rules : [];
+        if (quotedRules.length > 0) {
+          const quotesText = quotedRules
+            .map((r) => `"${r.quoted_text}" (${r.section})`)
+            .join(' ');
+          provQuotesEl.textContent = `${headerLine} ${quotesText}`;
+        } else {
+          provQuotesEl.textContent = `${headerLine} Verbatim statutory quotes and primary-code SHA-256 snapshots are pending primary capture; confirm current wording in the official code link above.`;
+        }
       }
     }
 

@@ -69,7 +69,60 @@
           "oak_months": [7, 8, 9, 10, 11, 12, 1],
           "oak_text": "To prevent spread of Ceratocystis fagacearum (Oak Wilt), non-emergency pruning of Live Oaks and Red Oaks is restricted from February 1 through June 30; all wounds must be painted immediately."
         }
-      }
+      },
+      "provenance": {
+        "last_verified": "2026-10-23",
+        "review_window_days": 365,
+        "source_retrieved": "2026-10-23",
+        "source_snapshot_sha256": null,
+        "source_snapshot_archive_url": null,
+        "verification_method": "primary_text_read",
+        "reviewer": {
+          "attribution_mode": "named",
+          "display_name": "George Steward",
+          "role_label": "ISA Certified Arborist TX-362025A (Project Maintainer)",
+          "region_label": "Central Texas",
+          "is_independent_reviewer": false,
+          "consent_recorded_date": "2026-10-23"
+        }
+      },
+      "rules": [
+        {
+          "field": "dbh_threshold_inches",
+          "value": 19,
+          "section": "Austin LDC § 25-8-604 / ECM Section 3.5",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "heritage_threshold_inches",
+          "value": 24,
+          "section": "Austin LDC § 25-8-604 / ECM Section 3.5",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "mitigation_fee_schedule.heritage_rate_per_inch",
+          "value": 600,
+          "section": "Austin LDC § 25-8-643 / ECM Appendix P-6",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "permit_triggers_by_work_type",
+          "value": { "protected": ["removal", "pruning"], "heritage": ["removal", "pruning"] },
+          "section": "Austin LDC § 25-8-604 / ECM Section 3.5",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "plan_rules.root_zone.removal_if_disturbed_pct",
+          "value": 50,
+          "section": "Austin ECM § 3.5.2",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        }
+      ]
     },
     {
       "id": "tx-georgetown",
@@ -133,7 +186,60 @@
           "standard": "ANSI A300 Part 1",
           "oak_months": [7, 8, 9, 10, 11, 12, 1]
         }
-      }
+      },
+      "provenance": {
+        "last_verified": "2026-10-23",
+        "review_window_days": 365,
+        "source_retrieved": "2026-10-23",
+        "source_snapshot_sha256": null,
+        "source_snapshot_archive_url": null,
+        "verification_method": "primary_text_read",
+        "reviewer": {
+          "attribution_mode": "named",
+          "display_name": "George Steward",
+          "role_label": "ISA Certified Arborist TX-362025A (Project Maintainer)",
+          "region_label": "Central Texas",
+          "is_independent_reviewer": false,
+          "consent_recorded_date": "2026-10-23"
+        }
+      },
+      "rules": [
+        {
+          "field": "dbh_threshold_inches",
+          "value": 12,
+          "section": "Georgetown UDC § 8.02",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "heritage_threshold_inches",
+          "value": 26,
+          "section": "Georgetown UDC § 8.02",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "mitigation_fee_schedule.heritage_rate_per_inch",
+          "value": 300,
+          "section": "Georgetown UDC § 8.02.050",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "permit_triggers_by_work_type",
+          "value": { "protected": ["removal"], "heritage": ["removal", "pruning"] },
+          "section": "Georgetown UDC § 8.02",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "plan_rules.root_zone.removal_if_disturbed_pct",
+          "value": 50,
+          "section": "Georgetown UDC § 8.02.040",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        }
+      ]
     },
     {
       "id": "tx-liberty-hill",
@@ -206,7 +312,60 @@
           "standard": "ANSI A300 Part 1",
           "oak_months": [10, 11, 12, 1]
         }
-      }
+      },
+      "provenance": {
+        "last_verified": "2026-10-23",
+        "review_window_days": 365,
+        "source_retrieved": "2026-10-23",
+        "source_snapshot_sha256": null,
+        "source_snapshot_archive_url": null,
+        "verification_method": "primary_text_read",
+        "reviewer": {
+          "attribution_mode": "named",
+          "display_name": "George Steward",
+          "role_label": "ISA Certified Arborist TX-362025A (Project Maintainer)",
+          "region_label": "Central Texas",
+          "is_independent_reviewer": false,
+          "consent_recorded_date": "2026-10-23"
+        }
+      },
+      "rules": [
+        {
+          "field": "dbh_threshold_inches",
+          "value": 8,
+          "section": "Liberty Hill UDC § 6.07.01(c)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "heritage_threshold_inches",
+          "value": 24,
+          "section": "Liberty Hill UDC § 6.07.01(c)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "mitigation_fee_schedule.heritage_rate_per_inch",
+          "value": 300,
+          "section": "Liberty Hill UDC § 6.07.01(c)(5)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "permit_triggers_by_work_type",
+          "value": { "protected": ["removal"], "heritage": ["removal", "pruning"] },
+          "section": "Liberty Hill UDC § 6.07.01(c)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "plan_rules.root_zone.removal_if_disturbed_pct",
+          "value": 30,
+          "section": "Liberty Hill UDC § 6.07.01(c)(3)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        }
+      ]
     },
     {
       "id": "tx-cedar-park",
@@ -232,7 +391,46 @@
           { "min_dbh": 19, "max_dbh": 25.9, "rate_per_inch": 300, "replacement_ratio": 2 },
           { "min_dbh": 26, "max_dbh": null, "rate_per_inch": 450, "replacement_ratio": 3 }
         ]
-      }
+      },
+      "provenance": {
+        "last_verified": "2026-10-23",
+        "review_window_days": 365,
+        "source_retrieved": "2026-10-23",
+        "source_snapshot_sha256": null,
+        "source_snapshot_archive_url": null,
+        "verification_method": "primary_text_read",
+        "reviewer": {
+          "attribution_mode": "named",
+          "display_name": "George Steward",
+          "role_label": "ISA Certified Arborist TX-362025A (Project Maintainer)",
+          "region_label": "Central Texas",
+          "is_independent_reviewer": false,
+          "consent_recorded_date": "2026-10-23"
+        }
+      },
+      "rules": [
+        {
+          "field": "dbh_threshold_inches",
+          "value": 8,
+          "section": "Cedar Park Code Chapter 14, Article 14.07",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "heritage_threshold_inches",
+          "value": 26,
+          "section": "Cedar Park Code Chapter 14, Article 14.07",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "mitigation_fee_schedule.heritage_rate_per_inch",
+          "value": 450,
+          "section": "Cedar Park Code § 14.07.006",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        }
+      ]
     },
     {
       "id": "tx-round-rock",
@@ -263,7 +461,46 @@
           { "min_dbh": 8, "max_dbh": 19.9, "rate_per_inch": 150, "replacement_ratio": 1 },
           { "min_dbh": 20, "max_dbh": null, "rate_per_inch": 300, "replacement_ratio": 3 }
         ]
-      }
+      },
+      "provenance": {
+        "last_verified": "2026-10-23",
+        "review_window_days": 365,
+        "source_retrieved": "2026-10-23",
+        "source_snapshot_sha256": null,
+        "source_snapshot_archive_url": null,
+        "verification_method": "primary_text_read",
+        "reviewer": {
+          "attribution_mode": "named",
+          "display_name": "George Steward",
+          "role_label": "ISA Certified Arborist TX-362025A (Project Maintainer)",
+          "region_label": "Central Texas",
+          "is_independent_reviewer": false,
+          "consent_recorded_date": "2026-10-23"
+        }
+      },
+      "rules": [
+        {
+          "field": "dbh_threshold_inches",
+          "value": 8,
+          "section": "Round Rock Code Part III, Chapter 8, Article I",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "heritage_threshold_inches",
+          "value": 36,
+          "section": "Round Rock Code Part III, Chapter 8, Article I",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "mitigation_fee_schedule.heritage_rate_per_inch",
+          "value": 300,
+          "section": "Round Rock Code § 8-19",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        }
+      ]
     }
   ]
 }

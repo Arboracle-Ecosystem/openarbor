@@ -61,7 +61,60 @@
           "citation": "AMC § 18.4.5.040 Performance Standards",
           "standard": "ANSI A300 Part 1 / ISA Best Management Practices"
         }
-      }
+      },
+      "provenance": {
+        "last_verified": "2026-10-23",
+        "review_window_days": 365,
+        "source_retrieved": "2026-10-23",
+        "source_snapshot_sha256": null,
+        "source_snapshot_archive_url": null,
+        "verification_method": "primary_text_read",
+        "reviewer": {
+          "attribution_mode": "named",
+          "display_name": "George Steward",
+          "role_label": "ISA Certified Arborist TX-362025A (Project Maintainer)",
+          "region_label": "Central Texas",
+          "is_independent_reviewer": false,
+          "consent_recorded_date": "2026-10-23"
+        }
+      },
+      "rules": [
+        {
+          "field": "dbh_threshold_inches",
+          "value": 6,
+          "section": "AMC § 18.5.7.020 / AMC § 18.4.5.030",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "heritage_threshold_inches",
+          "value": 18,
+          "section": "AMC § 18.5.7.020 / AMC § 18.4.5.030",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "mitigation_fee_schedule.heritage_rate_per_inch",
+          "value": 150,
+          "section": "AMC § 18.5.7.060 Mitigation and Replacement",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "permit_triggers_by_work_type",
+          "value": { "protected": ["removal"], "heritage": ["removal", "pruning"] },
+          "section": "AMC § 18.5.7.020 / AMC § 18.4.5.030",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "plan_rules.root_zone.removal_if_disturbed_pct",
+          "value": 25,
+          "section": "AMC § 18.4.5.030.C Tree Protection Zone Specifications",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        }
+      ]
     },
     {
       "id": "or-medford",
@@ -119,7 +172,60 @@
           "citation": "MMC § 6.730 Public Tree Maintenance",
           "standard": "ANSI A300 Part 1 Pruning"
         }
-      }
+      },
+      "provenance": {
+        "last_verified": "2026-10-23",
+        "review_window_days": 365,
+        "source_retrieved": "2026-10-23",
+        "source_snapshot_sha256": null,
+        "source_snapshot_archive_url": null,
+        "verification_method": "primary_text_read",
+        "reviewer": {
+          "attribution_mode": "named",
+          "display_name": "George Steward",
+          "role_label": "ISA Certified Arborist TX-362025A (Project Maintainer)",
+          "region_label": "Central Texas",
+          "is_independent_reviewer": false,
+          "consent_recorded_date": "2026-10-23"
+        }
+      },
+      "rules": [
+        {
+          "field": "dbh_threshold_inches",
+          "value": 8,
+          "section": "MMC § 6.725 (Street Trees) / MLDC § 10.780 (Commercial Development)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "heritage_threshold_inches",
+          "value": 24,
+          "section": "MMC § 6.725 (Street Trees) / MLDC § 10.780 (Commercial Development)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "mitigation_fee_schedule.heritage_rate_per_inch",
+          "value": 100,
+          "section": "MMC § 6.740 Street Tree Replacement / April 2026 Guidelines",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "permit_triggers_by_work_type",
+          "value": { "protected": ["removal"], "heritage": ["removal", "pruning"] },
+          "section": "MMC § 6.725 (Street Trees) / MLDC § 10.780 (Commercial Development)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "plan_rules.root_zone.removal_if_disturbed_pct",
+          "value": 30,
+          "section": "Medford April 2026 Guidelines Section 4",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        }
+      ]
     },
     {
       "id": "or-grants-pass",
@@ -177,7 +283,60 @@
           "citation": "Grants Pass Development Code § 23.071 Street Tree Pruning",
           "standard": "ANSI A300 / ISA BMP"
         }
-      }
+      },
+      "provenance": {
+        "last_verified": "2026-10-23",
+        "review_window_days": 365,
+        "source_retrieved": "2026-10-23",
+        "source_snapshot_sha256": null,
+        "source_snapshot_archive_url": null,
+        "verification_method": "primary_text_read",
+        "reviewer": {
+          "attribution_mode": "named",
+          "display_name": "George Steward",
+          "role_label": "ISA Certified Arborist TX-362025A (Project Maintainer)",
+          "region_label": "Central Texas",
+          "is_independent_reviewer": false,
+          "consent_recorded_date": "2026-10-23"
+        }
+      },
+      "rules": [
+        {
+          "field": "dbh_threshold_inches",
+          "value": 8,
+          "section": "Grants Pass Development Code Art. 13 § 13.030 (Subdivisions) / Art. 23 § 23.074 (Street Trees)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "heritage_threshold_inches",
+          "value": 20,
+          "section": "Grants Pass Development Code Art. 13 § 13.030 (Subdivisions) / Art. 23 § 23.074 (Street Trees)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "mitigation_fee_schedule.heritage_rate_per_inch",
+          "value": 120,
+          "section": "Grants Pass Development Code Art. 13 § 13.040 Canopy Re-establishment Schedule",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "permit_triggers_by_work_type",
+          "value": { "protected": ["removal"], "heritage": ["removal", "pruning"] },
+          "section": "Grants Pass Development Code Art. 13 § 13.030 (Subdivisions) / Art. 23 § 23.074 (Street Trees)",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field": "plan_rules.root_zone.removal_if_disturbed_pct",
+          "value": 25,
+          "section": "Grants Pass Development Code Art. 13 § 13.034 Protection Specifications",
+          "quoted_text": null,
+          "status": "UNVERIFIED"
+        }
+      ]
     }
   ]
 }

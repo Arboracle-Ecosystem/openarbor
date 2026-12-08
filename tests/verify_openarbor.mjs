@@ -8,7 +8,8 @@
  */
 
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -64,6 +65,19 @@ import {
   serializeObservationCohortJsonl,
   summarizeObservationCohort,
 } from '../src/core/fieldObservationLog.js';
+
+import {
+  computeOrdinanceExpiry,
+  formatReviewerAttribution,
+  validateProvenanceAndRules,
+} from '../src/core/ordinanceProvenance.js';
+
+import {
+  exportPublicKeyMultibase,
+  verifyOpenBadgeAttestation,
+} from '../src/core/badgeSignature.js';
+
+import { validateOrdinanceFile } from '../scripts/validate-ordinance.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -807,6 +821,362 @@ console.log('=== OpenArbor v2.2 Open-Standards Verification Suite ===\n');
   assert.equal(summary.visual_only_count, 1);
 
   console.log('[PASS] 11. Local-First PII-Stripped RAP Field Observation Log & Cohort JSONL Export');
+}
+
+// 12. Phase 1 Ordinance Provenance Gates, CLI observe Cohort & Offline Ed25519 RAPPER Badge Signatures
+{
+  const ordSchema = JSON.parse(
+    fs.readFileSync(path.join(rootDir, 'schemas/municipal-ordinance.schema.json'), 'utf8')
+  );
+
+  // 12a. Shipped ordinances carry provenance and validate cleanly
+  const allOrdRecords = [
+    ...(ordinancesRaw.municipalities || []),
+    ...(rogueValleyOrdinancesRaw.municipalities || []),
+  ];
+  assert.equal(allOrdRecords.length, 8);
+  for (const m of allOrdRecords) {
+    assert.ok(m.provenance && m.provenance.last_verified, `Expected provenance on ${m.id}`);
+    assert.ok(Array.isArray(m.rules) && m.rules.length >= 3, `Expected rules[] on ${m.id}`);
+  }
+
+  // 12b. Attribution privacy & expiry checks
+  const roleAttr = formatReviewerAttribution({
+    attribution_mode: 'role_only',
+    display_name: 'Should Never Appear',
+    role_label: 'ISA Certified Arborist',
+    region_label: 'Central Texas',
+    is_independent_reviewer: true,
+  });
+  assert.equal(roleAttr.label, 'Independent peer-reviewed');
+  assert.equal(roleAttr.detail_text.includes('Should Never Appear'), false);
+
+  const anonAttr = formatReviewerAttribution({
+    attribution_mode: 'anonymous_verified',
+    display_name: 'Should Never Appear',
+    role_label: 'Municipal Forester',
+    region_label: 'Rogue Valley',
+    is_independent_reviewer: true,
+  });
+  assert.equal(anonAttr.label, 'Independent peer-reviewed');
+  assert.equal(anonAttr.detail_text.includes('Should Never Appear'), false);
+  assert.ok(anonAttr.detail_text.includes('Anonymous verified reviewer'));
+
+  const expiredState = computeOrdinanceExpiry(
+    { last_verified: '2026-10-23', review_window_days: 365 },
+    { now: '2028-01-01' }
+  );
+  assert.equal(expiredState.is_expired, true);
+  assert.equal(expiredState.expiry_warning, 'Citation review overdue');
+
+  const tempPhase1Dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openarbor-phase1-'));
+  try {
+    // Validator rejects VERIFIED rule without quoted_text
+    const badMissingQuote = path.join(tempPhase1Dir, 'bad-quote.json');
+    fs.writeFileSync(
+      badMissingQuote,
+      JSON.stringify({
+        id: 'tx-test-city',
+        name: 'Test City',
+        state: 'TX',
+        ordinance_numbers: 'Test Code Ch. 1',
+        source_url: 'https://example.org/code',
+        dbh_threshold_inches: 12,
+        provenance: {
+          last_verified: '2026-10-23',
+          review_window_days: 365,
+          verification_method: 'primary_text_read',
+          reviewer: {
+            attribution_mode: 'role_only',
+            display_name: null,
+            role_label: 'ISA Certified Arborist',
+            is_independent_reviewer: true,
+          },
+        },
+        rules: [
+          {
+            field: 'dbh_threshold_inches',
+            value: 12,
+            section: 'Test Code Sec. 1.01',
+            quoted_text: null,
+            status: 'VERIFIED',
+          },
+        ],
+      }),
+      'utf8'
+    );
+    const quoteReport = validateOrdinanceFile(badMissingQuote, ordSchema);
+    assert.equal(quoteReport.valid, false);
+    assert.ok(quoteReport.errors.some((e) => e.includes('VERIFIED_RULE_MISSING_QUOTE')));
+
+    // Validator rejects role_only leaking display_name
+    const badAnonLeak = path.join(tempPhase1Dir, 'bad-leak.json');
+    fs.writeFileSync(
+      badAnonLeak,
+      JSON.stringify({
+        id: 'tx-test-leak',
+        name: 'Leak Test City',
+        state: 'TX',
+        ordinance_numbers: 'Test Code Ch. 1',
+        source_url: 'https://example.org/code',
+        dbh_threshold_inches: 12,
+        provenance: {
+          last_verified: '2026-10-23',
+          review_window_days: 365,
+          verification_method: 'primary_text_read',
+          reviewer: {
+            attribution_mode: 'role_only',
+            display_name: 'Leaked Name',
+            role_label: 'ISA Certified Arborist',
+            is_independent_reviewer: true,
+          },
+        },
+      }),
+      'utf8'
+    );
+    const leakReport = validateOrdinanceFile(badAnonLeak, ordSchema);
+    assert.equal(leakReport.valid, false);
+    assert.ok(leakReport.errors.some((e) => e.includes('ATTRIBUTION_PRIVACY_VIOLATION')));
+
+    // Validator flags expired citation review window
+    const validExpired = path.join(tempPhase1Dir, 'expired-ok.json');
+    fs.writeFileSync(
+      validExpired,
+      JSON.stringify({
+        id: 'tx-test-expired',
+        name: 'Expired Window City',
+        state: 'TX',
+        ordinance_numbers: 'Test Code Ch. 1',
+        source_url: 'https://example.org/code',
+        dbh_threshold_inches: 12,
+        provenance: {
+          last_verified: '2026-10-23',
+          review_window_days: 365,
+          verification_method: 'primary_text_read',
+          reviewer: {
+            attribution_mode: 'anonymous_verified',
+            display_name: null,
+            role_label: 'ISA Certified Arborist',
+            is_independent_reviewer: true,
+          },
+        },
+      }),
+      'utf8'
+    );
+    const expiredReport = validateOrdinanceFile(validExpired, ordSchema, { now: '2028-01-01' });
+    assert.equal(expiredReport.valid, true);
+    assert.equal(expiredReport.records[0].expiry.is_expired, true);
+    assert.ok(expiredReport.warnings.some((w) => w.includes('CITATION_REVIEW_OVERDUE')));
+
+    // 12c. CLI openarbor-rap observe fast offline cohort round-trip
+    const cohortPath = path.join(tempPhase1Dir, 'cohort.jsonl');
+    const obsRun = spawnSync(
+      process.execPath,
+      [
+        path.join(rootDir, 'bin/openarbor-rap.mjs'),
+        'observe',
+        '--dbh',
+        '30',
+        '--species',
+        'Live Oak',
+        '--scientific',
+        'Quercus virginiana',
+        '--city',
+        'tx-austin',
+        '--plus-code',
+        '8624M38F+4X',
+        '--method',
+        'visual_only_unmeasured',
+        '--stage',
+        'stage_1_stabilize',
+        '--date',
+        '2026-12-07',
+        '--notes',
+        'Call owner@example.com at 512-555-0199',
+        '--append',
+        cohortPath,
+      ],
+      { cwd: rootDir, encoding: 'utf8' }
+    );
+    assert.equal(obsRun.status, 0, `observe CLI failed: ${obsRun.stderr}`);
+    const writtenLine = JSON.parse(fs.readFileSync(cohortPath, 'utf8').trim());
+    assert.equal(writtenLine.coarsened_plus_code, '8624M300+');
+    assert.equal(writtenLine.baseline.measured_t_over_r, null);
+    assert.ok(writtenLine.intervention.field_notes.includes('[REDACTED_EMAIL]'));
+    assert.ok(writtenLine.intervention.field_notes.includes('[REDACTED_PHONE]'));
+
+    const summaryRun = spawnSync(
+      process.execPath,
+      [
+        path.join(rootDir, 'bin/openarbor-rap.mjs'),
+        'observe',
+        '--summary',
+        cohortPath,
+        '--json',
+      ],
+      { cwd: rootDir, encoding: 'utf8' }
+    );
+    assert.equal(summaryRun.status, 0, `observe --summary failed: ${summaryRun.stderr}`);
+    const cliSummary = JSON.parse(summaryRun.stdout);
+    assert.equal(cliSummary.count, 1);
+    assert.equal(cliSummary.visual_only_count, 1);
+
+    // 12d. Offline Ed25519 sign-badge & verify-badge using ephemeral test keypair ONLY
+    const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+    const privPemPath = path.join(tempPhase1Dir, 'ephemeral-test-priv.pem');
+    const pubPemPath = path.join(tempPhase1Dir, 'ephemeral-test-pub.pem');
+    fs.writeFileSync(
+      privPemPath,
+      privateKey.export({ format: 'pem', type: 'pkcs8' }),
+      'utf8'
+    );
+    fs.writeFileSync(
+      pubPemPath,
+      publicKey.export({ format: 'pem', type: 'spki' }),
+      'utf8'
+    );
+
+    const multibaseRun = spawnSync(
+      process.execPath,
+      [path.join(rootDir, 'bin/openarbor-rap.mjs'), 'pubkey-multibase', '--pub', pubPemPath],
+      { cwd: rootDir, encoding: 'utf8' }
+    );
+    assert.equal(multibaseRun.status, 0);
+    const pubMultibase = multibaseRun.stdout.trim();
+    assert.ok(pubMultibase.startsWith('z6Mk'), `Expected z6Mk multibase, got ${pubMultibase}`);
+    assert.equal(pubMultibase, exportPublicKeyMultibase(publicKey));
+
+    const testBadge = mintOpenBadgeAttestation(
+      {
+        id: 'did:web:openarbor.org:stewards:test-steward',
+        practitioner_name: 'Ephemeral Test Practitioner',
+        credential_id: 'https://openarbor.org/credentials/rapper/test-001',
+      },
+      [ashlandReferenceCase, ashlandReferenceCase, ashlandReferenceCase],
+      rapAssessmentSchema
+    );
+    const unsignedPath = path.join(tempPhase1Dir, 'unsigned-badge.json');
+    const signedPath = path.join(tempPhase1Dir, 'signed-badge.json');
+    const didPath = path.join(tempPhase1Dir, 'did.json');
+    const revocationPath = path.join(tempPhase1Dir, 'revocation-list.json');
+    const revokedListPath = path.join(tempPhase1Dir, 'revoked-list.json');
+    const tamperedPath = path.join(tempPhase1Dir, 'tampered-badge.json');
+
+    fs.writeFileSync(unsignedPath, JSON.stringify(testBadge, null, 2), 'utf8');
+    fs.writeFileSync(
+      didPath,
+      JSON.stringify({
+        '@context': ['https://www.w3.org/ns/did/v1', 'https://w3id.org/security/multikey/v1'],
+        id: 'did:web:openarbor.org',
+        verificationMethod: [
+          {
+            id: 'did:web:openarbor.org#key-2026-01',
+            type: 'Multikey',
+            controller: 'did:web:openarbor.org',
+            publicKeyMultibase: pubMultibase,
+          },
+        ],
+        assertionMethod: ['did:web:openarbor.org#key-2026-01'],
+      }),
+      'utf8'
+    );
+    fs.writeFileSync(
+      revocationPath,
+      JSON.stringify({ issuer: 'did:web:openarbor.org', revoked_ids: [] }),
+      'utf8'
+    );
+
+    const signRun = spawnSync(
+      process.execPath,
+      [
+        path.join(rootDir, 'bin/openarbor-rap.mjs'),
+        'sign-badge',
+        unsignedPath,
+        '--key',
+        privPemPath,
+        '--issuer-id',
+        'did:web:openarbor.org',
+        '--out',
+        signedPath,
+      ],
+      { cwd: rootDir, encoding: 'utf8' }
+    );
+    assert.equal(signRun.status, 0, `sign-badge failed: ${signRun.stderr}`);
+
+    const signedBadgeObj = JSON.parse(fs.readFileSync(signedPath, 'utf8'));
+    assert.equal(signedBadgeObj.proof.cryptosuite, 'eddsa-jcs-2022');
+    assert.equal(validateJsonSchema(signedBadgeObj, rapOpenBadgeSchema).valid, true);
+
+    const verifyOk = spawnSync(
+      process.execPath,
+      [
+        path.join(rootDir, 'bin/openarbor-rap.mjs'),
+        'verify-badge',
+        signedPath,
+        '--did',
+        didPath,
+        '--revocation',
+        revocationPath,
+      ],
+      { cwd: rootDir, encoding: 'utf8' }
+    );
+    assert.equal(verifyOk.status, 0, `verify-badge failed: ${verifyOk.stderr}`);
+
+    const tamperedObj = JSON.parse(JSON.stringify(signedBadgeObj));
+    tamperedObj.credentialSubject.practitioner_name = 'Tampered Name';
+    fs.writeFileSync(tamperedPath, JSON.stringify(tamperedObj, null, 2), 'utf8');
+    const verifyTampered = spawnSync(
+      process.execPath,
+      [
+        path.join(rootDir, 'bin/openarbor-rap.mjs'),
+        'verify-badge',
+        tamperedPath,
+        '--did',
+        didPath,
+        '--revocation',
+        revocationPath,
+      ],
+      { cwd: rootDir, encoding: 'utf8' }
+    );
+    assert.notEqual(verifyTampered.status, 0);
+    assert.ok(verifyTampered.stderr.includes('SIGNATURE_INVALID'));
+
+    fs.writeFileSync(
+      revokedListPath,
+      JSON.stringify({
+        issuer: 'did:web:openarbor.org',
+        revoked_ids: [signedBadgeObj.id],
+      }),
+      'utf8'
+    );
+    const verifyRevoked = spawnSync(
+      process.execPath,
+      [
+        path.join(rootDir, 'bin/openarbor-rap.mjs'),
+        'verify-badge',
+        signedPath,
+        '--did',
+        didPath,
+        '--revocation',
+        revokedListPath,
+      ],
+      { cwd: rootDir, encoding: 'utf8' }
+    );
+    assert.notEqual(verifyRevoked.status, 0);
+    assert.ok(verifyRevoked.stderr.includes('CREDENTIAL_REVOKED'));
+
+    // Shipped web/.well-known/did.json stays honest until operator keygen
+    const repoDid = JSON.parse(
+      fs.readFileSync(path.join(rootDir, 'web/.well-known/did.json'), 'utf8')
+    );
+    const pendingVerify = verifyOpenBadgeAttestation(signedBadgeObj, repoDid);
+    assert.equal(pendingVerify.valid, false);
+    assert.ok(pendingVerify.errors.some((e) => e.includes('ISSUER_KEY_PENDING')));
+  } finally {
+    fs.rmSync(tempPhase1Dir, { recursive: true, force: true });
+  }
+
+  console.log('[PASS] 12. Phase 1 Ordinance Provenance Gates, CLI observe Cohort & Offline Ed25519 RAPPER Badge Signatures');
 }
 
 console.log('\nALL OPENARBOR CORE VERIFICATION CHECKS PASSED (0 proprietary dependencies).');

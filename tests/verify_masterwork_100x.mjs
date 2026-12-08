@@ -258,6 +258,10 @@ const bundle = await import(bundlePath);
   assert.ok(cpProv.unverified_gaps.length >= 4, 'D5 FAIL: Cedar Park must report at least 4 unverified statutory sub-sections');
   assert.ok(rrProv.unverified_gaps.length >= 3, 'D5 FAIL: Round Rock must report at least 3 unverified statutory sub-sections');
   assert.equal(atxProv.unverified_gaps.length, 0, 'D5 FAIL: Austin Full_Rule_Record should have 0 unverified gaps');
+  assert.equal(atxProv.attribution.label, 'Author-verified', 'D5 FAIL: Austin attribution label mismatch');
+  const atxExpired = bundle.inspectMunicipalityProvenance(austin, { now: '2028-01-01' });
+  assert.equal(atxExpired.is_expired, true, 'D5 FAIL: Austin must flag expired citation after review window');
+  assert.equal(atxExpired.expiry_warning, 'Citation review overdue', 'D5 FAIL: Austin expiry_warning text mismatch');
 
   const indexHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
   const provPanelMatch = indexHtml.match(/<div\s+id="qc-provenance-panel"[^>]*>/);

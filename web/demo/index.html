@@ -782,7 +782,7 @@
             <h2>Local-First RAP Field Observation Log (Zero Client PII)</h2>
           </div>
           <p class="subtitle">
-            Log an anonymized specimen observation locally in browser storage toward the initial 10-consultation RAP cohort. Coordinates coarsen to a 6-character watershed Plus Code cell (<code>XXXXXX00+</code>), client PII keys and free-text contacts are blocked or redacted, and <code>visual_only_unmeasured</code> leaves <code>measured_t_over_r</code> explicitly <code>null</code>.
+            Log an anonymized specimen observation strictly privately in browser storage on this device toward your 10-consultation RAP cohort. Coordinates coarsen to a 6-character watershed Plus Code cell (<code>XXXXXX00+</code>), client PII keys and free-text contacts are blocked or redacted, and <code>visual_only_unmeasured</code> leaves <code>measured_t_over_r</code> explicitly <code>null</code>. Records never leave your device unless you click <code>Export Cohort (.jsonl)</code>.
           </p>
 
           <div class="field-row field-row-3">
@@ -926,7 +926,7 @@
           <h2>Open Badges 3.0 / W3C Verifiable Credential (RAPPER) Minter</h2>
         </div>
         <p class="subtitle">
-          Mints a local <code>1EdTech Open Badges v3.0 (2024)</code> / <code>W3C Verifiable Credential v2.0 (2025)</code> JSON-LD payload via <code>mintOpenBadgeAttestation()</code> (<code>src/core/rapEngine.js</code>) anchored by three schema-validated <code>RAP_v2</code> diagnostic report <code>SHA-256</code> digests (<code>NIST FIPS 180-4</code>). External asymmetric <code>Ed25519Signature2020</code> signing keys and hosted revocation status registries are <em>specified, not yet implemented</em>.
+          Mints a local <code>1EdTech Open Badges v3.0 (2024)</code> / <code>W3C Verifiable Credential v2.0 (2025)</code> JSON-LD payload via <code>mintOpenBadgeAttestation()</code> (<code>src/core/rapEngine.js</code>) anchored by three schema-validated <code>RAP_v2</code> diagnostic report <code>SHA-256</code> digests (<code>NIST FIPS 180-4</code>). Browser-minted credentials carry a <code>sha256-integrity</code> digest; offline asymmetric <code>eddsa-jcs-2022</code> Ed25519 signing and verification are provided via CLI (<code>openarbor-rap sign-badge</code> and <code>verify-badge</code>) against <code>/.well-known/did.json</code> and <code>/credentials/revocation-list.json</code> (production issuer public key pending operator offline key generation).
         </p>
 
         <div class="field-row field-row-4">

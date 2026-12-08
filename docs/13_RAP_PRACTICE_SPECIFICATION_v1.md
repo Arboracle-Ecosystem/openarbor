@@ -69,7 +69,7 @@ A complete reference case is stored at `examples/ashland_oregon_white_oak_rap_v2
 
 ### 6.2 Signing Key Status
 
-Cryptographic `Ed25519Signature2020` / `DataIntegrityProof` key custody and revocation registry publication remain unimplemented in the local static bundle and carry explicit placeholder status where rendered in verification artifacts.
+`src/core/badgeSignature.js` and `bin/openarbor-rap.mjs` (`sign-badge`, `verify-badge`, and `pubkey-multibase`) implement zero-dependency offline W3C Data Integrity `eddsa-jcs-2022` Ed25519 signing and verification using Node's built-in `node:crypto` against `web/.well-known/did.json` (`did:web:openarbor.org`) and `web/credentials/revocation-list.json`. Browser-minted credentials (`mintOpenBadgeAttestation`) continue to carry a `sha256-integrity` digest, and the production Ed25519 issuer private key stays offline outside git and Cloud Run while `did:web:openarbor.org#key-2026-01` awaits operator public-key publication.
 
 ### 6.3 Local-First Anonymized Field Observation Log (`schemas/rap_field_observation.schema.json`)
 

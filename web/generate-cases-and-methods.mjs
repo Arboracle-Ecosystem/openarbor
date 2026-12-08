@@ -995,7 +995,7 @@ ${triageRowsHtml}
         <div class="metric-box">
           <span class="metric-label">Record Completeness Tier</span>
           <strong class="metric-value"><code>${escapeHtml(provenance.record_tier)}</code></strong>
-          <span class="metric-sub">Last Verified: <code>${escapeHtml(provenance.last_verified)}</code></span>
+          <span class="metric-sub">Last Verified: <code>${escapeHtml(provenance.last_verified)}</code> (${escapeHtml(provenance.attribution?.label || 'Author-verified')})${provenance.is_expired ? ' &middot; <strong>Citation review overdue</strong>' : ''}</span>
         </div>
         <div class="metric-box">
           <span class="metric-label">Primary Statutory Citation</span>
@@ -1425,6 +1425,7 @@ function renderMethodsHtml(rootDir, allMunicipalities) {
     '9': 'Proves bin/openarbor-rap.mjs CLI subcommands (compile, counter-notice, economics --json, attest Open Badges 3.0 minting) plus backward-compatible openarbor-rca shims, negative-path CLI sabotage, and __proto__/constructor prototype-pollution rejection.',
     '10': 'Proves static multi-page web build (out/) across all routes and executes deploy/verify-parity.mjs asserting 4/4 bit-for-bit CLI-to-browser parity.',
     '11': 'Verifies 6-character Plus Code watershed coarsening, zero-PII key/regex blocking, instrument honesty (visual_only_unmeasured -> null t/R), canonical SHA-256 sealing, and JSONL cohort export.',
+    '12': 'Verifies Phase 1 ordinance provenance validation (quoted_text required on VERIFIED rules, attribution privacy enforcement, expiry flags), CLI observe cohort round-trips, and offline Ed25519 RAPPER credential sign/verify checks using ephemeral test keys.',
   };
 
   const soilInvariants = {

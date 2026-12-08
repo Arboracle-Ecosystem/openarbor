@@ -52,6 +52,8 @@ const PRECACHE_PATHS = [
   './LICENSE-DATA',
   './NOTICE',
   './CONTRIBUTING.md',
+  './.well-known/did.json',
+  './credentials/revocation-list.json',
   './docs/LAYERS.md',
     './docs/13_RAP_PRACTICE_SPECIFICATION_v1.html',
     './docs/13_RCA_PRACTICE_SPECIFICATION_v1.html',

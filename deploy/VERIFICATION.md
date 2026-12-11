@@ -73,7 +73,7 @@
 | `out/schemas/rca_assessment.schema.json` | `42896` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rca_openbadge_v3.schema.json` | `26473` | Published JSON Schema (Draft 2020-12) |
 | `out/spec/index.html` | `30030` | RAP-Spec v2.0 & 200-Year Heartwood Vault Reference (`/spec/`) |
-| `out/styles.css` | `88885` | Shared Sunlight Field & Canopy Dark design system stylesheet |
+| `out/styles.css` | `90776` | Shared Sunlight Field & Canopy Dark design system stylesheet |
 | `out/sw.js` | `5794` | Offline-First Service Worker Cache Shell |
 | `out/tools/index.html` | `14975` | 41-tool Open-Source Forestry & Arboriculture Workbench (`/tools/`) |
 

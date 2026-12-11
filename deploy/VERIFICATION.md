@@ -51,15 +51,16 @@
 | `out/docs/TOOLS_DIRECTORY.html` | `18517` | Static Web Build Artifact |
 | `out/docs/docs.css` | `13423` | Static Web Build Artifact |
 | `out/docs/index.html` | `10862` | Static Web Build Artifact |
-| `out/icons/apple-touch-icon.png` | `50286` | PWA & Brand Icon Asset |
-| `out/icons/icon-192.png` | `65521` | PWA & Brand Icon Asset |
-| `out/icons/icon-512.png` | `49031` | PWA & Brand Icon Asset |
-| `out/icons/icon-68.png` | `10726` | PWA & Brand Icon Asset |
-| `out/icons/icon-maskable-512.png` | `335298` | PWA & Brand Icon Asset |
-| `out/icons/icon.svg` | `5008` | PWA & Brand Icon Asset |
+| `out/icons/apple-touch-icon.png` | `13362` | PWA & Brand Icon Asset |
+| `out/icons/icon-192.png` | `19353` | PWA & Brand Icon Asset |
+| `out/icons/icon-512.png` | `102997` | PWA & Brand Icon Asset |
+| `out/icons/icon-68.png` | `5576` | PWA & Brand Icon Asset |
+| `out/icons/icon-maskable-512.png` | `47921` | PWA & Brand Icon Asset |
+| `out/icons/icon.svg` | `1852` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-desktop.png` | `216969` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-mobile.png` | `147971` | PWA & Brand Icon Asset |
-| `out/index.html` | `32345` | Open Arbor (`openarbor.org`) root landing and alliance portal |
+| `out/icons/social-1200x630.png` | `147482` | PWA & Brand Icon Asset |
+| `out/index.html` | `33007` | Open Arbor (`openarbor.org`) root landing and alliance portal |
 | `out/manifest.webmanifest` | `2656` | PWA Web Application Manifest |
 | `out/mcp/index.html` | `25778` | 8-Tool MCP Server Playground & JSON-RPC Tester (`/mcp/`) |
 | `out/methods/index.html` | `76550` | Executable Proof & Falsifiability Ledger (`/methods/`) |

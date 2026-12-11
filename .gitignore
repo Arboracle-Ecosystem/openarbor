@@ -6,6 +6,7 @@ out/
 # Marketing, internal directives, and secrets — never push to public repo
 marketing/
 directives/
+work/
 .agents/
 DIRECTIVE_*.md
 DISPATCH_*.md

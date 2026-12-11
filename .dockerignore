@@ -8,6 +8,7 @@ deploy/fixtures
 **/.trash/
 .DS_Store
 .agents
+work
 DIRECTIVE_*.md
 DISPATCH_*.md
 HERMES_*.md

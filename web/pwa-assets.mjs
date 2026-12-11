@@ -2,7 +2,7 @@
  * Deterministic Zero-Dependency PWA Asset & Manifest Builder (web/pwa-assets.mjs)
  * Emits:
  *   - out/manifest.webmanifest (subpath-portable relative start_url, scope, id, icons, shortcuts)
- *   - out/icons/icon.svg (crisp vector canopy, trunk cylinder, and root-ring emblem)
+ *   - out/icons/icon.svg (two-color geometric tree-ring and root-zone contour mark)
  *   - out/icons/icon-192.png (192x192 RGBA PNG, purpose: "any")
  *   - out/icons/icon-512.png (512x512 RGBA PNG, purpose: "any")
  *   - out/icons/icon-maskable-512.png (512x512 RGBA PNG, purpose: "maskable" 80% safe-zone compliant)
@@ -212,38 +212,10 @@ export function generatePwaAssets(outDir) {
   const iconsDir = path.join(outDir, 'icons');
   fs.mkdirSync(iconsDir, { recursive: true });
 
-  const tickLines = Array.from({ length: 36 }, (_, idx) => {
-    if (idx % 9 === 0) return '';
-    const angle = (idx * 10 * Math.PI) / 180;
-    const r1 = idx % 3 === 0 ? 198 : 202;
-    const r2 = 212;
-    const x1 = (256 + r1 * Math.cos(angle)).toFixed(1);
-    const y1 = (256 + r1 * Math.sin(angle)).toFixed(1);
-    const x2 = (256 + r2 * Math.cos(angle)).toFixed(1);
-    const y2 = (256 + r2 * Math.sin(angle)).toFixed(1);
-    return `  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#52b788" stroke-width="${idx % 3 === 0 ? '3.5' : '2.2'}" stroke-linecap="round"/>`;
-  })
-    .filter(Boolean)
-    .join('\n');
-
   const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Open Arbor emblem">
   <title>Open Arbor</title>
-  <rect width="512" height="512" rx="112" fill="#0a150d"/>
-  <circle cx="256" cy="256" r="224" fill="#0d1e13" stroke="#52b788" stroke-width="11"/>
-${tickLines}
-  <polygon points="256,36 248,54 264,54" fill="#52b788"/>
-  <polygon points="256,476 248,458 264,458" fill="#52b788"/>
-  <polygon points="36,256 54,248 54,264" fill="#52b788"/>
-  <polygon points="476,256 458,248 458,264" fill="#52b788"/>
-  <circle cx="256" cy="256" r="188" fill="#0a160e" stroke="#e2a856" stroke-width="9"/>
-  <ellipse cx="256" cy="182" rx="108" ry="66" fill="#3a7d58"/>
-  <ellipse cx="192" cy="208" rx="68" ry="48" fill="#52b788"/>
-  <ellipse cx="320" cy="208" rx="68" ry="48" fill="#40916c"/>
-  <ellipse cx="256" cy="158" rx="74" ry="44" fill="#74c69d"/>
-  <path d="M238 206 C238 248 228 286 206 306 L306 306 C284 286 274 248 274 206 Z" fill="#f3d59b"/>
-  <path d="M248 214 Q212 184 176 196 M264 214 Q300 184 336 196 M256 198 L256 162" fill="none" stroke="#f3d59b" stroke-width="9" stroke-linecap="round"/>
-  <line x1="88" y1="308" x2="424" y2="308" stroke="#d48c46" stroke-width="7" stroke-linecap="round"/>
-  <path d="M256 312 Q214 332 162 352 M256 312 Q298 332 350 352 M256 314 Q228 354 196 392 M256 314 Q284 354 316 392 M256 316 L256 404" fill="none" stroke="#e2a856" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 468.65 255.75 C 464.81 268.01 457.13 279.16 452.79 290.49 C 448.45 301.83 444.97 311.96 442.59 323.75 C 440.21 335.55 441.19 348.72 438.51 361.27 C 435.83 373.82 433.22 388.31 426.52 399.04 C 419.82 409.77 409.30 419.27 398.30 425.64 C 387.31 432.01 372.93 434.33 360.53 437.24 C 348.13 440.14 335.52 440.05 323.92 443.05 C 312.32 446.06 302.29 450.43 290.93 455.26 C 279.57 460.09 268.06 468.73 255.75 472.04 C 243.44 475.35 229.22 477.79 217.07 475.13 C 204.92 472.47 193.39 463.20 182.84 456.06 C 172.30 448.92 164.29 438.73 153.81 432.31 C 143.33 425.89 131.44 423.11 119.98 417.56 C 108.52 412.00 94.18 407.62 85.04 398.99 C 75.90 390.36 69.89 377.59 65.14 365.80 C 60.40 354.01 60.09 340.37 56.57 328.25 C 53.06 316.13 47.41 305.16 44.06 293.08 C 40.70 280.99 35.54 268.03 36.44 255.75 C 37.34 243.47 43.88 230.65 49.44 219.37 C 55.00 208.09 64.83 198.99 69.79 188.07 C 74.76 177.14 76.11 165.95 79.22 153.83 C 82.33 141.71 82.58 126.45 88.45 115.37 C 94.32 104.28 103.84 93.89 114.43 87.33 C 125.01 80.76 139.68 78.88 151.96 75.99 C 164.25 73.09 176.61 72.80 188.12 69.93 C 199.63 67.07 209.75 63.11 221.02 58.80 C 232.29 54.48 243.50 47.87 255.75 44.05 C 268.00 40.22 281.76 35.63 294.52 35.85 C 307.28 36.08 321.10 39.36 332.31 45.40 C 343.52 51.45 353.07 62.64 361.77 72.11 C 370.47 81.59 376.56 93.18 384.53 102.28 C 392.49 111.37 400.47 118.75 409.57 126.68 C 418.67 134.61 429.93 141.04 439.13 149.88 C 448.33 158.71 458.65 168.50 464.76 179.68 C 470.87 190.86 475.13 204.27 475.78 216.95 C 476.43 229.63 472.48 243.49 468.65 255.75 Z" fill="#1b4332"/>
+  <path d="M 380.23 158.50 A 157.97 157.97 0 1 1 352.46 130.85 L 309.77 185.98 A 88.24 88.24 0 1 0 325.28 201.43 Z" fill="#f4f0e6"/>
 </svg>\n`;
 
   fs.writeFileSync(path.join(iconsDir, 'icon.svg'), iconSvg, 'utf8');
@@ -292,6 +264,11 @@ ${tickLines}
     }
   }
 
+  const socialCardSrc = path.join(ASSETS_ICONS_DIR, 'social-1200x630.png');
+  if (fs.existsSync(socialCardSrc)) {
+    fs.copyFileSync(socialCardSrc, path.join(iconsDir, 'social-1200x630.png'));
+  }
+
   const manifest = {
     id: './',
     name: 'Open Arbor: Sovereign Field Studio & Tree Law Engine',
@@ -304,7 +281,7 @@ ${tickLines}
     scope: './',
     display: 'standalone',
     orientation: 'any',
-    background_color: '#08110b',
+    background_color: '#f4f0e6',
     theme_color: '#1b4332',
     categories: ['utilities', 'productivity', 'education'],
     icons: [

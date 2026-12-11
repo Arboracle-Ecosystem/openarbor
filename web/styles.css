@@ -218,9 +218,10 @@ code,
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: #0a150d;
-  border: 1px solid var(--border-main);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  background: light-dark(transparent, #F4F0E6);
+  padding: light-dark(0, 2px);
+  border: none;
+  box-shadow: none;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -3417,12 +3418,23 @@ body.oa-codebook-page {
 }
 
 .oa-codebook-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
   font-family: var(--serif);
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.oa-codebook-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
 }
 
 .oa-codebook-nav {

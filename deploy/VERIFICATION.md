@@ -60,7 +60,7 @@
 | `out/icons/screenshot-desktop.png` | `216969` | PWA & Brand Icon Asset |
 | `out/icons/screenshot-mobile.png` | `147971` | PWA & Brand Icon Asset |
 | `out/icons/social-1200x630.png` | `147482` | PWA & Brand Icon Asset |
-| `out/index.html` | `33007` | Open Arbor (`openarbor.org`) root landing and alliance portal |
+| `out/index.html` | `33154` | Open Arbor (`openarbor.org`) root landing and alliance portal |
 | `out/manifest.webmanifest` | `2656` | PWA Web Application Manifest |
 | `out/mcp/index.html` | `25778` | 8-Tool MCP Server Playground & JSON-RPC Tester (`/mcp/`) |
 | `out/methods/index.html` | `76550` | Executable Proof & Falsifiability Ledger (`/methods/`) |
@@ -73,7 +73,7 @@
 | `out/schemas/rca_assessment.schema.json` | `42896` | Published JSON Schema (Draft 2020-12) |
 | `out/schemas/rca_openbadge_v3.schema.json` | `26473` | Published JSON Schema (Draft 2020-12) |
 | `out/spec/index.html` | `30030` | RAP-Spec v2.0 & 200-Year Heartwood Vault Reference (`/spec/`) |
-| `out/styles.css` | `88708` | Shared Sunlight Field & Canopy Dark design system stylesheet |
+| `out/styles.css` | `88885` | Shared Sunlight Field & Canopy Dark design system stylesheet |
 | `out/sw.js` | `5794` | Offline-First Service Worker Cache Shell |
 | `out/tools/index.html` | `14975` | 41-tool Open-Source Forestry & Arboriculture Workbench (`/tools/`) |
 

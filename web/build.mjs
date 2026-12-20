@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { generateCasesAndMethods } from './generate-cases-and-methods.mjs';
 import { generatePwaAssets } from './pwa-assets.mjs';
+import { GALLERY_CASES } from './pages/masterwork-core.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -35,9 +36,15 @@ await esbuild.build({
   legalComments: 'inline',
 });
 
-// 1. Copy root portal HTML, shared stylesheet, and offline Service Worker (if present)
+// 1. Copy root portal HTML, shared stylesheet, discovery/404 assets, and offline Service Worker (if present)
 fs.copyFileSync(path.join(rootDir, 'web/index.html'), path.join(outDir, 'index.html'));
 fs.copyFileSync(path.join(rootDir, 'web/styles.css'), path.join(outDir, 'styles.css'));
+for (const rootStaticFile of ['robots.txt', 'llms.txt', 'llms-full.txt', '404.html']) {
+  const srcPath = path.join(rootDir, 'web', rootStaticFile);
+  if (fs.existsSync(srcPath)) {
+    fs.copyFileSync(srcPath, path.join(outDir, rootStaticFile));
+  }
+}
 const swSrcPath = path.join(rootDir, 'web/sw.js');
 if (fs.existsSync(swSrcPath)) {
   fs.copyFileSync(swSrcPath, path.join(outDir, 'sw.js'));
@@ -140,9 +147,74 @@ if (fs.existsSync(revocationSrcPath)) {
   fs.copyFileSync(revocationSrcPath, path.join(credentialsOut, 'revocation-list.json'));
 }
 
-// 5. Generate Deliverable D3 (/cases/ + 5 static case pages), Deliverable D7 (/methods/), and PWA Manifest & Icons
+// 5. Generate Deliverable D3 (/cases/ + 5 static case pages), Deliverable D7 (/methods/), PWA Manifest & Icons, and sitemap.xml
 generateCasesAndMethods(rootDir, outDir);
 generatePwaAssets(outDir);
+generateSitemapXml(rootDir, outDir);
+
+function escapeXml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function generateSitemapXml(repoRoot, destDir) {
+  const origin = 'https://openarbor.org';
+  const lastmod = '2026-12-20';
+  const entries = [
+    // 7 Portal routes
+    { loc: `${origin}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${origin}/demo/`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${origin}/ordinances/`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${origin}/tools/`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${origin}/mcp/`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${origin}/spec/`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${origin}/boundary/`, changefreq: 'monthly', priority: '0.7' },
+    // 8 Static cases, proof, and errata routes
+    { loc: `${origin}/cases/`, changefreq: 'monthly', priority: '0.9' },
+    ...GALLERY_CASES.map((c) => ({
+      loc: `${origin}/cases/${c.slug}/`,
+      changefreq: 'monthly',
+      priority: '0.8',
+    })),
+    { loc: `${origin}/methods/`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${origin}/corrections/`, changefreq: 'weekly', priority: '0.8' },
+    // 12 Documentation routes (/docs/ + 11 manifest pages)
+    { loc: `${origin}/docs/`, changefreq: 'monthly', priority: '0.9' },
+  ];
+
+  const manifestPath = path.join(repoRoot, 'docs/manifest.json');
+  if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    for (const section of manifest.sections || []) {
+      for (const page of section.pages || []) {
+        const slug = String(page.file || '').replace(/\.md$/i, '');
+        if (!slug) continue;
+        const isLegacyStub = slug === '13_RCA_PRACTICE_SPECIFICATION_v1';
+        entries.push({
+          loc: `${origin}/docs/${slug}.html`,
+          changefreq: isLegacyStub ? 'yearly' : 'monthly',
+          priority: isLegacyStub ? '0.4' : '0.8',
+        });
+      }
+    }
+  }
+
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries.map(
+      (entry) =>
+        `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n    <changefreq>${escapeXml(entry.changefreq)}</changefreq>\n    <priority>${escapeXml(entry.priority)}</priority>\n  </url>`
+    ),
+    '</urlset>',
+    '',
+  ];
+  fs.writeFileSync(path.join(destDir, 'sitemap.xml'), lines.join('\n'), 'utf8');
+}
 
 // 6. Stamp deterministic build digest into out/sw.js CACHE_NAME so every deploy cleanly rotates old SW caches
 const swOutPath = path.join(outDir, 'sw.js');

@@ -1,0 +1,29 @@
+# Open Arbor
+
+> Open Arbor (`openarbor@2.2.0`, `https://openarbor.org/`) is a zero-dependency, local-first open-standards arboricultural engine, static field portal, verified municipal tree ordinance commons, and `stdio` Model Context Protocol server (`openarbor-mcp v2.2.0`), maintained by George Steward (`ISA Certified Arborist TX-362025A`, `https://soilgrower.com/george/`).
+
+Open Arbor serves homeowners, practicing restoration arborists, and municipal plan reviewers who need deterministic root-zone calculations (`ANSI A300` Part 5, `AS 4970-2009`, `BS 5837:2012`), verified municipal permit determinations, `RAP-Spec v2.0` evidentiary checks, and offline-capable tools with zero external API keys or telemetry.
+
+## Interactive Tools & Primary Modules
+- [City Tree Rules & Root Zone Check](https://openarbor.org/): Front-door determination aid computing municipal protection tiers, permit triggers, Critical Root Zone (`CRZ`), Tree Protection Zone (`TPZ`), Structural Root Zone (`SRZ`), and removal mitigation baselines locally in the browser.
+- [Field Studio Workbench](https://openarbor.org/demo/): Full client-side `RAP-Spec v2.0` assessment workbench with `#oa1=` shareable assessment permalinks, Mattheck `t/R >= 0.30` hollow-cylinder checks, 3-stage stewardship triage, print-ready evidentiary reports, and Open Badges 3.0 signing.
+- [Municipal Tree Ordinance Commons](https://openarbor.org/ordinances/): Verified `CC0-1.0` public-domain code packs covering 6 `Full_Rule_Record` cities (Austin, Georgetown, Liberty Hill, Cedar Park, Round Rock, TX; Ashland, OR) and 2 `Threshold_And_Fee_Record` cities (Medford, Grants Pass, OR) with explicit `UNVERIFIED` gap markers, plus generic `ANSI A300` / `AS 4970-2009` mode.
+- [41-Tool Forestry & LiDAR Workbench](https://openarbor.org/tools/): Four embedded core ESM calculators paired with a curated 37-package catalog of external open-source forestry, LiDAR, and urban ecology software.
+- [Unified MCP Server & Steward Agent Pack](https://openarbor.org/mcp/): Local `stdio` JSON-RPC 2.0 MCP server (`openarbor-mcp v2.2.0`) exposing 9 deterministic tools (`openarbor_consult` plus 8 specialist modules), 3 `LEO-RAP` prompts, and a 5-file drop-in Steward Agent Pack.
+
+## Field Cases, Proof & Errata
+- [Bioregional Field Case Gallery](https://openarbor.org/cases/): Five static, JS-free pre-rendered field cases across Texas and Southern Oregon with inline SVG root-zone maps, statutory citations, and reproducible `#oa1=` permalinks.
+- [Executable Proof & Falsifiability Ledger](https://openarbor.org/methods/): Live verification group counts across core math, soil provenance, MCP compliance, CLI-to-browser parity, and physical kill criteria.
+- [Public Statutory Errata & Peer Review](https://openarbor.org/corrections/): Public changelog logging 11 verified municipal ordinance corrections (last verified `2026-12-08`, `365`-day review window) and independent peer-review status (`0 / 8` independent peer-reviewed, `8 / 8` author-verified).
+
+## Standards, Documentation & Governance
+- [Documentation Hub](https://openarbor.org/docs/): Offline-capable documentation portal covering quickstart guides, `RAP-Spec v2.0`, municipal ordinance contribution rules, peer review, and layer architecture.
+- [RAP-Spec v2.0 & Heartwood Vault](https://openarbor.org/spec/): Normative Regenerative Arboriculture Protocol (`RAP-Spec v2.0`) ten-section evidentiary specification, two-register practitioner naming rules (`RAPPER` in field practice; full statutory title on legal/municipal submittals; `RCA` reserved strictly for `ASCA` Registered Consulting Arborists), and public JSON schemas.
+- [Three-Layer Epistemic Architecture](https://openarbor.org/docs/LAYERS.html): Strict separation of Layer 1 (`determination-v1.0.0`), Layer 2 (`valuation-models-v0.3.0`, 0.x models), and Layer 3 (`practice-economics-v0.2.0`, 0.x models) with explicit kill criteria.
+- [Determination & License Boundary](https://openarbor.org/boundary/): Non-CRM, zero-PII operational contract and license split (`AGPL-3.0-only` code, `CC0-1.0` schemas and datasets, `CC BY-SA 4.0` specification prose).
+- [Full GEO & Citation Reference](https://openarbor.org/llms-full.txt): Complete plain-text reference covering entity identity, all 9 MCP tools, 3 prompts, CLI subcommands, 8 municipal ordinance records, epistemic boundaries, and all 27 canonical routes.
+
+## Maintainer, Source & Related Projects
+- [George Steward Canonical Profile](https://soilgrower.com/george/): `ISA Certified Arborist TX-362025A`, Oregon State University Master of Natural Resources (MNR) candidate, Founder of Soil Grower (`https://soilgrower.com/`).
+- [Open Arbor GitHub Repository](https://github.com/Arboracle-Ecosystem/openarbor): Canonical source code, verification suites, `CC0-1.0` ordinance datasets, and issue templates for statutory corrections and peer reviews.
+- [Related Ecosystem Sites](https://soilgrower.com/): Soil Grower (`https://soilgrower.com/`), Myceliate CV (`https://myceliate.cv/`), STIM Biosciences (`https://stim.bio/`), and STIM.buzz (`https://stim.buzz/`).

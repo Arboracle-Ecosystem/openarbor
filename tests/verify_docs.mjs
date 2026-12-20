@@ -362,6 +362,10 @@ for (const section of manifest.sections) {
     );
     for (const linkTag of html.matchAll(/<link\b[^>]*>/gi)) {
       const tag = linkTag[0];
+      const isCanonicalOpenArbor =
+        /^<link\s+rel="canonical"\s+href="https:\/\/openarbor\.org\/[^"'\s<>]*"\s*\/?>$/i.test(tag) ||
+        /^<link\s+href="https:\/\/openarbor\.org\/[^"'\s<>]*"\s+rel="canonical"\s*\/?>$/i.test(tag);
+      if (isCanonicalOpenArbor) continue;
       assert.equal(
         /https?:\/\/|href\s*=\s*["']\/\//i.test(tag),
         false,

@@ -10,18 +10,121 @@
       name="description"
       content="Check municipal tree protection tiers, permit triggers, and critical root protection zones locally against verified CC0-1.0 ordinance packs."
     />
+    <link rel="canonical" href="https://openarbor.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://openarbor.org/" />
     <meta property="og:title" content="Open Arbor | City Tree Protection Rules and Root Zone Instrument" />
     <meta property="og:description" content="Check municipal tree protection tiers, permit triggers, and critical root protection zones locally against verified CC0-1.0 ordinance packs." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="./icons/social-1200x630.png" />
+    <meta property="og:image" content="https://openarbor.org/icons/social-1200x630.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Open Arbor geometric brand mark and municipal tree protection root-zone instrument" />
+    <meta property="og:site_name" content="Open Arbor" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="./icons/social-1200x630.png" />
+    <meta name="twitter:title" content="Open Arbor | City Tree Protection Rules and Root Zone Instrument" />
+    <meta name="twitter:description" content="Check municipal tree protection tiers, permit triggers, and critical root protection zones locally against verified CC0-1.0 ordinance packs." />
+    <meta name="twitter:image" content="https://openarbor.org/icons/social-1200x630.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://openarbor.org/#organization",
+            "name": "Open Arbor",
+            "url": "https://openarbor.org/",
+            "logo": "https://openarbor.org/icons/icon-512.png",
+            "founder": {
+              "@id": "https://soilgrower.com/george/#person"
+            },
+            "sameAs": [
+              "https://github.com/Arboracle-Ecosystem/openarbor",
+              "https://soilgrower.com/",
+              "https://myceliate.cv/",
+              "https://stim.bio/",
+              "https://stim.buzz/"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://soilgrower.com/george/#person",
+            "name": "George Steward",
+            "url": "https://soilgrower.com/george/",
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "credentialCategory": "certification",
+              "name": "ISA Certified Arborist TX-362025A"
+            },
+            "affiliation": {
+              "@type": "EducationalOrganization",
+              "name": "Oregon State University"
+            },
+            "worksFor": {
+              "@id": "https://soilgrower.com/#organization",
+              "@type": "Organization",
+              "name": "Soil Grower",
+              "url": "https://soilgrower.com/"
+            },
+            "sameAs": [
+              "https://soilgrower.com/george/",
+              "https://openarbor.org/",
+              "https://myceliate.cv/",
+              "https://stim.bio/",
+              "https://stim.buzz/",
+              "https://github.com/Arboracle-Ecosystem/openarbor"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://openarbor.org/#website",
+            "name": "Open Arbor",
+            "url": "https://openarbor.org/",
+            "publisher": {
+              "@id": "https://openarbor.org/#organization"
+            },
+            "creator": {
+              "@id": "https://soilgrower.com/george/#person"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://openarbor.org/#software",
+            "name": "Open Arbor",
+            "version": "2.2.0",
+            "codeRepository": "https://github.com/Arboracle-Ecosystem/openarbor",
+            "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
+            "programmingLanguage": "JavaScript",
+            "runtimePlatform": "Node.js",
+            "author": {
+              "@id": "https://soilgrower.com/george/#person"
+            },
+            "creator": {
+              "@id": "https://openarbor.org/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://openarbor.org/#webpage",
+            "url": "https://openarbor.org/",
+            "name": "Open Arbor | City Tree Protection Rules and Root Zone Instrument",
+            "description": "Check municipal tree protection tiers, permit triggers, and critical root protection zones locally against verified CC0-1.0 ordinance packs.",
+            "isPartOf": {
+              "@id": "https://openarbor.org/#website"
+            },
+            "about": {
+              "@id": "https://openarbor.org/#software"
+            },
+            "author": {
+              "@id": "https://soilgrower.com/george/#person"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="oa-codebook-page">
     <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -36,6 +139,7 @@
           <a href="#check-a-tree" class="oa-codebook-nav-link">Check a tree</a>
           <a href="#coverage" class="oa-codebook-nav-link">Coverage</a>
           <a href="#for-builders" class="oa-codebook-nav-link">For builders</a>
+          <a href="./docs/index.html" class="oa-codebook-nav-link">Docs</a>
           <a
             href="https://github.com/Arboracle-Ecosystem/openarbor"
             class="oa-codebook-nav-link oa-codebook-nav-quiet"
@@ -499,19 +603,32 @@
     </dialog>
 
     <footer class="oa-footer oa-codebook-footer">
-      <div class="oa-codebook-container oa-footer-inner">
-        <div>
-          <strong>Open Arbor (openarbor v2.2.0, rule pack v2.0.0, last verified 2026-12-08)</strong>
-          <p class="oa-footer-notice">
-            Open Arbor is a deterministic calculation aid, not a permit authority, a law firm, or a replacement for an on-site local arborist.
-          </p>
+      <div class="oa-codebook-container">
+        <div class="oa-footer-inner">
+          <div>
+            <strong>Open Arbor (openarbor v2.2.0, rule pack v2.0.0, last verified 2026-12-08)</strong>
+            <p class="oa-footer-notice">
+              Open Arbor is a deterministic calculation aid, not a permit authority, a law firm, or a replacement for an on-site local arborist.
+            </p>
+          </div>
+          <nav class="oa-footer-links" aria-label="Footer navigation">
+            <a href="./LICENSE">AGPL-3.0-only (LICENSE)</a>
+            <a href="./LICENSE-DATA">CC0-1.0 (LICENSE-DATA)</a>
+            <a href="https://github.com/Arboracle-Ecosystem/openarbor" target="_blank" rel="noopener noreferrer">Arboracle-Ecosystem/openarbor</a>
+            <a href="./boundary/index.html">Determination Boundary</a>
+            <a href="./NOTICE">Legal Notice</a>
+          </nav>
         </div>
-        <nav class="oa-footer-links" aria-label="Footer navigation">
-          <a href="./LICENSE">AGPL-3.0-only (LICENSE)</a>
-          <a href="./LICENSE-DATA">CC0-1.0 (LICENSE-DATA)</a>
-          <a href="https://github.com/Arboracle-Ecosystem/openarbor" target="_blank" rel="noopener noreferrer">Arboracle-Ecosystem/openarbor</a>
-          <a href="./boundary/index.html">Determination Boundary</a>
-          <a href="./NOTICE">Legal Notice</a>
+        <nav class="oa-footer-ecosystem" aria-label="Related ecosystem and discovery files">
+          <span class="oa-footer-ecosystem-label">Related sites:</span>
+          <a href="https://soilgrower.com/" target="_blank" rel="noopener noreferrer">Soil Grower</a>
+          <a href="https://myceliate.cv/" target="_blank" rel="noopener noreferrer">Myceliate</a>
+          <a href="https://stim.bio/" target="_blank" rel="noopener noreferrer">STIM.bio</a>
+          <a href="https://stim.buzz/" target="_blank" rel="noopener noreferrer">STIM.buzz</a>
+          <span class="oa-footer-ecosystem-label">Discovery:</span>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
+          <a href="/sitemap.xml">sitemap.xml</a>
         </nav>
       </div>
     </footer>

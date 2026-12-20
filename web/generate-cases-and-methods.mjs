@@ -88,8 +88,23 @@ import {
 import { validateOrdinanceFile } from '../scripts/validate-ordinance.mjs';
 import { loadPublishedCohortSummary } from '../scripts/check-cohort.mjs';
 
+const THREE_ARG_UNIT_FORMATTERS = new Set([
+  fmtDualInCm,
+  fmtDualFtM,
+  fmtDualAreaSqftSqm,
+  fmtDualGallons,
+  fmtDualMassFromLbs,
+]);
+
 function dualHtml(formatter, ...args) {
-  return dualUnitSpanHtml(formatter(...args, 'imperial'), formatter(...args, 'metric'));
+  const paddedArgs =
+    THREE_ARG_UNIT_FORMATTERS.has(formatter) && args.length === 1
+      ? [args[0], undefined]
+      : args;
+  return dualUnitSpanHtml(
+    formatter(...paddedArgs, 'imperial'),
+    formatter(...paddedArgs, 'metric')
+  );
 }
 
 const __filename = fileURLToPath(import.meta.url);
@@ -107,6 +122,233 @@ function escapeHtml(value) {
 
 function formatUsd(n) {
   return `$${Number(n || 0).toLocaleString('en-US')}`;
+}
+
+const SITE_ORIGIN = 'https://openarbor.org';
+const SOCIAL_IMAGE_URL = `${SITE_ORIGIN}/icons/social-1200x630.png`;
+const SOCIAL_IMAGE_ALT =
+  'Open Arbor public standard card showing municipal tree protection rules, root zone math, and local verification.';
+const SOFTWARE_VERSION = '2.2.0';
+
+function sanitizeMetaText(value) {
+  return String(value ?? '')
+    .replace(/\u2014/g, ', ')
+    .replace(/\u2013/g, ' to ')
+    .replace(/ - /g, ', ')
+    .replace(/!/g, '.')
+    .replace(/\$\{/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildFleetJsonLdGraph({
+  canonicalUrl,
+  title,
+  description,
+  pageType = 'WebPage',
+  breadcrumbs = [],
+  datePublished,
+  dateModified,
+  articleSection,
+}) {
+  const cleanTitle = sanitizeMetaText(title);
+  const cleanDescription = sanitizeMetaText(description);
+  const pageNode =
+    pageType === 'TechArticle'
+      ? {
+          '@type': 'TechArticle',
+          '@id': `${canonicalUrl}#article`,
+          url: canonicalUrl,
+          headline: cleanTitle,
+          name: cleanTitle,
+          description: cleanDescription,
+          image: SOCIAL_IMAGE_URL,
+          inLanguage: 'en-US',
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+          },
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+          author: { '@id': 'https://soilgrower.com/george/#person' },
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          about: { '@id': `${SITE_ORIGIN}/#software` },
+          ...(datePublished ? { datePublished } : {}),
+          ...(dateModified ? { dateModified } : {}),
+          ...(articleSection ? { articleSection: sanitizeMetaText(articleSection) } : {}),
+        }
+      : {
+          '@type': 'WebPage',
+          '@id': `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: cleanTitle,
+          description: cleanDescription,
+          primaryImageOfPage: SOCIAL_IMAGE_URL,
+          inLanguage: 'en-US',
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+          author: { '@id': 'https://soilgrower.com/george/#person' },
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          about: { '@id': `${SITE_ORIGIN}/#software` },
+          breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+        };
+
+  const breadcrumbNode = {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: sanitizeMetaText(crumb.name),
+      item: crumb.url,
+    })),
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_ORIGIN}/#organization`,
+        name: 'Open Arbor',
+        alternateName: ['Open Arbor Alliance', 'openarbor'],
+        url: `${SITE_ORIGIN}/`,
+        logo: `${SITE_ORIGIN}/icons/icon.svg`,
+        image: SOCIAL_IMAGE_URL,
+        description:
+          'Zero-dependency, local-first open-standards engine, static field portal, CC0-1.0 municipal tree ordinance commons, and local stdio MCP server for homeowners, practicing restoration arborists, and municipal review staff.',
+        founder: { '@id': 'https://soilgrower.com/george/#person' },
+        sameAs: [
+          `${SITE_ORIGIN}/`,
+          'https://github.com/Arboracle-Ecosystem/openarbor',
+          'https://soilgrower.com/',
+          'https://myceliate.cv/',
+          'https://stim.bio/',
+          'https://stim.buzz/',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_ORIGIN}/#website`,
+        url: `${SITE_ORIGIN}/`,
+        name: 'Open Arbor',
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        creator: { '@id': 'https://soilgrower.com/george/#person' },
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'SoftwareSourceCode',
+        '@id': `${SITE_ORIGIN}/#software`,
+        name: 'Open Arbor',
+        alternateName: 'openarbor',
+        version: SOFTWARE_VERSION,
+        codeRepository: 'https://github.com/Arboracle-Ecosystem/openarbor',
+        programmingLanguage: 'JavaScript',
+        runtimePlatform: 'Node.js >= 18 and modern web browsers',
+        license: 'https://www.gnu.org/licenses/agpl-3.0.en.html',
+        url: `${SITE_ORIGIN}/`,
+        author: { '@id': 'https://soilgrower.com/george/#person' },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      },
+      {
+        '@type': 'Person',
+        '@id': 'https://soilgrower.com/george/#person',
+        name: 'George Steward',
+        jobTitle:
+          'ISA Certified Arborist TX-362025A, Founder of Soil Grower, and Master of Natural Resources Candidate',
+        url: 'https://soilgrower.com/george/',
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'certification',
+          name: 'ISA Certified Arborist TX-362025A',
+        },
+        affiliation: [
+          {
+            '@type': 'EducationalOrganization',
+            name: 'Oregon State University',
+          },
+          {
+            '@id': `${SITE_ORIGIN}/#organization`,
+          },
+        ],
+        worksFor: {
+          '@type': 'Organization',
+          '@id': 'https://soilgrower.com/#organization',
+          name: 'Soil Grower',
+          url: 'https://soilgrower.com/',
+        },
+        knowsAbout: [
+          'arboriculture and root zone biomechanics',
+          'municipal tree protection ordinances',
+          'soil physics and vadose hydrology',
+          'ecological restoration and forest stewardship',
+        ],
+        sameAs: [
+          'https://soilgrower.com/george/',
+          `${SITE_ORIGIN}/`,
+          'https://myceliate.cv/',
+          'https://stim.bio/',
+          'https://stim.buzz/',
+          'https://github.com/Arboracle-Ecosystem/openarbor',
+        ],
+      },
+      pageNode,
+      breadcrumbNode,
+    ],
+  };
+}
+
+function renderSeoHeadTags({
+  canonicalUrl,
+  ogType = 'website',
+  title,
+  description,
+  pageType = 'WebPage',
+  breadcrumbs = [],
+  datePublished,
+  dateModified,
+  articleSection,
+}) {
+  const cleanTitle = sanitizeMetaText(title);
+  const cleanDescription = sanitizeMetaText(description);
+  const jsonLdString = JSON.stringify(
+    buildFleetJsonLdGraph({
+      canonicalUrl,
+      title: cleanTitle,
+      description: cleanDescription,
+      pageType,
+      breadcrumbs,
+      datePublished,
+      dateModified,
+      articleSection,
+    }),
+    null,
+    2
+  ).replace(/</g, '\\u003c');
+
+  return `  <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+  <meta property="og:type" content="${escapeHtml(ogType)}" />
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+  <meta property="og:title" content="${escapeHtml(cleanTitle)}" />
+  <meta property="og:description" content="${escapeHtml(cleanDescription)}" />
+  <meta property="og:image" content="${SOCIAL_IMAGE_URL}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escapeHtml(SOCIAL_IMAGE_ALT)}" />
+  <meta property="og:site_name" content="Open Arbor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(cleanTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(cleanDescription)}" />
+  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}" />
+  <script type="application/ld+json">
+${jsonLdString}
+  </script>`;
+}
+
+function renderEcosystemFooterLine(relRoot) {
+  return `      <p>
+        Related ecosystem: <a href="https://soilgrower.com/">Soil Grower</a> &middot; <a href="https://myceliate.cv/">Myceliate</a> &middot; <a href="https://stim.bio/">STIM.bio</a> &middot; <a href="https://stim.buzz/">STIM.buzz</a> &middot; <a href="${relRoot}/llms.txt">llms.txt</a>
+      </p>`;
 }
 
 /**
@@ -562,6 +804,22 @@ function renderCasesIndexHtml(evaluatedCases) {
     })
     .join('\n\n');
 
+  const casesCanonical = `${SITE_ORIGIN}/cases/`;
+  const casesTitle = 'Verified Bioregional Field Cases (5 Static Determinations) | Open Arbor v2.2';
+  const casesDescription =
+    'Five pre-rendered, crawlable arboricultural evidentiary case determinations across Central Texas (Austin, Georgetown, Liberty Hill) and Rogue Valley, Oregon (Ashland, Medford). 100% readable with JavaScript disabled.';
+  const casesSeoHead = renderSeoHeadTags({
+    canonicalUrl: casesCanonical,
+    ogType: 'website',
+    title: casesTitle,
+    description: casesDescription,
+    pageType: 'WebPage',
+    breadcrumbs: [
+      { name: 'Open Arbor', url: `${SITE_ORIGIN}/` },
+      { name: 'Case Studies', url: casesCanonical },
+    ],
+  });
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -575,11 +833,12 @@ function renderCasesIndexHtml(evaluatedCases) {
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
     } catch (e) {}
   </script>
-  <title>Verified Bioregional Field Cases (5 Static Determinations) | Open Arbor v2.2</title>
+  <title>${escapeHtml(casesTitle)}</title>
   <meta
     name="description"
-    content="Five pre-rendered, crawlable arboricultural evidentiary case determinations across Central Texas (Austin, Georgetown, Liberty Hill) and Rogue Valley, Oregon (Ashland, Medford). 100% readable with JavaScript disabled."
+    content="${escapeHtml(casesDescription)}"
   />
+${casesSeoHead}
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
@@ -669,6 +928,7 @@ ${cardsHtml}
       <p>
         Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
       </p>
+${renderEcosystemFooterLine('..')}
     </div>
   </footer>
 
@@ -781,6 +1041,27 @@ function renderSingleCaseHtml({ caseObj, evalResult, permalinkHash, stickySummar
       .replace(/(<svg[^>]*>)/, `$1<title>${svgLabel}</title>`);
   })();
 
+  const caseCanonical = `${SITE_ORIGIN}/cases/${caseObj.slug}/`;
+  const caseTitle = sanitizeMetaText(`${caseObj.label} | Verified Bioregional Field Case | Open Arbor v2.2`);
+  const caseDescription = sanitizeMetaText(
+    `Static pre-rendered arboricultural determination for ${sb.tree_tag} (${sb.species_scientific}) in ${provenance.municipality_name}: ${stickySummary.one_line_text}.`
+  );
+  const caseSeoHead = renderSeoHeadTags({
+    canonicalUrl: caseCanonical,
+    ogType: 'article',
+    title: caseTitle,
+    description: caseDescription,
+    pageType: 'TechArticle',
+    datePublished: sb.assessment_date || undefined,
+    dateModified: sb.assessment_date || undefined,
+    articleSection: 'Verified Bioregional Field Cases',
+    breadcrumbs: [
+      { name: 'Open Arbor', url: `${SITE_ORIGIN}/` },
+      { name: 'Case Studies', url: `${SITE_ORIGIN}/cases/` },
+      { name: caseObj.label, url: caseCanonical },
+    ],
+  });
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -794,11 +1075,12 @@ function renderSingleCaseHtml({ caseObj, evalResult, permalinkHash, stickySummar
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
     } catch (e) {}
   </script>
-  <title>${escapeHtml(caseObj.label)} | Verified Bioregional Field Case | Open Arbor v2.2</title>
+  <title>${escapeHtml(caseTitle)}</title>
   <meta
     name="description"
-    content="Static pre-rendered arboricultural determination for ${escapeHtml(sb.tree_tag)} (${escapeHtml(sb.species_scientific)}) in ${escapeHtml(provenance.municipality_name)}: ${escapeHtml(stickySummary.one_line_text)}."
+    content="${escapeHtml(caseDescription)}"
   />
+${caseSeoHead}
   <link rel="manifest" href="../../manifest.webmanifest" />
   <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
@@ -1329,6 +1611,7 @@ ${companionRowsHtml}
       <p>
         Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
       </p>
+${renderEcosystemFooterLine('../..')}
     </div>
   </footer>
 
@@ -1688,6 +1971,22 @@ ${renderGroupRows(soilGroups)}
       ? boundaryMunicipalities.map((p) => p.municipality_name).join(' and ')
       : 'partial-record municipalities';
 
+  const methodsCanonical = `${SITE_ORIGIN}/methods/`;
+  const methodsTitle = `Executable Proof & Falsifiability Ledger (${totalVerificationGroups} Executable Groups) | Open Arbor v2.2`;
+  const methodsDescription = `Open Arbor v2.2 Executable Proof and Falsifiability Ledger: ${totalVerificationGroups} executable verification groups across ${runnerCount} deterministic test runners plus ${totalOrdinanceRecords} schema-validated municipal ordinance records (${totalParityAssertions}/${totalParityAssertions} CLI-to-browser parity metrics).`;
+  const methodsSeoHead = renderSeoHeadTags({
+    canonicalUrl: methodsCanonical,
+    ogType: 'article',
+    title: methodsTitle,
+    description: methodsDescription,
+    pageType: 'TechArticle',
+    articleSection: 'Verification Methodology',
+    breadcrumbs: [
+      { name: 'Open Arbor', url: `${SITE_ORIGIN}/` },
+      { name: 'Executable Proof and Falsifiability', url: methodsCanonical },
+    ],
+  });
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -1701,11 +2000,12 @@ ${renderGroupRows(soilGroups)}
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
     } catch (e) {}
   </script>
-  <title>Executable Proof &amp; Falsifiability Ledger (${totalVerificationGroups} Executable Groups) | Open Arbor v2.2</title>
+  <title>${escapeHtml(methodsTitle)}</title>
   <meta
     name="description"
-    content="Open Arbor v2.2 Executable Proof & Falsifiability Ledger: ${totalVerificationGroups} executable verification groups across ${runnerCount} deterministic test runners plus ${totalOrdinanceRecords} schema-validated municipal ordinance records (${totalParityAssertions}/${totalParityAssertions} CLI-to-browser parity metrics)."
+    content="${escapeHtml(methodsDescription)}"
   />
+${methodsSeoHead}
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
@@ -2093,6 +2393,7 @@ ${boundaryRowsHtml}
       <p>
         Engine &amp; web: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
       </p>
+${renderEcosystemFooterLine('..')}
     </div>
   </footer>
 
@@ -2179,6 +2480,22 @@ function renderCorrectionsHtml(rootDir, allMunicipalities) {
     })
     .join('\n');
 
+  const correctionsCanonical = `${SITE_ORIGIN}/corrections/`;
+  const correctionsTitle = `Public Statutory Errata & Peer Review Log (${errataRows.length} Logged Edits) | Open Arbor v2.2`;
+  const correctionsDescription =
+    'Open Arbor chronological statutory errata log and per-city independent arborist peer review standing across Central Texas and Southern Oregon.';
+  const correctionsSeoHead = renderSeoHeadTags({
+    canonicalUrl: correctionsCanonical,
+    ogType: 'website',
+    title: correctionsTitle,
+    description: correctionsDescription,
+    pageType: 'WebPage',
+    breadcrumbs: [
+      { name: 'Open Arbor', url: `${SITE_ORIGIN}/` },
+      { name: 'Public Errata and Peer Review', url: correctionsCanonical },
+    ],
+  });
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -2192,11 +2509,12 @@ function renderCorrectionsHtml(rootDir, allMunicipalities) {
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
     } catch (e) {}
   </script>
-  <title>Public Statutory Errata &amp; Peer Review Log (${errataRows.length} Logged Edits) | Open Arbor v2.2</title>
+  <title>${escapeHtml(correctionsTitle)}</title>
   <meta
     name="description"
-    content="Open Arbor chronological statutory errata log and per-city independent arborist peer review standing across Central Texas and Southern Oregon."
+    content="${escapeHtml(correctionsDescription)}"
   />
+${correctionsSeoHead}
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
@@ -2335,6 +2653,7 @@ ${errataTableRowsHtml}
       <p>
         Code: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Datasets &amp; Errata: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; <a href="../docs/index.html">Documentation</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
       </p>
+${renderEcosystemFooterLine('..')}
     </div>
   </footer>
 

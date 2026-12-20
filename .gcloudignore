@@ -6,6 +6,7 @@ deploy/fixtures/
 marketing/
 directives/
 work/
+formal/
 .agents/
 DIRECTIVE_*.md
 DISPATCH_*.md

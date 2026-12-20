@@ -138,12 +138,27 @@ async function lookupCachedOrFallback(cache, request, url) {
   return null;
 }
 
+const NETWORK_ONLY_PATHS = new Set([
+  '/robots.txt',
+  '/llms.txt',
+  '/llms-full.txt',
+  '/sitemap.xml',
+  '/404.html',
+]);
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  const scopePath = self.registration && self.registration.scope
+    ? new URL(self.registration.scope).pathname
+    : '/';
+  const relPath = url.pathname.startsWith(scopePath)
+    ? `/${url.pathname.slice(scopePath.length)}`
+    : url.pathname;
+  if (NETWORK_ONLY_PATHS.has(relPath)) return;
 
   event.respondWith(
     (async () => {

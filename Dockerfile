@@ -24,6 +24,7 @@ FROM nginx:1.27-alpine
 
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+RUN nginx -t
 
 COPY --from=builder /app/out/ /usr/share/nginx/html/
 RUN chmod -R 755 /usr/share/nginx/html

@@ -9,6 +9,7 @@ deploy/fixtures
 .DS_Store
 .agents
 work
+formal/
 DIRECTIVE_*.md
 DISPATCH_*.md
 HERMES_*.md

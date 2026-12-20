@@ -1,0 +1,124 @@
+# Open Arbor: Complete Entity, Standards, Ordinance Commons, MCP, and Citation Reference
+
+## 1. Entity Identity & Disambiguation
+- Canonical Site: Open Arbor (https://openarbor.org/)
+- Package & Version: `openarbor@2.2.0` (`RAP-Spec v2.0`, `openarbor-mcp v2.2.0`, rule pack `v2.0.0`)
+- Canonical Source Repository: https://github.com/Arboracle-Ecosystem/openarbor
+- Maintainer: George Steward (https://soilgrower.com/george/#person)
+* Credentials: ISA Certified Arborist (`TX-362025A`), Oregon State University Master of Natural Resources (MNR) candidate, Founder of Soil Grower (`https://soilgrower.com/`).
+* Associated Ecosystem Properties: Soil Grower (`https://soilgrower.com/`), Myceliate CV (`https://myceliate.cv/`), STIM Biosciences (`https://stim.bio/`), and STIM.buzz (`https://stim.buzz/`).
+- Trademark & Naming Hygiene: Public prose uses the spaced two-word mark **Open Arbor**. Unspaced `openarbor` is reserved for npm package names, CLI commands (`openarbor-rap`, `openarbor-mcp`, `openarbor-rca`), MCP server identifiers, and repository paths.
+- Runtime Posture: Zero runtime npm dependencies, Node.js `>= 18`, 100% client-side offline-capable Progressive Web App (PWA) with zero external API keys, zero tracking cookies, and zero external CDN calls.
+
+## 2. Protocol, Practitioner Designation, and Strict `RCA` Boundary
+- Protocol Name: Regenerative Arboriculture Protocol (`RAP`, `RAP-Spec v2.0`, tagline `"That's a RAP"`).
+- Two-Register Citation Rule:
+* Register A (Municipal, Legal, Statutory, and CV Submittals): Lead with **Regenerative Arboriculture Protocol Practitioner in Ecological Restoration (`RAP-Spec v2.0`)** (or **Certified RAP Practitioner** on character-limited municipal forms) paired with statutory credentials in `legacy_statutory_equivalencies` (`ISA_Certified_Arborist`, `ISA_Board_Certified_Master_Arborist`, `ASCA_Registered_Consulting_Arborist`, `SAF_Certified_Urban_And_Community_Forester`, `SAF_Certified_Forester`, `SER_Certified_Ecological_Restoration_Practitioner`, or accredited degree). Never abbreviate an Open Arbor practitioner as `RCA`.
+* Register B (Field Practice, Open Badges, Peer Guild, and Stewardship Culture): Use **`RAPPER`**, **`RAP`**, and **`"That's a RAP"`** across 1EdTech Open Badges 3.0 credentials, CLI/MCP workflows, and field handoffs.
+- Strict `RCA` Reservation: Inside Open Arbor, `RCA` denotes **only** `ASCA` Registered Consulting Arborist (`ASCA_Registered_Consulting_Arborist`). Thin backward-compatibility shims (`src/core/rcaEngine.js`, `src/core/leoRcaEngine.js`, `bin/openarbor-rca.mjs`, legacy `rca_biomechanics` / `rca_lint` / `leo_rca_verify` MCP aliases, and the `#oa1=` `.rca` envelope key) exist solely to avoid breaking legacy integrations.
+- Cryptographic Attestation & Revocation: Offline Ed25519 signing and verification anchored to `did:web:openarbor.org` via `https://openarbor.org/.well-known/did.json` and `https://openarbor.org/credentials/revocation-list.json`.
+
+## 3. Three-Layer Epistemic Separation (`docs/LAYERS.md`)
+Open Arbor separates deterministic statutory rules from uncalibrated valuation and economic models so users never confuse a 0.x model with city law:
+1. **Layer 1: Determination (`determination-v1.0.0`):**
+* Deterministic calculations grounded in `ANSI A300` Part 5, `AS 4970-2009`, `BS 5837:2012`, seasonal *Ceratocystis fagacearum* (Oak Wilt) pruning restrictions, codified municipal tree ordinances, and Mattheck hollow-cylinder biomechanics (`t/R >= 0.30`).
+* Instrument Honesty Rule: Measured `t/R` requires `resistograph` or `sonic_tomography`. Visual impressions or mallet acoustic sounding (`visual_only_unmeasured`) force `measured_t_over_r: null` and cannot be reported as verified shell-wall ratios.
+* Always leads every brief and surfaces missing municipal subsections as explicit `UNVERIFIED` gaps.
+2. **Layer 2: Valuation Models (`valuation-models-v0.3.0`, 0.x models):**
+* `CTLA` 10th Edition Trunk Formula depreciated appraisals (`ctla_10th_ed_depreciated_usd`), 200-year living holobiont biological equity hypothesis (`holobiont_200yr_biological_equity_usd`), Nowak/Cairns/Xiao/McPherson ecosystem services, John White `FCIN12` veteran tree age bands, and NRCS vadose soil sponge capacity.
+* Treated as falsifiable hypotheses subordinate to Layer 1 with explicit retirement and re-parameterization kill criteria in `https://openarbor.org/docs/LAYERS.html`.
+* Soil Provenance Honesty Rule: Soil function inputs require measurement dates and source provenance; bulk density above `1.65 g/cm3` flags theoretical sponge capacity unless field infiltration or penetrometer data confirm permeability.
+3. **Layer 3: Practice Economics (`practice-economics-v0.2.0`, 0.x models):**
+* 3-stage phased stewardship triage and 5-year margin comparisons estimating removal bids against root-collar remediation and multi-year stewardship retention.
+* Governed by empirical cohort kill criteria. Current published field cohort count is `N=0/10` (`UNCALIBRATED`).
+
+## 4. Verified Municipal Tree Ordinance Commons (`CC0-1.0`)
+- Datasets: `https://openarbor.org/data/ordinances/central_texas_ordinances.json` and `https://openarbor.org/data/ordinances/rogue_valley_oregon_ordinances.json`, validated against `https://openarbor.org/schemas/municipal-ordinance.schema.json`.
+- Audit & Expiry Metadata: All 8 municipal records carry `last_verified: 2026-12-08` and `review_window_days: 365`. Current peer-review standing is `0 / 8` independent peer-reviewed (`8 / 8` author-verified against primary municipal code texts), with 11 logged statutory errata edits published at `https://openarbor.org/corrections/`.
+- **6 `Full_Rule_Record` Jurisdictions:**
+1. `tx-austin` (Austin, TX): Austin Land Development Code Title 25, Ch. 25-8, Subch. B; Environmental Criteria Manual Sec. 3.5.
+2. `tx-georgetown` (Georgetown, TX): Georgetown Unified Development Code Sec. 8.01.040, Sec. 8.02.030, Sec. 8.02.050, Sec. 3.24.
+3. `tx-liberty-hill` (Liberty Hill, TX): Liberty Hill Unified Development Code Sec. 6.07.01.
+4. `tx-cedar-park` (Cedar Park, TX): Cedar Park Code of Ordinances Sec. 12.12.022, Sec. 12.23.001, Sec. 14.07.011.
+5. `tx-round-rock` (Round Rock, TX): Round Rock Code of Ordinances Ch. 8 Art. III Secs. 8-15 to 8-28.
+6. `or-ashland` (Ashland, OR): Ashland Land Use Ordinance AMC Ch. 18.4.5, Ch. 18.5.7, Sec. 18.6.1.030.
+- **2 `Threshold_And_Fee_Record` Jurisdictions (Explicitly Partial):**
+7. `or-medford` (Medford, OR): Medford Municipal Code Secs. 6.700 to 6.750 and MLDC Sec. 10.780 (`2 in` public/street tree threshold, `heritage_threshold_inches: null`). Explicitly flags `permit_triggers_by_work_type: UNVERIFIED` and `plan_rules: UNVERIFIED`.
+8. `or-grants-pass` (Grants Pass, OR): Grants Pass Development Code Art. 11 and Art. 23 Secs. 23.070 to 23.078 (`2 in` street tree threshold, `heritage_threshold_inches: null`). Explicitly flags `permit_triggers_by_work_type: UNVERIFIED` and `plan_rules: UNVERIFIED`.
+- **Generic Standard Mode:** Available outside the 8 covered jurisdictions using `ANSI A300` Part 5 and `AS 4970-2009` root-zone formulas without fabricating local city permit triggers.
+
+## 5. Unified Local MCP Server (`openarbor-mcp` v2.2.0) & Steward Agent Pack
+- Transport & Runtime: Local `stdio` JSON-RPC 2.0 server (`npx -y --package=github:Arboracle-Ecosystem/openarbor openarbor-mcp` or `node bin/openarbor-mcp.mjs`), zero API keys, bounded input guards (`500` trees max, `128`-char IDs, `100 KB` narrative limit), prototype pollution immunity.
+- **9 Exposed MCP Tools:**
+1. `openarbor_consult`: Unified plain-language intake orchestrating root zones, city permits, Mattheck `t/R`, AirSpade soil remediation, phased triage, provenance gaps, and audience guidance.
+2. `calculate_root_zone`: `CRZ`, `TPZ` (`US_1_1`, `US_1_1.5`, `US_1_18`, `Australian_AS4970`, `UK_BS5837`, `Custom`), `AS 4970` `SRZ`, and multi-stem DBH aggregation.
+3. `evaluate_ordinance`: Batch site inventory evaluation (up to 500 trees), permit disposition, seasonal Oak Wilt check, and replacement/cash-in-lieu mitigation.
+4. `calculate_ecosystem_benefits`: Nowak carbon storage/sequestration, Xiao rainfall interception, McPherson energy cooling, CTLA structural reference, and John White `FCIN12` veteran tree age estimation.
+5. `rap_biomechanics`: `RAP-Spec v2.0` Mattheck `t/R` safety factor, CODIT wall response, and 150 psi AirSpade radial trench prescriptions (legacy alias: `rca_biomechanics`).
+6. `rap_lint`: Evidentiary linter rejecting un-evidenced removals when `t/R >= 0.30` and rhizosphere remediation is viable (legacy alias: `rca_lint`).
+7. `lookup_ordinance`: Verified municipal ordinance lookup across Texas and Southern Oregon datasets.
+8. `validate_soil_function`: Chronological `soil_function` provenance validator and NRCS vadose stormwater sponge calculator.
+9. `leo_rap_verify`: 6-slot `LEO-RAP` Profile 01 compiler, narrative oracle verifier, and 3-fixture sabotage self-audit (legacy alias: `leo_rca_verify`).
+- **3 Built-In MCP Prompts:**
+1. `homeowner-tree-guide`
+2. `rap-practitioner-brief`
+3. `municipal-plan-review`
+- **Portable Steward Agent Pack (5 files):** Hosted at `https://openarbor.org/agents/openarbor-steward/` (`SKILL.md`, `AGENTS.md`, `claude-agent.md`, `hermes-steward.yaml`, `README.md`).
+
+## 6. CLI Commands & Subpath ESM Exports
+- **CLI Binaries:**
+* `openarbor-rap` (`bin/openarbor-rap.mjs`): subcommands `compile`, `counter-notice`, `economics`, `attest`, `observe`, `sign-badge`, `verify-badge`, `pubkey-multibase`.
+* `openarbor-mcp` (`bin/openarbor-mcp.mjs`): launches the `stdio` JSON-RPC 2.0 MCP server.
+* `openarbor-rca` (`bin/openarbor-rca.mjs`): backward-compatibility shim forwarding to `openarbor-rap`.
+- **Node.js ESM Subpath Exports (`package.json`):**
+* `./root-zone`, `./ordinance-engine`, `./ecosystem-benefits`, `./soil-function`, `./rap-engine`, `./leo-rap`, `./ordinance-provenance`, `./badge-signature`, `./field-observation-log`, `./mcp`, plus legacy shims `./rca-engine` and `./leo-rca`.
+
+## 7. Open Licensing, Zero-PII & Operational Boundaries
+- **Three-Part Open License Split:**
+* Engine, CLI, web portal, and MCP server (`src/`, `bin/`, `web/`, `server/`): `AGPL-3.0-only` (`https://openarbor.org/LICENSE`).
+* JSON Schemas and municipal ordinance/catalog datasets (`schemas/`, `data/`): `CC0-1.0` public domain (`https://openarbor.org/LICENSE-DATA`).
+* Specification and documentation prose (`docs/`): `CC BY-SA 4.0`.
+- **Zero-PII & Non-CRM Rule:** Open Arbor is not a client-record CRM, permit authority, law firm, or substitute for an on-site qualified arborist. Field observation cohort pipelines strip all `FORBIDDEN_PII_KEYS` (names, street addresses, emails, phone numbers, parcel APNs) and coarsen GPS Open Location Codes (Plus Codes) to `XXXXXX00+` (`~1.1 km` watershed cells) prior to persistence.
+
+## 8. Canonical Routes & Archive Inventory (27 Routes)
+- Portal Routes (7):
+* https://openarbor.org/ (City Tree Rules & Root Zone Check front door)
+* https://openarbor.org/demo/ (Field Studio Workbench)
+* https://openarbor.org/ordinances/ (Municipal Tree Ordinance Commons)
+* https://openarbor.org/tools/ (41-Tool Forestry & LiDAR Workbench)
+* https://openarbor.org/mcp/ (Unified Local MCP Server & Steward Agent Pack)
+* https://openarbor.org/spec/ (RAP-Spec v2.0 & Heartwood Vault)
+* https://openarbor.org/boundary/ (Determination & License Boundary)
+- Static Field Cases, Proof & Errata Routes (8):
+* https://openarbor.org/cases/ (Bioregional Field Case Gallery)
+* https://openarbor.org/cases/austin-heritage-live-oak/ (Austin Heritage Live Oak Case)
+* https://openarbor.org/cases/georgetown-multistem-pecan/ (Georgetown Multi-Stem Pecan Case)
+* https://openarbor.org/cases/liberty-hill-post-oak/ (Liberty Hill Post Oak Case)
+* https://openarbor.org/cases/ashland-oregon-white-oak/ (Ashland Oregon White Oak Case)
+* https://openarbor.org/cases/medford-ponderosa-pine/ (Medford Ponderosa Pine Case)
+* https://openarbor.org/methods/ (Executable Proof & Falsifiability Ledger)
+* https://openarbor.org/corrections/ (Public Statutory Errata & Peer Review Log)
+- Documentation Routes (12):
+* https://openarbor.org/docs/ (Documentation Index)
+* https://openarbor.org/docs/START_WHAT_OPEN_ARBOR_IS.html (What Open Arbor Is)
+* https://openarbor.org/docs/START_QUICKSTART.html (Quickstart)
+* https://openarbor.org/docs/13_RAP_PRACTICE_SPECIFICATION_v1.html (RAP-Spec v2.0 Walkthrough)
+* https://openarbor.org/docs/16_RAP_AND_RAPPER_ARCHITECTURE.html (RAP and RAPPER Architecture)
+* https://openarbor.org/docs/CONTRIBUTING_ORDINANCES.html (Adding Your City's Code)
+* https://openarbor.org/docs/PEER_REVIEW_PROTOCOL.html (Peer Review Protocol)
+* https://openarbor.org/docs/TOOLS_DIRECTORY.html (Tools Directory)
+* https://openarbor.org/docs/DOCUMENTATION_ARCHITECTURE.html (Documentation Architecture)
+* https://openarbor.org/docs/LAYERS.html (Three-Layer Epistemic Architecture)
+* https://openarbor.org/docs/METHODS_TECHNICAL_NOTE.html (Methods Technical Note)
+* https://openarbor.org/docs/13_RCA_PRACTICE_SPECIFICATION_v1.html (Legacy RCA Practice Specification Redirect Stub)
+
+## 9. Official External Links & Cross-Domain Profiles
+- Canonical GitHub Repository: https://github.com/Arboracle-Ecosystem/openarbor
+- George Steward Canonical Profile: https://soilgrower.com/george/
+- Soil Grower Practice: https://soilgrower.com/
+- Myceliate CV: https://myceliate.cv/
+- STIM Biosciences: https://stim.bio/
+- STIM.buzz Apiary Field Station: https://stim.buzz/
+- Issuer DID Document: https://openarbor.org/.well-known/did.json
+- Credential Revocation List: https://openarbor.org/credentials/revocation-list.json
+- Sitemap: https://openarbor.org/sitemap.xml

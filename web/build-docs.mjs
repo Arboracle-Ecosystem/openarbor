@@ -16,6 +16,229 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DEFAULT_ROOT_DIR = path.resolve(__dirname, '..');
 
+const SITE_ORIGIN = 'https://openarbor.org';
+const SOCIAL_IMAGE_URL = `${SITE_ORIGIN}/icons/social-1200x630.png`;
+const SOCIAL_IMAGE_ALT =
+  'Open Arbor public standard card showing municipal tree protection rules, root zone math, and local verification.';
+
+function sanitizeMetaText(value) {
+  return String(value ?? '')
+    .replace(/\u2014/g, ', ')
+    .replace(/\u2013/g, ' to ')
+    .replace(/ - /g, ', ')
+    .replace(/!/g, '.')
+    .replace(/\$\{/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildDocsJsonLdGraph({
+  canonicalUrl,
+  title,
+  description,
+  version,
+  isIndex,
+  pageTitle,
+  sectionTitle,
+}) {
+  const cleanTitle = sanitizeMetaText(title);
+  const cleanDescription = sanitizeMetaText(description);
+  const breadcrumbs = isIndex
+    ? [
+        { name: 'Open Arbor', url: `${SITE_ORIGIN}/` },
+        { name: 'Documentation', url: `${SITE_ORIGIN}/docs/` },
+      ]
+    : [
+        { name: 'Open Arbor', url: `${SITE_ORIGIN}/` },
+        { name: 'Documentation', url: `${SITE_ORIGIN}/docs/` },
+        { name: sanitizeMetaText(pageTitle), url: canonicalUrl },
+      ];
+
+  const pageNode = isIndex
+    ? {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: cleanTitle,
+        description: cleanDescription,
+        primaryImageOfPage: SOCIAL_IMAGE_URL,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        author: { '@id': 'https://soilgrower.com/george/#person' },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        about: { '@id': `${SITE_ORIGIN}/#software` },
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+      }
+    : {
+        '@type': 'TechArticle',
+        '@id': `${canonicalUrl}#article`,
+        url: canonicalUrl,
+        headline: cleanTitle,
+        name: cleanTitle,
+        description: cleanDescription,
+        image: SOCIAL_IMAGE_URL,
+        inLanguage: 'en-US',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+        },
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        author: { '@id': 'https://soilgrower.com/george/#person' },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        about: { '@id': `${SITE_ORIGIN}/#software` },
+        ...(sectionTitle ? { articleSection: sanitizeMetaText(sectionTitle) } : {}),
+      };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_ORIGIN}/#organization`,
+        name: 'Open Arbor',
+        alternateName: ['Open Arbor Alliance', 'openarbor'],
+        url: `${SITE_ORIGIN}/`,
+        logo: `${SITE_ORIGIN}/icons/icon.svg`,
+        image: SOCIAL_IMAGE_URL,
+        description:
+          'Zero-dependency, local-first open-standards engine, static field portal, CC0-1.0 municipal tree ordinance commons, and local stdio MCP server for homeowners, practicing restoration arborists, and municipal review staff.',
+        founder: { '@id': 'https://soilgrower.com/george/#person' },
+        sameAs: [
+          `${SITE_ORIGIN}/`,
+          'https://github.com/Arboracle-Ecosystem/openarbor',
+          'https://soilgrower.com/',
+          'https://myceliate.cv/',
+          'https://stim.bio/',
+          'https://stim.buzz/',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_ORIGIN}/#website`,
+        url: `${SITE_ORIGIN}/`,
+        name: 'Open Arbor',
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        creator: { '@id': 'https://soilgrower.com/george/#person' },
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'SoftwareSourceCode',
+        '@id': `${SITE_ORIGIN}/#software`,
+        name: 'Open Arbor',
+        alternateName: 'openarbor',
+        version: String(version || '2.2.0'),
+        codeRepository: 'https://github.com/Arboracle-Ecosystem/openarbor',
+        programmingLanguage: 'JavaScript',
+        runtimePlatform: 'Node.js >= 18 and modern web browsers',
+        license: 'https://www.gnu.org/licenses/agpl-3.0.en.html',
+        url: `${SITE_ORIGIN}/`,
+        author: { '@id': 'https://soilgrower.com/george/#person' },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      },
+      {
+        '@type': 'Person',
+        '@id': 'https://soilgrower.com/george/#person',
+        name: 'George Steward',
+        jobTitle:
+          'ISA Certified Arborist TX-362025A, Founder of Soil Grower, and Master of Natural Resources Candidate',
+        url: 'https://soilgrower.com/george/',
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'certification',
+          name: 'ISA Certified Arborist TX-362025A',
+        },
+        affiliation: [
+          {
+            '@type': 'EducationalOrganization',
+            name: 'Oregon State University',
+          },
+          {
+            '@id': `${SITE_ORIGIN}/#organization`,
+          },
+        ],
+        worksFor: {
+          '@type': 'Organization',
+          '@id': 'https://soilgrower.com/#organization',
+          name: 'Soil Grower',
+          url: 'https://soilgrower.com/',
+        },
+        knowsAbout: [
+          'arboriculture and root zone biomechanics',
+          'municipal tree protection ordinances',
+          'soil physics and vadose hydrology',
+          'ecological restoration and forest stewardship',
+        ],
+        sameAs: [
+          'https://soilgrower.com/george/',
+          `${SITE_ORIGIN}/`,
+          'https://myceliate.cv/',
+          'https://stim.bio/',
+          'https://stim.buzz/',
+          'https://github.com/Arboracle-Ecosystem/openarbor',
+        ],
+      },
+      pageNode,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: breadcrumbs.map((crumb, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: crumb.name,
+          item: crumb.url,
+        })),
+      },
+    ],
+  };
+}
+
+function renderDocsSeoHead({
+  canonicalUrl,
+  ogType,
+  title,
+  description,
+  version,
+  isIndex,
+  pageTitle,
+  sectionTitle,
+}) {
+  const cleanTitle = sanitizeMetaText(title);
+  const cleanDescription = sanitizeMetaText(description);
+  const jsonLdString = JSON.stringify(
+    buildDocsJsonLdGraph({
+      canonicalUrl,
+      title: cleanTitle,
+      description: cleanDescription,
+      version,
+      isIndex,
+      pageTitle,
+      sectionTitle,
+    }),
+    null,
+    2
+  ).replace(/</g, '\\u003c');
+
+  return `    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+    <meta property="og:type" content="${escapeHtml(ogType)}" />
+    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+    <meta property="og:title" content="${escapeHtml(cleanTitle)}" />
+    <meta property="og:description" content="${escapeHtml(cleanDescription)}" />
+    <meta property="og:image" content="${SOCIAL_IMAGE_URL}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(SOCIAL_IMAGE_ALT)}" />
+    <meta property="og:site_name" content="Open Arbor" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(cleanTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(cleanDescription)}" />
+    <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}" />
+    <script type="application/ld+json">
+${jsonLdString}
+    </script>`;
+}
+
 const SECTION_DESCRIPTIONS = {
   Start:
     'Scope, primary citations, boundaries, and a five-minute local walkthrough from clone to compiled assessment.',
@@ -1084,11 +1307,34 @@ html,
 body {
   margin: 0;
   padding: 0;
+  max-inline-size: 100%;
+  overflow-x: clip;
   background-color: var(--bg-deep);
   color: var(--text-main);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-bright);
+  color: var(--btn-primary-text);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 12px;
 }
 
 a {
@@ -1098,6 +1344,7 @@ a {
 
 a:focus-visible,
 button:focus-visible,
+main:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--accent-bright);
   outline-offset: 2px;
@@ -1117,7 +1364,7 @@ button:focus-visible,
   margin: 0 auto;
   padding: 0 16px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -1127,6 +1374,7 @@ button:focus-visible,
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
   text-decoration: none;
   color: var(--text-main);
   font-weight: 700;
@@ -1142,13 +1390,13 @@ button:focus-visible,
   border-radius: var(--radius-sm);
   background: var(--border-main);
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   font-weight: 800;
   letter-spacing: 0.03em;
 }
 
 .oa-brand-text small {
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--accent-bright);
   font-weight: 700;
 }
@@ -1158,6 +1406,7 @@ button:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
+  min-width: 0;
 }
 
 .oa-nav-link {
@@ -1165,9 +1414,11 @@ button:focus-visible,
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
   border: 1px solid transparent;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
 }
 
 .oa-nav-link:hover {
@@ -1186,6 +1437,7 @@ button:focus-visible,
 .oa-theme-control {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 8px;
 }
 
@@ -1195,9 +1447,11 @@ button:focus-visible,
   color: var(--text-main);
   padding: 6px 10px;
   border-radius: var(--radius-sm);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
 }
 
 .doc-theme-btn:hover {
@@ -1217,6 +1471,8 @@ button:focus-visible,
 .doc-sidebar {
   position: sticky;
   top: 72px;
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -1255,15 +1511,15 @@ button:focus-visible,
   background: var(--highlight-bg);
   border: 1px solid var(--border-subtle);
   color: var(--accent-bright);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
 .doc-sidebar-section {
   margin: 16px 0 6px;
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--text-muted);
 }
 
@@ -1285,6 +1541,8 @@ button:focus-visible,
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 500;
+  overflow-wrap: break-word;
+  transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
 }
 
 .doc-sidebar-link:hover {
@@ -1301,6 +1559,7 @@ button:focus-visible,
 
 .doc-main {
   min-width: 0;
+  max-width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -1309,6 +1568,8 @@ button:focus-visible,
 
 .doc-article {
   max-width: 78ch;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .doc-meta-bar {
@@ -1320,7 +1581,7 @@ button:focus-visible,
   margin-bottom: 18px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 
@@ -1336,7 +1597,7 @@ button:focus-visible,
 
 .doc-article h1 {
   margin-top: 0;
-  font-size: 1.95rem;
+  font-size: clamp(1.6rem, 3vw, 1.95rem);
 }
 
 .doc-article h2 {
@@ -1351,6 +1612,19 @@ button:focus-visible,
 
 .doc-article p {
   margin: 0.9em 0;
+}
+
+.doc-article blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent-bright);
+  background: var(--bg-elevated);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-main);
+}
+
+.doc-article blockquote p {
+  margin: 0;
 }
 
 .doc-article ul,
@@ -1380,6 +1654,7 @@ button:focus-visible,
 
 .doc-code-block {
   margin: 16px 0;
+  max-width: 100%;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--code-bg);
@@ -1393,18 +1668,19 @@ button:focus-visible,
   padding: 4px 12px;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--text-muted);
 }
 
 .doc-code-block pre {
   margin: 0;
   padding: 12px 14px;
+  max-width: 100%;
   overflow-x: auto;
-  font-size: 0.86rem;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1426,7 +1702,7 @@ button:focus-visible,
   display: inline-block;
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   background: var(--highlight-bg);
   border: 1px solid var(--border-subtle);
@@ -1435,7 +1711,7 @@ button:focus-visible,
 
 .doc-table-wrapper {
   margin: 18px 0;
-  overflow: auto;
+  overflow-x: auto;
   max-inline-size: 100%;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -1455,6 +1731,7 @@ button:focus-visible,
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: top;
   text-align: left;
+  overflow-wrap: break-word;
 }
 
 .doc-table-wrapper thead th {
@@ -1486,6 +1763,8 @@ button:focus-visible,
   .doc-table-wrapper th,
   .doc-table-wrapper td {
     display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .doc-table-wrapper thead {
@@ -1519,6 +1798,7 @@ button:focus-visible,
 }
 
 .doc-index-card {
+  min-width: 0;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 18px 20px;
@@ -1547,6 +1827,7 @@ button:focus-visible,
 }
 
 .doc-index-page-item {
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -1564,7 +1845,7 @@ button:focus-visible,
 
 .doc-index-page-item p {
   margin: 4px 0 0;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
 }
 
@@ -1582,12 +1863,15 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-deep);
   text-decoration: none;
-  min-width: 180px;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
 }
 
 .doc-pager-link:hover {
@@ -1601,23 +1885,50 @@ button:focus-visible,
 }
 
 .doc-pager-dir {
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .doc-pager-title {
   font-weight: 700;
   color: var(--accent-bright);
+  overflow-wrap: break-word;
 }
 
 .doc-footer {
   max-width: 1220px;
   margin: 0 auto;
-  padding: 0 16px 32px;
-  font-size: 0.84rem;
+  padding: 18px 16px 36px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
   color: var(--text-muted);
+}
+
+.doc-footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.doc-footer p {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.doc-footer code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.1em 0.32em;
+  border-radius: 4px;
+}
+
+@media (max-width: 1040px) {
+  .oa-nav-container {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1634,7 +1945,45 @@ button:focus-visible,
   }
 }
 
+@media (max-width: 600px) {
+  .doc-layout {
+    padding: 16px 12px 36px;
+    gap: 18px;
+  }
+
+  .doc-main {
+    padding: 16px 14px;
+  }
+
+  .oa-nav-link {
+    padding: 5px 8px;
+    font-size: 0.8125rem;
+  }
+
+  .doc-pager-next {
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  a,
+  button,
+  .oa-nav-link,
+  .doc-theme-btn,
+  .doc-sidebar-link,
+  .doc-pager-link,
+  .skip-link {
+    transition: none;
+  }
+}
+
 @media print {
+  .skip-link,
   .oa-site-header,
   .doc-sidebar,
   .doc-pager,
@@ -1690,6 +2039,7 @@ ${sectionsHtml}
 
 function renderHeaderHtml(version) {
   return `<header class="oa-site-header">
+    <a href="#main-content" class="skip-link">Skip to documentation content</a>
     <div class="oa-nav-container">
       <a href="../index.html" class="oa-brand-link">
         <span class="oa-brand-mark">OA</span>
@@ -1720,15 +2070,35 @@ function renderDocumentShell({
   manifest,
   currentSlug,
   sectionLabel,
+  sectionTitle,
   bodyHtml,
   pagerHtml,
 }) {
+  const isIndex = currentSlug === 'index';
+  const canonicalUrl = isIndex
+    ? `${SITE_ORIGIN}/docs/`
+    : `${SITE_ORIGIN}/docs/${currentSlug}.html`;
+  const fullTitle = sanitizeMetaText(`${pageTitle} | Open Arbor v${version} Documentation`);
+  const cleanDescription = sanitizeMetaText(description || pageTitle);
+  const seoHead = renderDocsSeoHead({
+    canonicalUrl,
+    ogType: isIndex ? 'website' : 'article',
+    title: fullTitle,
+    description: cleanDescription,
+    version,
+    isIndex,
+    pageTitle,
+    sectionTitle,
+  });
+
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08110b" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5ef" />
     <script>
       try {
         var s = localStorage.getItem('color-scheme');
@@ -1737,15 +2107,19 @@ function renderDocumentShell({
         }
       } catch (e) {}
     </script>
-    <title>${escapeHtml(pageTitle)} | Open Arbor v${escapeHtml(version)} Documentation</title>
-    <meta name="description" content="${escapeHtml(description)}" />
+    <title>${escapeHtml(fullTitle)}</title>
+    <meta name="description" content="${escapeHtml(cleanDescription)}" />
+${seoHead}
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="./docs.css" />
   </head>
   <body>
     ${renderHeaderHtml(version)}
     <div class="doc-layout">
       ${renderSidebarHtml(manifest, currentSlug, version)}
-      <main class="doc-main">
+      <main id="main-content" class="doc-main" tabindex="-1">
         <article class="doc-article">
           <div class="doc-meta-bar">
             <span>${escapeHtml(sectionLabel)}</span>
@@ -1757,7 +2131,17 @@ function renderDocumentShell({
       </main>
     </div>
     <footer class="doc-footer">
-      Open Arbor Alliance Documentation v${escapeHtml(version)} | AGPL-3.0-only (code) and CC-BY-SA-4.0 (specifications and datasets). Works offline.
+      <div class="doc-footer-inner">
+        <p>
+          Open Arbor v${escapeHtml(version)} Documentation &middot; Open Arbor Alliance &middot; Works offline.
+        </p>
+        <p>
+          Code: <code>AGPL-3.0-only</code> (<a href="../LICENSE">LICENSE</a>) &middot; Schemas &amp; data: <code>CC0-1.0</code> (<a href="../LICENSE-DATA">LICENSE-DATA</a>) &middot; Specification prose: <code>CC BY-SA 4.0</code> (<a href="../NOTICE">NOTICE</a>) &middot; <a href="../boundary/index.html">Determination &amp; License Boundary</a> &middot; <a href="https://github.com/Arboracle-Ecosystem/openarbor">GitHub Repository</a>
+        </p>
+        <p>
+          Related ecosystem: <a href="https://soilgrower.com/">Soil Grower</a> &middot; <a href="https://myceliate.cv/">Myceliate</a> &middot; <a href="https://stim.bio/">STIM.bio</a> &middot; <a href="https://stim.buzz/">STIM.buzz</a> &middot; <a href="../llms.txt">llms.txt</a>
+        </p>
+      </div>
     </footer>
     <script>
       (function () {
@@ -1846,11 +2230,12 @@ ${sectionsCardsHtml}
 
   return renderDocumentShell({
     pageTitle: manifest.title || 'Open Arbor documentation',
-    description: `${manifest.title || 'Open Arbor documentation'} (v${version})`,
+    description: `Offline-first manual, RAP-Spec v2.0 practice specification, municipal ordinance contribution guide, peer review protocol, and tool directory for Open Arbor v${version}.`,
     version,
     manifest,
     currentSlug: 'index',
     sectionLabel: 'Documentation Overview',
+    sectionTitle: 'Documentation',
     bodyHtml,
     pagerHtml: manifest.flatPages[0]
       ? `<nav class="doc-pager" aria-label="Page navigation">
@@ -2015,6 +2400,7 @@ export function buildDocs(rootDir = DEFAULT_ROOT_DIR, outDir = path.join(DEFAULT
       manifest,
       currentSlug: page.slug,
       sectionLabel: `${page.sectionTitle} / ${page.file}`,
+      sectionTitle: page.sectionTitle,
       bodyHtml: rendered.html,
       pagerHtml,
     });

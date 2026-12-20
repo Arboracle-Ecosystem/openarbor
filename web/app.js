@@ -1806,7 +1806,7 @@ export function initFieldToolUI() {
           <div class="metric-box">
             <span class="metric-label">Protected Threshold</span>
             <strong class="metric-value">${protThreshStr} DBH</strong>
-            <span class="metric-sub">${escapeUiHtml(muni.ordinance_numbers)} (verified ${escapeUiHtml(muni.last_verified_date || '2026-10-23')})</span>
+            <span class="metric-sub">${escapeUiHtml(muni.ordinance_numbers)} (verified ${escapeUiHtml(muni.last_verified || muni.last_verified_date || '2026-10-23')})</span>
           </div>
           <div class="metric-box">
             <span class="metric-label">Heritage Threshold</span>

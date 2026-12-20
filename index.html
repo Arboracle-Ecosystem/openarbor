@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Arbor has moved to openarbor.org</title>
+  <link rel="canonical" href="https://openarbor.org/">
+  <meta http-equiv="refresh" content="0; url=https://openarbor.org/">
+  <meta name="robots" content="noindex, follow">
+  <script>
+    (function () {
+      var target = "https://openarbor.org/";
+      try {
+        var rest = window.location.pathname.replace(/^\/openarbor\/?/, "");
+        if (rest && rest !== "index.html") target = "https://openarbor.org/" + rest;
+        if (window.location.search) target += window.location.search;
+        if (window.location.hash) target += window.location.hash;
+      } catch (e) {}
+      window.location.replace(target);
+    })();
+  </script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f6f4ee;
+      color: #1c2421;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      text-align: center;
+    }
+    a { color: #165955; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Open Arbor has moved</h1>
+    <p>Redirecting to <a href="https://openarbor.org/">https://openarbor.org/</a>.</p>
+    <p><a href="https://github.com/Arboracle-Ecosystem/openarbor">Source repository on GitHub</a></p>
+  </main>
+</body>
+</html>
